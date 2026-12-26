@@ -43,9 +43,11 @@ python reproduce_paper.py --out reproduced/paper
 
 Image-based C, F, N, and S scoring is documented in `src/explainability/README.md` and `data/explainability/README.md`. The full classifier and explainability environment is pinned for Python 3.12. Image-based scoring requires the Git LFS weights plus authorized source and reconstruction images.
 
-## License and reuse
+## Research-use terms
 
-No project-level license is currently provided. Public access to this repository does not by itself grant permission to redistribute the code, model weights, prompts, or third-party components. Follow `THIRD_PARTY_NOTICES.md` and obtain the author's permission before reuse or redistribution. Only the repository owner and collaborators granted write access can update the original GitHub repository. Anyone can modify their own downloaded or forked copy; GitHub cannot prevent that for a public repository.
+Author-created code and research materials are available for non-commercial academic research and reproduction of the manuscript analyses under the limited terms in `RESEARCH_USE_TERMS.md`. You may download and run unmodified copies for those purposes. Modification, adaptation, redistribution, and commercial use require prior written permission. Third-party code and model files follow their own terms in `THIRD_PARTY_NOTICES.md`.
+
+The repository is public, so GitHub users can view and fork it under GitHub's platform terms. Only the repository owner and collaborators with write access can update the original repository. The research-use terms govern the author's permission for reuse of author-created materials.
 
 ## Reproduce the frozen-table analyses
 
