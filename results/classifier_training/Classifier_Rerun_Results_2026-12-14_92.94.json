@@ -1,0 +1,5716 @@
+{
+  "source_script": "src/classifier/paper_classifier_experiments.py",
+  "source_sha256": "ea0385a46e01a41d462cd25cfe4fe819b3c5618d2586409c2b28bca9950565bf",
+  "experiments": [
+    {
+      "settings": {
+        "experiment_name": "convnextv2_tiny_full",
+        "model_name": "convnextv2_tiny",
+        "pretrained": true,
+        "use_augmentation": true,
+        "use_label_smoothing": true,
+        "use_ema": true,
+        "evaluation_protocol": "The model is trained for a fixed number of epochs. The test set is evaluated once after training and is not used for model selection.",
+        "config": {
+          "data_root": "data/classifier_dataset",
+          "output_root": "results/classifier_training",
+          "run_mode": "ablations",
+          "single_model": "convnextv2_tiny",
+          "input_size": 224,
+          "num_classes": 12,
+          "num_epochs": 50,
+          "batch_size": 32,
+          "learning_rate_head": 0.001,
+          "learning_rate_backbone": 3e-05,
+          "weight_decay": 0.05,
+          "warmup_epochs": 5,
+          "warmup_start_factor": 0.1,
+          "num_workers": 4,
+          "prefetch_factor": 2,
+          "persistent_workers": true,
+          "pin_memory": true,
+          "use_amp": true,
+          "ema_decay": 0.999,
+          "label_smoothing": 0.05,
+          "use_random_resized_crop": true,
+          "use_horizontal_flip": true,
+          "use_color_jitter": true,
+          "use_random_erasing": true,
+          "random_erasing_probability": 0.2,
+          "use_tta": false,
+          "save_confusion_matrix_figure": true,
+          "save_full_checkpoint": true,
+          "save_loss_curve_figure": true,
+          "save_combined_loss_curve": true,
+          "loss_curve_moving_average_window": 5,
+          "seed": 42
+        },
+        "experiment_settings": {
+          "model_name": "convnextv2_tiny",
+          "pretrained": true,
+          "use_augmentation": true,
+          "use_label_smoothing": true,
+          "use_ema": true
+        }
+      },
+      "samples": {
+        "class_names": [
+          "Ancestral_Hall",
+          "Arch_Bridge",
+          "Beijing_Courtyard_House",
+          "Chinese_Pagoda",
+          "Chinese_Palace",
+          "Chinese_Pavilion",
+          "Fujian_Hakka_Tulou",
+          "Guangxi_Ganlan_Style_Stilt_Houses",
+          "Memorial_Archway",
+          "Shanxi_Cave_Dwellings",
+          "Traditional_Opera_Stage",
+          "Yunnan_one_seal_Courtyard_Houses"
+        ],
+        "train_count": 2962,
+        "test_count": 1274,
+        "train_class_counts": [
+          221,
+          238,
+          237,
+          325,
+          192,
+          255,
+          307,
+          222,
+          360,
+          239,
+          266,
+          100
+        ],
+        "test_class_counts": [
+          95,
+          102,
+          102,
+          140,
+          81,
+          110,
+          132,
+          96,
+          154,
+          103,
+          115,
+          44
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.9293563579277865,
+        "macro_precision": 0.9184575076723341,
+        "macro_recall": 0.9146797436070452,
+        "macro_f1": 0.9159466135783055,
+        "weighted_precision": 0.9291708415397212,
+        "weighted_recall": 0.9293563579277865,
+        "weighted_f1": 0.9287852514177216,
+        "per_class": [
+          {
+            "class_index": 0,
+            "class_name": "Ancestral_Hall",
+            "precision": 0.8415841584158416,
+            "recall": 0.8947368421052632,
+            "f1": 0.8673469387755102,
+            "accuracy": 0.8947368421052632,
+            "support": 95
+          },
+          {
+            "class_index": 1,
+            "class_name": "Arch_Bridge",
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714,
+            "accuracy": 1.0,
+            "support": 102
+          },
+          {
+            "class_index": 2,
+            "class_name": "Beijing_Courtyard_House",
+            "precision": 0.8679245283018868,
+            "recall": 0.9019607843137255,
+            "f1": 0.8846153846153846,
+            "accuracy": 0.9019607843137255,
+            "support": 102
+          },
+          {
+            "class_index": 3,
+            "class_name": "Chinese_Pagoda",
+            "precision": 1.0,
+            "recall": 0.9928571428571429,
+            "f1": 0.996415770609319,
+            "accuracy": 0.9928571428571429,
+            "support": 140
+          },
+          {
+            "class_index": 4,
+            "class_name": "Chinese_Palace",
+            "precision": 0.9027777777777778,
+            "recall": 0.8024691358024691,
+            "f1": 0.8496732026143791,
+            "accuracy": 0.8024691358024691,
+            "support": 81
+          },
+          {
+            "class_index": 5,
+            "class_name": "Chinese_Pavilion",
+            "precision": 0.9357798165137615,
+            "recall": 0.9272727272727272,
+            "f1": 0.9315068493150684,
+            "accuracy": 0.9272727272727272,
+            "support": 110
+          },
+          {
+            "class_index": 6,
+            "class_name": "Fujian_Hakka_Tulou",
+            "precision": 0.9632352941176471,
+            "recall": 0.9924242424242424,
+            "f1": 0.9776119402985075,
+            "accuracy": 0.9924242424242424,
+            "support": 132
+          },
+          {
+            "class_index": 7,
+            "class_name": "Guangxi_Ganlan_Style_Stilt_Houses",
+            "precision": 0.9381443298969072,
+            "recall": 0.9479166666666666,
+            "f1": 0.9430051813471503,
+            "accuracy": 0.9479166666666666,
+            "support": 96
+          },
+          {
+            "class_index": 8,
+            "class_name": "Memorial_Archway",
+            "precision": 0.9933333333333333,
+            "recall": 0.9675324675324676,
+            "f1": 0.9802631578947368,
+            "accuracy": 0.9675324675324676,
+            "support": 154
+          },
+          {
+            "class_index": 9,
+            "class_name": "Shanxi_Cave_Dwellings",
+            "precision": 0.9714285714285714,
+            "recall": 0.9902912621359223,
+            "f1": 0.9807692307692307,
+            "accuracy": 0.9902912621359223,
+            "support": 103
+          },
+          {
+            "class_index": 10,
+            "class_name": "Traditional_Opera_Stage",
+            "precision": 0.8378378378378378,
+            "recall": 0.808695652173913,
+            "f1": 0.8230088495575221,
+            "accuracy": 0.808695652173913,
+            "support": 115
+          },
+          {
+            "class_index": 11,
+            "class_name": "Yunnan_one_seal_Courtyard_Houses",
+            "precision": 0.825,
+            "recall": 0.75,
+            "f1": 0.7857142857142857,
+            "accuracy": 0.75,
+            "support": 44
+          }
+        ],
+        "loss": 0.5296130563999457
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.8030978454117192,
+          "train_accuracy": 0.5155300472653612,
+          "backbone_lr": 8.4e-06,
+          "head_lr": 0.00028
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.7977745889570969,
+          "train_accuracy": 0.8507765023632681,
+          "backbone_lr": 1.3799999999999998e-05,
+          "head_lr": 0.00045999999999999996
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5564602290674451,
+          "train_accuracy": 0.9101958136394328,
+          "backbone_lr": 1.9199999999999996e-05,
+          "head_lr": 0.0006399999999999999
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.4498517834037482,
+          "train_accuracy": 0.9581363943281567,
+          "backbone_lr": 2.4599999999999995e-05,
+          "head_lr": 0.00082
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.38622685234583687,
+          "train_accuracy": 0.9824442943956786,
+          "backbone_lr": 3e-05,
+          "head_lr": 0.001
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.3488642048545982,
+          "train_accuracy": 0.9925725860904794,
+          "backbone_lr": 2.996467872876745e-05,
+          "head_lr": 0.0009987832431047822
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.32600558576835,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.9858886996752768e-05,
+          "head_lr": 0.0009951389003364144
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3200599731705142,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.968314021064018e-05,
+          "head_lr": 0.000989084726566536
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.310756019126073,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.943829459110562e-05,
+          "head_lr": 0.0009806502171211904
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.30981262005075744,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 2.912554300139567e-05,
+          "head_lr": 0.0009698764640825615
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.3076605377247171,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.874640913581771e-05,
+          "head_lr": 0.0009568159560924792
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.31025077892589376,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 2.830274009645444e-05,
+          "head_lr": 0.0009415323226330341
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.3095722552049329,
+          "train_accuracy": 0.9983119513841998,
+          "backbone_lr": 2.779669739426817e-05,
+          "head_lr": 0.0009241000240301347
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.3043351847323753,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.7230746418436735e-05,
+          "head_lr": 0.0009046039886902862
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.30522105025327506,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.6607644425225176e-05,
+          "head_lr": 0.0008831391993379294
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.3045511106475634,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.5930427104910437e-05,
+          "head_lr": 0.0008598102302691562
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.3017520573113433,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.520239379220344e-05,
+          "head_lr": 0.0008347307378762497
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.3013016374468562,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.442709139222204e-05,
+          "head_lr": 0.0008080229069251663
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.3014496019931358,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.3608297100325822e-05,
+          "head_lr": 0.000779816855283638
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.30139197259235834,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.2749999999999994e-05,
+          "head_lr": 0.0007502499999999999
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.30043155582751235,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.185638162844162e-05,
+          "head_lr": 0.0007194663878211441
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.3005089645326178,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.093179560453072e-05,
+          "head_lr": 0.0006876159934112479
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.3024047426803944,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.9980746418436735e-05,
+          "head_lr": 0.0006548539886902862
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.2997699088135899,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.900786748619518e-05,
+          "head_lr": 0.000621339986852034
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.29977825062650026,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.801789857617049e-05,
+          "head_lr": 0.0005872372647446317
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.30063801343822544,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.7015662717380975e-05,
+          "head_lr": 0.0005527119674021929
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.30112952372256685,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 1.6006042702186265e-05,
+          "head_lr": 0.0005179322986028993
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.2989100761746813,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.4993957297813738e-05,
+          "head_lr": 0.0004830677013971009
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.29918224188945003,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.3984337282619025e-05,
+          "head_lr": 0.00044828803259780713
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.3007615737461062,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.298210142382951e-05,
+          "head_lr": 0.0004137627352553683
+        },
+        {
+          "epoch": 31,
+          "train_loss": 0.2996910031907547,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.1992132513804815e-05,
+          "head_lr": 0.0003796600131479659
+        },
+        {
+          "epoch": 32,
+          "train_loss": 0.29986483065925845,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 1.1019253581563263e-05,
+          "head_lr": 0.0003461460113097138
+        },
+        {
+          "epoch": 33,
+          "train_loss": 0.29863226077670907,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.0068204395469275e-05,
+          "head_lr": 0.0003133840065887519
+        },
+        {
+          "epoch": 34,
+          "train_loss": 0.2996367047277357,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 9.143618371558376e-06,
+          "head_lr": 0.0002815336121788557
+        },
+        {
+          "epoch": 35,
+          "train_loss": 0.2996715535029296,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 8.250000000000002e-06,
+          "head_lr": 0.00025075000000000005
+        },
+        {
+          "epoch": 36,
+          "train_loss": 0.30087442109505924,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 7.391702899674172e-06,
+          "head_lr": 0.00022118314471636195
+        },
+        {
+          "epoch": 37,
+          "train_loss": 0.29808466250151094,
+          "train_accuracy": 1.0,
+          "backbone_lr": 6.572908607777954e-06,
+          "head_lr": 0.00019297709307483364
+        },
+        {
+          "epoch": 38,
+          "train_loss": 0.3004610931486958,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 5.797606207796554e-06,
+          "head_lr": 0.00016626926212375025
+        },
+        {
+          "epoch": 39,
+          "train_loss": 0.29836855099299403,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.069572895089555e-06,
+          "head_lr": 0.00014118976973084363
+        },
+        {
+          "epoch": 40,
+          "train_loss": 0.3005836666998712,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 4.3923555747748205e-06,
+          "head_lr": 0.00011786080066207051
+        },
+        {
+          "epoch": 41,
+          "train_loss": 0.2992372980478404,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 3.769253581563264e-06,
+          "head_lr": 9.639601130971378e-05
+        },
+        {
+          "epoch": 42,
+          "train_loss": 0.29842673235049044,
+          "train_accuracy": 1.0,
+          "backbone_lr": 3.203302605731824e-06,
+          "head_lr": 7.689997596986521e-05
+        },
+        {
+          "epoch": 43,
+          "train_loss": 0.297430992528927,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.6972599035455624e-06,
+          "head_lr": 5.9467677366966064e-05
+        },
+        {
+          "epoch": 44,
+          "train_loss": 0.29761761469184184,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.2535908641822898e-06,
+          "head_lr": 4.418404390752091e-05
+        },
+        {
+          "epoch": 45,
+          "train_loss": 0.2975489340224514,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.8744569986043297e-06,
+          "head_lr": 3.112353591743879e-05
+        },
+        {
+          "epoch": 46,
+          "train_loss": 0.2991056396380057,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.5617054088943795e-06,
+          "head_lr": 2.034978287880982e-05
+        },
+        {
+          "epoch": 47,
+          "train_loss": 0.29751146616443114,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.3168597893598177e-06,
+          "head_lr": 1.1915273433464056e-05
+        },
+        {
+          "epoch": 48,
+          "train_loss": 0.2978176242149335,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.1411130032472314e-06,
+          "head_lr": 5.861099663585658e-06
+        },
+        {
+          "epoch": 49,
+          "train_loss": 0.29771428507457787,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.0353212712325491e-06,
+          "head_lr": 2.216756895217813e-06
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.2976095732163127,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1e-06,
+          "head_lr": 1e-06
+        }
+      ],
+      "export_error": "ValueError(\"dict contains fields not in fieldnames: 'accuracy'\")"
+    },
+    {
+      "settings": {
+        "experiment_name": "convnextv2_tiny_no_augmentation",
+        "model_name": "convnextv2_tiny",
+        "pretrained": true,
+        "use_augmentation": false,
+        "use_label_smoothing": true,
+        "use_ema": true,
+        "evaluation_protocol": "The model is trained for a fixed number of epochs. The test set is evaluated once after training and is not used for model selection.",
+        "config": {
+          "data_root": "data/classifier_dataset",
+          "output_root": "results/classifier_training",
+          "run_mode": "ablations",
+          "single_model": "convnextv2_tiny",
+          "input_size": 224,
+          "num_classes": 12,
+          "num_epochs": 50,
+          "batch_size": 32,
+          "learning_rate_head": 0.001,
+          "learning_rate_backbone": 3e-05,
+          "weight_decay": 0.05,
+          "warmup_epochs": 5,
+          "warmup_start_factor": 0.1,
+          "num_workers": 4,
+          "prefetch_factor": 2,
+          "persistent_workers": true,
+          "pin_memory": true,
+          "use_amp": true,
+          "ema_decay": 0.999,
+          "label_smoothing": 0.05,
+          "use_random_resized_crop": true,
+          "use_horizontal_flip": true,
+          "use_color_jitter": true,
+          "use_random_erasing": true,
+          "random_erasing_probability": 0.2,
+          "use_tta": false,
+          "save_confusion_matrix_figure": true,
+          "save_full_checkpoint": true,
+          "save_loss_curve_figure": true,
+          "save_combined_loss_curve": true,
+          "loss_curve_moving_average_window": 5,
+          "seed": 42
+        },
+        "experiment_settings": {
+          "model_name": "convnextv2_tiny",
+          "pretrained": true,
+          "use_augmentation": false,
+          "use_label_smoothing": true,
+          "use_ema": true
+        }
+      },
+      "samples": {
+        "class_names": [
+          "Ancestral_Hall",
+          "Arch_Bridge",
+          "Beijing_Courtyard_House",
+          "Chinese_Pagoda",
+          "Chinese_Palace",
+          "Chinese_Pavilion",
+          "Fujian_Hakka_Tulou",
+          "Guangxi_Ganlan_Style_Stilt_Houses",
+          "Memorial_Archway",
+          "Shanxi_Cave_Dwellings",
+          "Traditional_Opera_Stage",
+          "Yunnan_one_seal_Courtyard_Houses"
+        ],
+        "train_count": 2962,
+        "test_count": 1274,
+        "train_class_counts": [
+          221,
+          238,
+          237,
+          325,
+          192,
+          255,
+          307,
+          222,
+          360,
+          239,
+          266,
+          100
+        ],
+        "test_class_counts": [
+          95,
+          102,
+          102,
+          140,
+          81,
+          110,
+          132,
+          96,
+          154,
+          103,
+          115,
+          44
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.9128728414442701,
+        "macro_precision": 0.9066775662689558,
+        "macro_recall": 0.8987493730629121,
+        "macro_f1": 0.9017349969121097,
+        "weighted_precision": 0.913217031909325,
+        "weighted_recall": 0.9128728414442701,
+        "weighted_f1": 0.9124724808801519,
+        "per_class": [
+          {
+            "class_index": 0,
+            "class_name": "Ancestral_Hall",
+            "precision": 0.79,
+            "recall": 0.8315789473684211,
+            "f1": 0.8102564102564103,
+            "accuracy": 0.8315789473684211,
+            "support": 95
+          },
+          {
+            "class_index": 1,
+            "class_name": "Arch_Bridge",
+            "precision": 0.9181818181818182,
+            "recall": 0.9901960784313726,
+            "f1": 0.9528301886792453,
+            "accuracy": 0.9901960784313726,
+            "support": 102
+          },
+          {
+            "class_index": 2,
+            "class_name": "Beijing_Courtyard_House",
+            "precision": 0.875,
+            "recall": 0.8921568627450981,
+            "f1": 0.883495145631068,
+            "accuracy": 0.8921568627450981,
+            "support": 102
+          },
+          {
+            "class_index": 3,
+            "class_name": "Chinese_Pagoda",
+            "precision": 1.0,
+            "recall": 0.9785714285714285,
+            "f1": 0.9891696750902527,
+            "accuracy": 0.9785714285714285,
+            "support": 140
+          },
+          {
+            "class_index": 4,
+            "class_name": "Chinese_Palace",
+            "precision": 0.8589743589743589,
+            "recall": 0.8271604938271605,
+            "f1": 0.8427672955974843,
+            "accuracy": 0.8271604938271605,
+            "support": 81
+          },
+          {
+            "class_index": 5,
+            "class_name": "Chinese_Pavilion",
+            "precision": 0.9339622641509434,
+            "recall": 0.9,
+            "f1": 0.9166666666666666,
+            "accuracy": 0.9,
+            "support": 110
+          },
+          {
+            "class_index": 6,
+            "class_name": "Fujian_Hakka_Tulou",
+            "precision": 0.9420289855072463,
+            "recall": 0.9848484848484849,
+            "f1": 0.9629629629629629,
+            "accuracy": 0.9848484848484849,
+            "support": 132
+          },
+          {
+            "class_index": 7,
+            "class_name": "Guangxi_Ganlan_Style_Stilt_Houses",
+            "precision": 0.8969072164948454,
+            "recall": 0.90625,
+            "f1": 0.9015544041450777,
+            "accuracy": 0.90625,
+            "support": 96
+          },
+          {
+            "class_index": 8,
+            "class_name": "Memorial_Archway",
+            "precision": 0.9736842105263158,
+            "recall": 0.961038961038961,
+            "f1": 0.9673202614379085,
+            "accuracy": 0.961038961038961,
+            "support": 154
+          },
+          {
+            "class_index": 9,
+            "class_name": "Shanxi_Cave_Dwellings",
+            "precision": 0.9711538461538461,
+            "recall": 0.9805825242718447,
+            "f1": 0.9758454106280193,
+            "accuracy": 0.9805825242718447,
+            "support": 103
+          },
+          {
+            "class_index": 10,
+            "class_name": "Traditional_Opera_Stage",
+            "precision": 0.8035714285714286,
+            "recall": 0.782608695652174,
+            "f1": 0.7929515418502202,
+            "accuracy": 0.782608695652174,
+            "support": 115
+          },
+          {
+            "class_index": 11,
+            "class_name": "Yunnan_one_seal_Courtyard_Houses",
+            "precision": 0.9166666666666666,
+            "recall": 0.75,
+            "f1": 0.825,
+            "accuracy": 0.75,
+            "support": 44
+          }
+        ],
+        "loss": 0.5579332466028175
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.8400539222558876,
+          "train_accuracy": 0.5070898041863605,
+          "backbone_lr": 8.4e-06,
+          "head_lr": 0.00028
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.7880848450164872,
+          "train_accuracy": 0.8568534773801485,
+          "backbone_lr": 1.3799999999999998e-05,
+          "head_lr": 0.00045999999999999996
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5361427247403523,
+          "train_accuracy": 0.9264010803511141,
+          "backbone_lr": 1.9199999999999996e-05,
+          "head_lr": 0.0006399999999999999
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.4163901487328892,
+          "train_accuracy": 0.9726536124240378,
+          "backbone_lr": 2.4599999999999995e-05,
+          "head_lr": 0.00082
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.34908399774688553,
+          "train_accuracy": 0.9949358541525996,
+          "backbone_lr": 3e-05,
+          "head_lr": 0.001
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.3207018944478212,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.996467872876745e-05,
+          "head_lr": 0.0009987832431047822
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.30980047847192727,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.9858886996752768e-05,
+          "head_lr": 0.0009951389003364144
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.305692620530151,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.968314021064018e-05,
+          "head_lr": 0.000989084726566536
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.30345123726560164,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.943829459110562e-05,
+          "head_lr": 0.0009806502171211904
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.30201595530648395,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.912554300139567e-05,
+          "head_lr": 0.0009698764640825615
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.3010244612593976,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.874640913581771e-05,
+          "head_lr": 0.0009568159560924792
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.3002416751499034,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.830274009645444e-05,
+          "head_lr": 0.0009415323226330341
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.2996440655995188,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.779669739426817e-05,
+          "head_lr": 0.0009241000240301347
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.29916107990627433,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.7230746418436735e-05,
+          "head_lr": 0.0009046039886902862
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.2987798179910442,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.6607644425225176e-05,
+          "head_lr": 0.0008831391993379294
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.2984588010177509,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.5930427104910437e-05,
+          "head_lr": 0.0008598102302691562
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.29819462789948287,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.520239379220344e-05,
+          "head_lr": 0.0008347307378762497
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.29797369789063005,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.442709139222204e-05,
+          "head_lr": 0.0008080229069251663
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.2977796567605203,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.3608297100325822e-05,
+          "head_lr": 0.000779816855283638
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.297617794592424,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.2749999999999994e-05,
+          "head_lr": 0.0007502499999999999
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.29747524277975557,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.185638162844162e-05,
+          "head_lr": 0.0007194663878211441
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.29735411100899506,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.093179560453072e-05,
+          "head_lr": 0.0006876159934112479
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.29724453491266317,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.9980746418436735e-05,
+          "head_lr": 0.0006548539886902862
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.2971491585664859,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.900786748619518e-05,
+          "head_lr": 0.000621339986852034
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.2970660209333792,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.801789857617049e-05,
+          "head_lr": 0.0005872372647446317
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.2969925802434964,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.7015662717380975e-05,
+          "head_lr": 0.0005527119674021929
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.29692673365221406,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.6006042702186265e-05,
+          "head_lr": 0.0005179322986028993
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.29686772547647167,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.4993957297813738e-05,
+          "head_lr": 0.0004830677013971009
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.29681451255449326,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.3984337282619025e-05,
+          "head_lr": 0.00044828803259780713
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.2967692526871091,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.298210142382951e-05,
+          "head_lr": 0.0004137627352553683
+        },
+        {
+          "epoch": 31,
+          "train_loss": 0.2967284709154795,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1992132513804815e-05,
+          "head_lr": 0.0003796600131479659
+        },
+        {
+          "epoch": 32,
+          "train_loss": 0.2966921731759212,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1019253581563263e-05,
+          "head_lr": 0.0003461460113097138
+        },
+        {
+          "epoch": 33,
+          "train_loss": 0.2966587303620106,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.0068204395469275e-05,
+          "head_lr": 0.0003133840065887519
+        },
+        {
+          "epoch": 34,
+          "train_loss": 0.2966280942587817,
+          "train_accuracy": 1.0,
+          "backbone_lr": 9.143618371558376e-06,
+          "head_lr": 0.0002815336121788557
+        },
+        {
+          "epoch": 35,
+          "train_loss": 0.296603054874737,
+          "train_accuracy": 1.0,
+          "backbone_lr": 8.250000000000002e-06,
+          "head_lr": 0.00025075000000000005
+        },
+        {
+          "epoch": 36,
+          "train_loss": 0.2965801552612181,
+          "train_accuracy": 1.0,
+          "backbone_lr": 7.391702899674172e-06,
+          "head_lr": 0.00022118314471636195
+        },
+        {
+          "epoch": 37,
+          "train_loss": 0.29655864943450244,
+          "train_accuracy": 1.0,
+          "backbone_lr": 6.572908607777954e-06,
+          "head_lr": 0.00019297709307483364
+        },
+        {
+          "epoch": 38,
+          "train_loss": 0.2965402782245072,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.797606207796554e-06,
+          "head_lr": 0.00016626926212375025
+        },
+        {
+          "epoch": 39,
+          "train_loss": 0.2965252097799197,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.069572895089555e-06,
+          "head_lr": 0.00014118976973084363
+        },
+        {
+          "epoch": 40,
+          "train_loss": 0.29650990158862794,
+          "train_accuracy": 1.0,
+          "backbone_lr": 4.3923555747748205e-06,
+          "head_lr": 0.00011786080066207051
+        },
+        {
+          "epoch": 41,
+          "train_loss": 0.29649791825791616,
+          "train_accuracy": 1.0,
+          "backbone_lr": 3.769253581563264e-06,
+          "head_lr": 9.639601130971378e-05
+        },
+        {
+          "epoch": 42,
+          "train_loss": 0.2964865587234175,
+          "train_accuracy": 1.0,
+          "backbone_lr": 3.203302605731824e-06,
+          "head_lr": 7.689997596986521e-05
+        },
+        {
+          "epoch": 43,
+          "train_loss": 0.29647786656720343,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.6972599035455624e-06,
+          "head_lr": 5.9467677366966064e-05
+        },
+        {
+          "epoch": 44,
+          "train_loss": 0.29646993057700444,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.2535908641822898e-06,
+          "head_lr": 4.418404390752091e-05
+        },
+        {
+          "epoch": 45,
+          "train_loss": 0.29646258173883966,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.8744569986043297e-06,
+          "head_lr": 3.112353591743879e-05
+        },
+        {
+          "epoch": 46,
+          "train_loss": 0.29645775802871166,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.5617054088943795e-06,
+          "head_lr": 2.034978287880982e-05
+        },
+        {
+          "epoch": 47,
+          "train_loss": 0.296452473660404,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.3168597893598177e-06,
+          "head_lr": 1.1915273433464056e-05
+        },
+        {
+          "epoch": 48,
+          "train_loss": 0.29644882302683484,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1411130032472314e-06,
+          "head_lr": 5.861099663585658e-06
+        },
+        {
+          "epoch": 49,
+          "train_loss": 0.2964456490291928,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.0353212712325491e-06,
+          "head_lr": 2.216756895217813e-06
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.2964422665360327,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1e-06,
+          "head_lr": 1e-06
+        }
+      ],
+      "export_error": "ValueError(\"dict contains fields not in fieldnames: 'accuracy'\")"
+    },
+    {
+      "settings": {
+        "experiment_name": "convnextv2_tiny_no_label_smoothing",
+        "model_name": "convnextv2_tiny",
+        "pretrained": true,
+        "use_augmentation": true,
+        "use_label_smoothing": false,
+        "use_ema": true,
+        "evaluation_protocol": "The model is trained for a fixed number of epochs. The test set is evaluated once after training and is not used for model selection.",
+        "config": {
+          "data_root": "data/classifier_dataset",
+          "output_root": "results/classifier_training",
+          "run_mode": "ablations",
+          "single_model": "convnextv2_tiny",
+          "input_size": 224,
+          "num_classes": 12,
+          "num_epochs": 50,
+          "batch_size": 32,
+          "learning_rate_head": 0.001,
+          "learning_rate_backbone": 3e-05,
+          "weight_decay": 0.05,
+          "warmup_epochs": 5,
+          "warmup_start_factor": 0.1,
+          "num_workers": 4,
+          "prefetch_factor": 2,
+          "persistent_workers": true,
+          "pin_memory": true,
+          "use_amp": true,
+          "ema_decay": 0.999,
+          "label_smoothing": 0.05,
+          "use_random_resized_crop": true,
+          "use_horizontal_flip": true,
+          "use_color_jitter": true,
+          "use_random_erasing": true,
+          "random_erasing_probability": 0.2,
+          "use_tta": false,
+          "save_confusion_matrix_figure": true,
+          "save_full_checkpoint": true,
+          "save_loss_curve_figure": true,
+          "save_combined_loss_curve": true,
+          "loss_curve_moving_average_window": 5,
+          "seed": 42
+        },
+        "experiment_settings": {
+          "model_name": "convnextv2_tiny",
+          "pretrained": true,
+          "use_augmentation": true,
+          "use_label_smoothing": false,
+          "use_ema": true
+        }
+      },
+      "samples": {
+        "class_names": [
+          "Ancestral_Hall",
+          "Arch_Bridge",
+          "Beijing_Courtyard_House",
+          "Chinese_Pagoda",
+          "Chinese_Palace",
+          "Chinese_Pavilion",
+          "Fujian_Hakka_Tulou",
+          "Guangxi_Ganlan_Style_Stilt_Houses",
+          "Memorial_Archway",
+          "Shanxi_Cave_Dwellings",
+          "Traditional_Opera_Stage",
+          "Yunnan_one_seal_Courtyard_Houses"
+        ],
+        "train_count": 2962,
+        "test_count": 1274,
+        "train_class_counts": [
+          221,
+          238,
+          237,
+          325,
+          192,
+          255,
+          307,
+          222,
+          360,
+          239,
+          266,
+          100
+        ],
+        "test_class_counts": [
+          95,
+          102,
+          102,
+          140,
+          81,
+          110,
+          132,
+          96,
+          154,
+          103,
+          115,
+          44
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.9254317111459969,
+        "macro_precision": 0.9179517195469798,
+        "macro_recall": 0.9146057738265826,
+        "macro_f1": 0.9154770750584876,
+        "weighted_precision": 0.9254727251220647,
+        "weighted_recall": 0.9254317111459969,
+        "weighted_f1": 0.9247421436394945,
+        "per_class": [
+          {
+            "class_index": 0,
+            "class_name": "Ancestral_Hall",
+            "precision": 0.8282828282828283,
+            "recall": 0.8631578947368421,
+            "f1": 0.845360824742268,
+            "accuracy": 0.8631578947368421,
+            "support": 95
+          },
+          {
+            "class_index": 1,
+            "class_name": "Arch_Bridge",
+            "precision": 0.9622641509433962,
+            "recall": 1.0,
+            "f1": 0.9807692307692307,
+            "accuracy": 1.0,
+            "support": 102
+          },
+          {
+            "class_index": 2,
+            "class_name": "Beijing_Courtyard_House",
+            "precision": 0.8623853211009175,
+            "recall": 0.9215686274509803,
+            "f1": 0.8909952606635071,
+            "accuracy": 0.9215686274509803,
+            "support": 102
+          },
+          {
+            "class_index": 3,
+            "class_name": "Chinese_Pagoda",
+            "precision": 0.9788732394366197,
+            "recall": 0.9928571428571429,
+            "f1": 0.9858156028368794,
+            "accuracy": 0.9928571428571429,
+            "support": 140
+          },
+          {
+            "class_index": 4,
+            "class_name": "Chinese_Palace",
+            "precision": 0.9305555555555556,
+            "recall": 0.8271604938271605,
+            "f1": 0.8758169934640523,
+            "accuracy": 0.8271604938271605,
+            "support": 81
+          },
+          {
+            "class_index": 5,
+            "class_name": "Chinese_Pavilion",
+            "precision": 0.9245283018867925,
+            "recall": 0.8909090909090909,
+            "f1": 0.9074074074074074,
+            "accuracy": 0.8909090909090909,
+            "support": 110
+          },
+          {
+            "class_index": 6,
+            "class_name": "Fujian_Hakka_Tulou",
+            "precision": 0.9562043795620438,
+            "recall": 0.9924242424242424,
+            "f1": 0.9739776951672863,
+            "accuracy": 0.9924242424242424,
+            "support": 132
+          },
+          {
+            "class_index": 7,
+            "class_name": "Guangxi_Ganlan_Style_Stilt_Houses",
+            "precision": 0.8979591836734694,
+            "recall": 0.9166666666666666,
+            "f1": 0.9072164948453608,
+            "accuracy": 0.9166666666666666,
+            "support": 96
+          },
+          {
+            "class_index": 8,
+            "class_name": "Memorial_Archway",
+            "precision": 0.9932885906040269,
+            "recall": 0.961038961038961,
+            "f1": 0.976897689768977,
+            "accuracy": 0.961038961038961,
+            "support": 154
+          },
+          {
+            "class_index": 9,
+            "class_name": "Shanxi_Cave_Dwellings",
+            "precision": 0.9363636363636364,
+            "recall": 1.0,
+            "f1": 0.9671361502347418,
+            "accuracy": 1.0,
+            "support": 103
+          },
+          {
+            "class_index": 10,
+            "class_name": "Traditional_Opera_Stage",
+            "precision": 0.8666666666666667,
+            "recall": 0.7913043478260869,
+            "f1": 0.8272727272727273,
+            "accuracy": 0.7913043478260869,
+            "support": 115
+          },
+          {
+            "class_index": 11,
+            "class_name": "Yunnan_one_seal_Courtyard_Houses",
+            "precision": 0.8780487804878049,
+            "recall": 0.8181818181818182,
+            "f1": 0.8470588235294118,
+            "accuracy": 0.8181818181818182,
+            "support": 44
+          }
+        ],
+        "loss": 0.34829269314485967
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.7323920374219277,
+          "train_accuracy": 0.524983119513842,
+          "backbone_lr": 8.4e-06,
+          "head_lr": 0.00028
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6210359938437676,
+          "train_accuracy": 0.8419986495611074,
+          "backbone_lr": 1.3799999999999998e-05,
+          "head_lr": 0.00045999999999999996
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.3091251969256971,
+          "train_accuracy": 0.9112086428089129,
+          "backbone_lr": 1.9199999999999996e-05,
+          "head_lr": 0.0006399999999999999
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.16644203926485024,
+          "train_accuracy": 0.9550979068197164,
+          "backbone_lr": 2.4599999999999995e-05,
+          "head_lr": 0.00082
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.09123915711582552,
+          "train_accuracy": 0.9763673193787981,
+          "backbone_lr": 3e-05,
+          "head_lr": 0.001
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.040558055756333145,
+          "train_accuracy": 0.9912221471978393,
+          "backbone_lr": 2.996467872876745e-05,
+          "head_lr": 0.0009987832431047822
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.02301611282952648,
+          "train_accuracy": 0.9966239027683997,
+          "backbone_lr": 2.9858886996752768e-05,
+          "head_lr": 0.0009951389003364144
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.008103344989457884,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.968314021064018e-05,
+          "head_lr": 0.000989084726566536
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.007486314487065472,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.943829459110562e-05,
+          "head_lr": 0.0009806502171211904
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.012235626143797638,
+          "train_accuracy": 0.9959486833220796,
+          "backbone_lr": 2.912554300139567e-05,
+          "head_lr": 0.0009698764640825615
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.009852158870349294,
+          "train_accuracy": 0.9979743416610398,
+          "backbone_lr": 2.874640913581771e-05,
+          "head_lr": 0.0009568159560924792
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.005075226395370805,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.830274009645444e-05,
+          "head_lr": 0.0009415323226330341
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.0027294505458604354,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.779669739426817e-05,
+          "head_lr": 0.0009241000240301347
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.0017911899257275219,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.7230746418436735e-05,
+          "head_lr": 0.0009046039886902862
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.008406412432908478,
+          "train_accuracy": 0.9972991222147198,
+          "backbone_lr": 2.6607644425225176e-05,
+          "head_lr": 0.0008831391993379294
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.02339474133396324,
+          "train_accuracy": 0.9949358541525996,
+          "backbone_lr": 2.5930427104910437e-05,
+          "head_lr": 0.0008598102302691562
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.010053484323940754,
+          "train_accuracy": 0.9972991222147198,
+          "backbone_lr": 2.520239379220344e-05,
+          "head_lr": 0.0008347307378762497
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.0037452237660745707,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 2.442709139222204e-05,
+          "head_lr": 0.0008080229069251663
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.002806530943408276,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.3608297100325822e-05,
+          "head_lr": 0.000779816855283638
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.009551815009140771,
+          "train_accuracy": 0.9976367319378798,
+          "backbone_lr": 2.2749999999999994e-05,
+          "head_lr": 0.0007502499999999999
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.0023179966640774386,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.185638162844162e-05,
+          "head_lr": 0.0007194663878211441
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.0013193264350503844,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.093179560453072e-05,
+          "head_lr": 0.0006876159934112479
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.001338100409280486,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.9980746418436735e-05,
+          "head_lr": 0.0006548539886902862
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.001372428861280663,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.900786748619518e-05,
+          "head_lr": 0.000621339986852034
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.0007144896505975305,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.801789857617049e-05,
+          "head_lr": 0.0005872372647446317
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.0013575882705621507,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.7015662717380975e-05,
+          "head_lr": 0.0005527119674021929
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.0006859571365469779,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.6006042702186265e-05,
+          "head_lr": 0.0005179322986028993
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.0009315760855351221,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.4993957297813738e-05,
+          "head_lr": 0.0004830677013971009
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.0008205707455531849,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.3984337282619025e-05,
+          "head_lr": 0.00044828803259780713
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.002423385846159584,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.298210142382951e-05,
+          "head_lr": 0.0004137627352553683
+        },
+        {
+          "epoch": 31,
+          "train_loss": 0.005438598887851823,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 1.1992132513804815e-05,
+          "head_lr": 0.0003796600131479659
+        },
+        {
+          "epoch": 32,
+          "train_loss": 0.0010092320835101026,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1019253581563263e-05,
+          "head_lr": 0.0003461460113097138
+        },
+        {
+          "epoch": 33,
+          "train_loss": 0.00344350968245769,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.0068204395469275e-05,
+          "head_lr": 0.0003133840065887519
+        },
+        {
+          "epoch": 34,
+          "train_loss": 0.002212313966588254,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 9.143618371558376e-06,
+          "head_lr": 0.0002815336121788557
+        },
+        {
+          "epoch": 35,
+          "train_loss": 0.0027955353541862047,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 8.250000000000002e-06,
+          "head_lr": 0.00025075000000000005
+        },
+        {
+          "epoch": 36,
+          "train_loss": 0.0023798047489697926,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 7.391702899674172e-06,
+          "head_lr": 0.00022118314471636195
+        },
+        {
+          "epoch": 37,
+          "train_loss": 0.0019305731134663998,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 6.572908607777954e-06,
+          "head_lr": 0.00019297709307483364
+        },
+        {
+          "epoch": 38,
+          "train_loss": 0.001087542042344655,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 5.797606207796554e-06,
+          "head_lr": 0.00016626926212375025
+        },
+        {
+          "epoch": 39,
+          "train_loss": 0.0004915527440591827,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.069572895089555e-06,
+          "head_lr": 0.00014118976973084363
+        },
+        {
+          "epoch": 40,
+          "train_loss": 0.0016558595318734743,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 4.3923555747748205e-06,
+          "head_lr": 0.00011786080066207051
+        },
+        {
+          "epoch": 41,
+          "train_loss": 0.0019220981865233518,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 3.769253581563264e-06,
+          "head_lr": 9.639601130971378e-05
+        },
+        {
+          "epoch": 42,
+          "train_loss": 0.0004918588166440171,
+          "train_accuracy": 1.0,
+          "backbone_lr": 3.203302605731824e-06,
+          "head_lr": 7.689997596986521e-05
+        },
+        {
+          "epoch": 43,
+          "train_loss": 0.0004443923095589413,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.6972599035455624e-06,
+          "head_lr": 5.9467677366966064e-05
+        },
+        {
+          "epoch": 44,
+          "train_loss": 0.0006066603003667006,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.2535908641822898e-06,
+          "head_lr": 4.418404390752091e-05
+        },
+        {
+          "epoch": 45,
+          "train_loss": 0.0013526154079408165,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.8744569986043297e-06,
+          "head_lr": 3.112353591743879e-05
+        },
+        {
+          "epoch": 46,
+          "train_loss": 0.0004817075539014952,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.5617054088943795e-06,
+          "head_lr": 2.034978287880982e-05
+        },
+        {
+          "epoch": 47,
+          "train_loss": 0.0007781363032622405,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.3168597893598177e-06,
+          "head_lr": 1.1915273433464056e-05
+        },
+        {
+          "epoch": 48,
+          "train_loss": 0.001317706525046508,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.1411130032472314e-06,
+          "head_lr": 5.861099663585658e-06
+        },
+        {
+          "epoch": 49,
+          "train_loss": 0.0004507889625369392,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.0353212712325491e-06,
+          "head_lr": 2.216756895217813e-06
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.0003121114115621882,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1e-06,
+          "head_lr": 1e-06
+        }
+      ],
+      "export_error": "ValueError(\"dict contains fields not in fieldnames: 'accuracy'\")"
+    },
+    {
+      "settings": {
+        "experiment_name": "convnextv2_tiny_no_ema",
+        "model_name": "convnextv2_tiny",
+        "pretrained": true,
+        "use_augmentation": true,
+        "use_label_smoothing": true,
+        "use_ema": false,
+        "evaluation_protocol": "The model is trained for a fixed number of epochs. The test set is evaluated once after training and is not used for model selection.",
+        "config": {
+          "data_root": "data/classifier_dataset",
+          "output_root": "results/classifier_training",
+          "run_mode": "ablations",
+          "single_model": "convnextv2_tiny",
+          "input_size": 224,
+          "num_classes": 12,
+          "num_epochs": 50,
+          "batch_size": 32,
+          "learning_rate_head": 0.001,
+          "learning_rate_backbone": 3e-05,
+          "weight_decay": 0.05,
+          "warmup_epochs": 5,
+          "warmup_start_factor": 0.1,
+          "num_workers": 4,
+          "prefetch_factor": 2,
+          "persistent_workers": true,
+          "pin_memory": true,
+          "use_amp": true,
+          "ema_decay": 0.999,
+          "label_smoothing": 0.05,
+          "use_random_resized_crop": true,
+          "use_horizontal_flip": true,
+          "use_color_jitter": true,
+          "use_random_erasing": true,
+          "random_erasing_probability": 0.2,
+          "use_tta": false,
+          "save_confusion_matrix_figure": true,
+          "save_full_checkpoint": true,
+          "save_loss_curve_figure": true,
+          "save_combined_loss_curve": true,
+          "loss_curve_moving_average_window": 5,
+          "seed": 42
+        },
+        "experiment_settings": {
+          "model_name": "convnextv2_tiny",
+          "pretrained": true,
+          "use_augmentation": true,
+          "use_label_smoothing": true,
+          "use_ema": false
+        }
+      },
+      "samples": {
+        "class_names": [
+          "Ancestral_Hall",
+          "Arch_Bridge",
+          "Beijing_Courtyard_House",
+          "Chinese_Pagoda",
+          "Chinese_Palace",
+          "Chinese_Pavilion",
+          "Fujian_Hakka_Tulou",
+          "Guangxi_Ganlan_Style_Stilt_Houses",
+          "Memorial_Archway",
+          "Shanxi_Cave_Dwellings",
+          "Traditional_Opera_Stage",
+          "Yunnan_one_seal_Courtyard_Houses"
+        ],
+        "train_count": 2962,
+        "test_count": 1274,
+        "train_class_counts": [
+          221,
+          238,
+          237,
+          325,
+          192,
+          255,
+          307,
+          222,
+          360,
+          239,
+          266,
+          100
+        ],
+        "test_class_counts": [
+          95,
+          102,
+          102,
+          140,
+          81,
+          110,
+          132,
+          96,
+          154,
+          103,
+          115,
+          44
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.9167974882260597,
+        "macro_precision": 0.9100539189287441,
+        "macro_recall": 0.9008827581093177,
+        "macro_f1": 0.9039761221162856,
+        "weighted_precision": 0.9183563276224581,
+        "weighted_recall": 0.9167974882260597,
+        "weighted_f1": 0.9166099511474932,
+        "per_class": [
+          {
+            "class_index": 0,
+            "class_name": "Ancestral_Hall",
+            "precision": 0.7821782178217822,
+            "recall": 0.8315789473684211,
+            "f1": 0.8061224489795918,
+            "accuracy": 0.8315789473684211,
+            "support": 95
+          },
+          {
+            "class_index": 1,
+            "class_name": "Arch_Bridge",
+            "precision": 0.9272727272727272,
+            "recall": 1.0,
+            "f1": 0.9622641509433962,
+            "accuracy": 1.0,
+            "support": 102
+          },
+          {
+            "class_index": 2,
+            "class_name": "Beijing_Courtyard_House",
+            "precision": 0.8611111111111112,
+            "recall": 0.9117647058823529,
+            "f1": 0.8857142857142857,
+            "accuracy": 0.9117647058823529,
+            "support": 102
+          },
+          {
+            "class_index": 3,
+            "class_name": "Chinese_Pagoda",
+            "precision": 1.0,
+            "recall": 0.9857142857142858,
+            "f1": 0.9928057553956835,
+            "accuracy": 0.9857142857142858,
+            "support": 140
+          },
+          {
+            "class_index": 4,
+            "class_name": "Chinese_Palace",
+            "precision": 0.9066666666666666,
+            "recall": 0.8395061728395061,
+            "f1": 0.8717948717948718,
+            "accuracy": 0.8395061728395061,
+            "support": 81
+          },
+          {
+            "class_index": 5,
+            "class_name": "Chinese_Pavilion",
+            "precision": 0.96,
+            "recall": 0.8727272727272727,
+            "f1": 0.9142857142857143,
+            "accuracy": 0.8727272727272727,
+            "support": 110
+          },
+          {
+            "class_index": 6,
+            "class_name": "Fujian_Hakka_Tulou",
+            "precision": 0.9774436090225563,
+            "recall": 0.9848484848484849,
+            "f1": 0.9811320754716981,
+            "accuracy": 0.9848484848484849,
+            "support": 132
+          },
+          {
+            "class_index": 7,
+            "class_name": "Guangxi_Ganlan_Style_Stilt_Houses",
+            "precision": 0.9072164948453608,
+            "recall": 0.9166666666666666,
+            "f1": 0.9119170984455959,
+            "accuracy": 0.9166666666666666,
+            "support": 96
+          },
+          {
+            "class_index": 8,
+            "class_name": "Memorial_Archway",
+            "precision": 0.9865771812080537,
+            "recall": 0.9545454545454546,
+            "f1": 0.9702970297029703,
+            "accuracy": 0.9545454545454546,
+            "support": 154
+          },
+          {
+            "class_index": 9,
+            "class_name": "Shanxi_Cave_Dwellings",
+            "precision": 0.944954128440367,
+            "recall": 1.0,
+            "f1": 0.9716981132075472,
+            "accuracy": 1.0,
+            "support": 103
+          },
+          {
+            "class_index": 10,
+            "class_name": "Traditional_Opera_Stage",
+            "precision": 0.7815126050420168,
+            "recall": 0.808695652173913,
+            "f1": 0.7948717948717948,
+            "accuracy": 0.808695652173913,
+            "support": 115
+          },
+          {
+            "class_index": 11,
+            "class_name": "Yunnan_one_seal_Courtyard_Houses",
+            "precision": 0.8857142857142857,
+            "recall": 0.7045454545454546,
+            "f1": 0.7848101265822784,
+            "accuracy": 0.7045454545454546,
+            "support": 44
+          }
+        ],
+        "loss": 0.5349799993461117
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.8284715302967687,
+          "train_accuracy": 0.48683322079675895,
+          "backbone_lr": 8.4e-06,
+          "head_lr": 0.00028
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8168239979467063,
+          "train_accuracy": 0.8396353814989872,
+          "backbone_lr": 1.3799999999999998e-05,
+          "head_lr": 0.00045999999999999996
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5635360818630453,
+          "train_accuracy": 0.912221471978393,
+          "backbone_lr": 1.9199999999999996e-05,
+          "head_lr": 0.0006399999999999999
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.4561231166909145,
+          "train_accuracy": 0.951046590141796,
+          "backbone_lr": 2.4599999999999995e-05,
+          "head_lr": 0.00082
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.38999417925267343,
+          "train_accuracy": 0.9777177582714383,
+          "backbone_lr": 3e-05,
+          "head_lr": 0.001
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.34789916021770756,
+          "train_accuracy": 0.9922349763673194,
+          "backbone_lr": 2.996467872876745e-05,
+          "head_lr": 0.0009987832431047822
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.32465237326754015,
+          "train_accuracy": 0.9979743416610398,
+          "backbone_lr": 2.9858886996752768e-05,
+          "head_lr": 0.0009951389003364144
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.31640130623541196,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 2.968314021064018e-05,
+          "head_lr": 0.000989084726566536
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.3139232751648624,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.943829459110562e-05,
+          "head_lr": 0.0009806502171211904
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.3078986077313484,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.912554300139567e-05,
+          "head_lr": 0.0009698764640825615
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.3091181123039354,
+          "train_accuracy": 0.9983119513841998,
+          "backbone_lr": 2.874640913581771e-05,
+          "head_lr": 0.0009568159560924792
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.3073836583128497,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.830274009645444e-05,
+          "head_lr": 0.0009415323226330341
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.3038890820995205,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.779669739426817e-05,
+          "head_lr": 0.0009241000240301347
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.30579050467836943,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 2.7230746418436735e-05,
+          "head_lr": 0.0009046039886902862
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.30619597873681303,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.6607644425225176e-05,
+          "head_lr": 0.0008831391993379294
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.30239800143934115,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.5930427104910437e-05,
+          "head_lr": 0.0008598102302691562
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.3020754666404093,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.520239379220344e-05,
+          "head_lr": 0.0008347307378762497
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.3021408927996041,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.442709139222204e-05,
+          "head_lr": 0.0008080229069251663
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.30012670608085207,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.3608297100325822e-05,
+          "head_lr": 0.000779816855283638
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.30118669677150967,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.2749999999999994e-05,
+          "head_lr": 0.0007502499999999999
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.3036105483870986,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.185638162844162e-05,
+          "head_lr": 0.0007194663878211441
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.3063599597876495,
+          "train_accuracy": 0.9979743416610398,
+          "backbone_lr": 2.093179560453072e-05,
+          "head_lr": 0.0006876159934112479
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.30229249550312615,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.9980746418436735e-05,
+          "head_lr": 0.0006548539886902862
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.30020172454311106,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.900786748619518e-05,
+          "head_lr": 0.000621339986852034
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.30058042760397596,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.801789857617049e-05,
+          "head_lr": 0.0005872372647446317
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.30084735380484395,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.7015662717380975e-05,
+          "head_lr": 0.0005527119674021929
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.30023949561611696,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.6006042702186265e-05,
+          "head_lr": 0.0005179322986028993
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.29989487683346433,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.4993957297813738e-05,
+          "head_lr": 0.0004830677013971009
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.2986125337723379,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.3984337282619025e-05,
+          "head_lr": 0.00044828803259780713
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.2991272432630244,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.298210142382951e-05,
+          "head_lr": 0.0004137627352553683
+        },
+        {
+          "epoch": 31,
+          "train_loss": 0.29879585381378443,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1992132513804815e-05,
+          "head_lr": 0.0003796600131479659
+        },
+        {
+          "epoch": 32,
+          "train_loss": 0.2999310344960704,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.1019253581563263e-05,
+          "head_lr": 0.0003461460113097138
+        },
+        {
+          "epoch": 33,
+          "train_loss": 0.2984231277384684,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.0068204395469275e-05,
+          "head_lr": 0.0003133840065887519
+        },
+        {
+          "epoch": 34,
+          "train_loss": 0.2980287617159244,
+          "train_accuracy": 1.0,
+          "backbone_lr": 9.143618371558376e-06,
+          "head_lr": 0.0002815336121788557
+        },
+        {
+          "epoch": 35,
+          "train_loss": 0.29893386414290923,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 8.250000000000002e-06,
+          "head_lr": 0.00025075000000000005
+        },
+        {
+          "epoch": 36,
+          "train_loss": 0.2977133179982718,
+          "train_accuracy": 1.0,
+          "backbone_lr": 7.391702899674172e-06,
+          "head_lr": 0.00022118314471636195
+        },
+        {
+          "epoch": 37,
+          "train_loss": 0.29745888995770103,
+          "train_accuracy": 1.0,
+          "backbone_lr": 6.572908607777954e-06,
+          "head_lr": 0.00019297709307483364
+        },
+        {
+          "epoch": 38,
+          "train_loss": 0.29888541822414155,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 5.797606207796554e-06,
+          "head_lr": 0.00016626926212375025
+        },
+        {
+          "epoch": 39,
+          "train_loss": 0.2975669188285341,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.069572895089555e-06,
+          "head_lr": 0.00014118976973084363
+        },
+        {
+          "epoch": 40,
+          "train_loss": 0.2984910700709171,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 4.3923555747748205e-06,
+          "head_lr": 0.00011786080066207051
+        },
+        {
+          "epoch": 41,
+          "train_loss": 0.29861462404001893,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 3.769253581563264e-06,
+          "head_lr": 9.639601130971378e-05
+        },
+        {
+          "epoch": 42,
+          "train_loss": 0.29776227210599937,
+          "train_accuracy": 1.0,
+          "backbone_lr": 3.203302605731824e-06,
+          "head_lr": 7.689997596986521e-05
+        },
+        {
+          "epoch": 43,
+          "train_loss": 0.29868127927838106,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.6972599035455624e-06,
+          "head_lr": 5.9467677366966064e-05
+        },
+        {
+          "epoch": 44,
+          "train_loss": 0.2974451960018565,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.2535908641822898e-06,
+          "head_lr": 4.418404390752091e-05
+        },
+        {
+          "epoch": 45,
+          "train_loss": 0.29732818145916157,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.8744569986043297e-06,
+          "head_lr": 3.112353591743879e-05
+        },
+        {
+          "epoch": 46,
+          "train_loss": 0.29783993023702376,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.5617054088943795e-06,
+          "head_lr": 2.034978287880982e-05
+        },
+        {
+          "epoch": 47,
+          "train_loss": 0.2974562187359029,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.3168597893598177e-06,
+          "head_lr": 1.1915273433464056e-05
+        },
+        {
+          "epoch": 48,
+          "train_loss": 0.2973748715562968,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1411130032472314e-06,
+          "head_lr": 5.861099663585658e-06
+        },
+        {
+          "epoch": 49,
+          "train_loss": 0.29733169744901766,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.0353212712325491e-06,
+          "head_lr": 2.216756895217813e-06
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.2975338759412643,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1e-06,
+          "head_lr": 1e-06
+        }
+      ],
+      "export_error": "ValueError(\"dict contains fields not in fieldnames: 'accuracy'\")"
+    },
+    {
+      "settings": {
+        "experiment_name": "convnextv2_tiny_plain",
+        "model_name": "convnextv2_tiny",
+        "pretrained": true,
+        "use_augmentation": false,
+        "use_label_smoothing": false,
+        "use_ema": false,
+        "evaluation_protocol": "The model is trained for a fixed number of epochs. The test set is evaluated once after training and is not used for model selection.",
+        "config": {
+          "data_root": "data/classifier_dataset",
+          "output_root": "results/classifier_training",
+          "run_mode": "ablations",
+          "single_model": "convnextv2_tiny",
+          "input_size": 224,
+          "num_classes": 12,
+          "num_epochs": 50,
+          "batch_size": 32,
+          "learning_rate_head": 0.001,
+          "learning_rate_backbone": 3e-05,
+          "weight_decay": 0.05,
+          "warmup_epochs": 5,
+          "warmup_start_factor": 0.1,
+          "num_workers": 4,
+          "prefetch_factor": 2,
+          "persistent_workers": true,
+          "pin_memory": true,
+          "use_amp": true,
+          "ema_decay": 0.999,
+          "label_smoothing": 0.05,
+          "use_random_resized_crop": true,
+          "use_horizontal_flip": true,
+          "use_color_jitter": true,
+          "use_random_erasing": true,
+          "random_erasing_probability": 0.2,
+          "use_tta": false,
+          "save_confusion_matrix_figure": true,
+          "save_full_checkpoint": true,
+          "save_loss_curve_figure": true,
+          "save_combined_loss_curve": true,
+          "loss_curve_moving_average_window": 5,
+          "seed": 42
+        },
+        "experiment_settings": {
+          "model_name": "convnextv2_tiny",
+          "pretrained": true,
+          "use_augmentation": false,
+          "use_label_smoothing": false,
+          "use_ema": false
+        }
+      },
+      "samples": {
+        "class_names": [
+          "Ancestral_Hall",
+          "Arch_Bridge",
+          "Beijing_Courtyard_House",
+          "Chinese_Pagoda",
+          "Chinese_Palace",
+          "Chinese_Pavilion",
+          "Fujian_Hakka_Tulou",
+          "Guangxi_Ganlan_Style_Stilt_Houses",
+          "Memorial_Archway",
+          "Shanxi_Cave_Dwellings",
+          "Traditional_Opera_Stage",
+          "Yunnan_one_seal_Courtyard_Houses"
+        ],
+        "train_count": 2962,
+        "test_count": 1274,
+        "train_class_counts": [
+          221,
+          238,
+          237,
+          325,
+          192,
+          255,
+          307,
+          222,
+          360,
+          239,
+          266,
+          100
+        ],
+        "test_class_counts": [
+          95,
+          102,
+          102,
+          140,
+          81,
+          110,
+          132,
+          96,
+          154,
+          103,
+          115,
+          44
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.9191522762951334,
+        "macro_precision": 0.9108363097096664,
+        "macro_recall": 0.9076773832345091,
+        "macro_f1": 0.9086640167774669,
+        "weighted_precision": 0.9196325542406478,
+        "weighted_recall": 0.9191522762951334,
+        "weighted_f1": 0.9189255326036507,
+        "per_class": [
+          {
+            "class_index": 0,
+            "class_name": "Ancestral_Hall",
+            "precision": 0.7884615384615384,
+            "recall": 0.8631578947368421,
+            "f1": 0.8241206030150754,
+            "accuracy": 0.8631578947368421,
+            "support": 95
+          },
+          {
+            "class_index": 1,
+            "class_name": "Arch_Bridge",
+            "precision": 0.9528301886792453,
+            "recall": 0.9901960784313726,
+            "f1": 0.9711538461538461,
+            "accuracy": 0.9901960784313726,
+            "support": 102
+          },
+          {
+            "class_index": 2,
+            "class_name": "Beijing_Courtyard_House",
+            "precision": 0.8773584905660378,
+            "recall": 0.9117647058823529,
+            "f1": 0.8942307692307693,
+            "accuracy": 0.9117647058823529,
+            "support": 102
+          },
+          {
+            "class_index": 3,
+            "class_name": "Chinese_Pagoda",
+            "precision": 1.0,
+            "recall": 0.9857142857142858,
+            "f1": 0.9928057553956835,
+            "accuracy": 0.9857142857142858,
+            "support": 140
+          },
+          {
+            "class_index": 4,
+            "class_name": "Chinese_Palace",
+            "precision": 0.8933333333333333,
+            "recall": 0.8271604938271605,
+            "f1": 0.8589743589743589,
+            "accuracy": 0.8271604938271605,
+            "support": 81
+          },
+          {
+            "class_index": 5,
+            "class_name": "Chinese_Pavilion",
+            "precision": 0.9245283018867925,
+            "recall": 0.8909090909090909,
+            "f1": 0.9074074074074074,
+            "accuracy": 0.8909090909090909,
+            "support": 110
+          },
+          {
+            "class_index": 6,
+            "class_name": "Fujian_Hakka_Tulou",
+            "precision": 0.9774436090225563,
+            "recall": 0.9848484848484849,
+            "f1": 0.9811320754716981,
+            "accuracy": 0.9848484848484849,
+            "support": 132
+          },
+          {
+            "class_index": 7,
+            "class_name": "Guangxi_Ganlan_Style_Stilt_Houses",
+            "precision": 0.9166666666666666,
+            "recall": 0.9166666666666666,
+            "f1": 0.9166666666666666,
+            "accuracy": 0.9166666666666666,
+            "support": 96
+          },
+          {
+            "class_index": 8,
+            "class_name": "Memorial_Archway",
+            "precision": 0.9866666666666667,
+            "recall": 0.961038961038961,
+            "f1": 0.9736842105263158,
+            "accuracy": 0.961038961038961,
+            "support": 154
+          },
+          {
+            "class_index": 9,
+            "class_name": "Shanxi_Cave_Dwellings",
+            "precision": 0.944954128440367,
+            "recall": 1.0,
+            "f1": 0.9716981132075472,
+            "accuracy": 1.0,
+            "support": 103
+          },
+          {
+            "class_index": 10,
+            "class_name": "Traditional_Opera_Stage",
+            "precision": 0.7927927927927928,
+            "recall": 0.7652173913043478,
+            "f1": 0.7787610619469026,
+            "accuracy": 0.7652173913043478,
+            "support": 115
+          },
+          {
+            "class_index": 11,
+            "class_name": "Yunnan_one_seal_Courtyard_Houses",
+            "precision": 0.875,
+            "recall": 0.7954545454545454,
+            "f1": 0.8333333333333334,
+            "accuracy": 0.7954545454545454,
+            "support": 44
+          }
+        ],
+        "loss": 0.3782434089217493
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.9280020887186848,
+          "train_accuracy": 0.4220121539500338,
+          "backbone_lr": 8.4e-06,
+          "head_lr": 0.00028
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6495321840148451,
+          "train_accuracy": 0.8386225523295071,
+          "backbone_lr": 1.3799999999999998e-05,
+          "head_lr": 0.00045999999999999996
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.2800891504426167,
+          "train_accuracy": 0.9280891289669142,
+          "backbone_lr": 1.9199999999999996e-05,
+          "head_lr": 0.0006399999999999999
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.1281612122445232,
+          "train_accuracy": 0.9702903443619176,
+          "backbone_lr": 2.4599999999999995e-05,
+          "head_lr": 0.00082
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.04552127069754024,
+          "train_accuracy": 0.9939230249831195,
+          "backbone_lr": 3e-05,
+          "head_lr": 0.001
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.013873010772864593,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.996467872876745e-05,
+          "head_lr": 0.0009987832431047822
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.005903680770168084,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.9858886996752768e-05,
+          "head_lr": 0.0009951389003364144
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.00415813073561169,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.968314021064018e-05,
+          "head_lr": 0.000989084726566536
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.002711289521331278,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.943829459110562e-05,
+          "head_lr": 0.0009806502171211904
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.001615924862808322,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.912554300139567e-05,
+          "head_lr": 0.0009698764640825615
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.0012347862818297237,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.874640913581771e-05,
+          "head_lr": 0.0009568159560924792
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.001005286626438538,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.830274009645444e-05,
+          "head_lr": 0.0009415323226330341
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.0008434713250598358,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.779669739426817e-05,
+          "head_lr": 0.0009241000240301347
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.0007207051956658878,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.7230746418436735e-05,
+          "head_lr": 0.0009046039886902862
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.0006277561590992352,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.6607644425225176e-05,
+          "head_lr": 0.0008831391993379294
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.0005530991077155521,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.5930427104910437e-05,
+          "head_lr": 0.0008598102302691562
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.0004927863710684731,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.520239379220344e-05,
+          "head_lr": 0.0008347307378762497
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.0004431961518644741,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.442709139222204e-05,
+          "head_lr": 0.0008080229069251663
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.0004019735230162493,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.3608297100325822e-05,
+          "head_lr": 0.000779816855283638
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.00036649793322159735,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.2749999999999994e-05,
+          "head_lr": 0.0007502499999999999
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.0003368642425052488,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.185638162844162e-05,
+          "head_lr": 0.0007194663878211441
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.0003110302774821063,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.093179560453072e-05,
+          "head_lr": 0.0006876159934112479
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.0002886859006308155,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.9980746418436735e-05,
+          "head_lr": 0.0006548539886902862
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.0002695457263829867,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.900786748619518e-05,
+          "head_lr": 0.000621339986852034
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.0002521994063918555,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.801789857617049e-05,
+          "head_lr": 0.0005872372647446317
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.00023711488345609777,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.7015662717380975e-05,
+          "head_lr": 0.0005527119674021929
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.00022373277544478491,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.6006042702186265e-05,
+          "head_lr": 0.0005179322986028993
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.00021197242881974758,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.4993957297813738e-05,
+          "head_lr": 0.0004830677013971009
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.00020135624198542354,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.3984337282619025e-05,
+          "head_lr": 0.00044828803259780713
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.000191715542827736,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.298210142382951e-05,
+          "head_lr": 0.0004137627352553683
+        },
+        {
+          "epoch": 31,
+          "train_loss": 0.00018317598013384493,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1992132513804815e-05,
+          "head_lr": 0.0003796600131479659
+        },
+        {
+          "epoch": 32,
+          "train_loss": 0.00017564084221904339,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1019253581563263e-05,
+          "head_lr": 0.0003461460113097138
+        },
+        {
+          "epoch": 33,
+          "train_loss": 0.0001689001243714945,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.0068204395469275e-05,
+          "head_lr": 0.0003133840065887519
+        },
+        {
+          "epoch": 34,
+          "train_loss": 0.00016271943262379535,
+          "train_accuracy": 1.0,
+          "backbone_lr": 9.143618371558376e-06,
+          "head_lr": 0.0002815336121788557
+        },
+        {
+          "epoch": 35,
+          "train_loss": 0.00015730241277103565,
+          "train_accuracy": 1.0,
+          "backbone_lr": 8.250000000000002e-06,
+          "head_lr": 0.00025075000000000005
+        },
+        {
+          "epoch": 36,
+          "train_loss": 0.00015227827649113296,
+          "train_accuracy": 1.0,
+          "backbone_lr": 7.391702899674172e-06,
+          "head_lr": 0.00022118314471636195
+        },
+        {
+          "epoch": 37,
+          "train_loss": 0.00014790572645567146,
+          "train_accuracy": 1.0,
+          "backbone_lr": 6.572908607777954e-06,
+          "head_lr": 0.00019297709307483364
+        },
+        {
+          "epoch": 38,
+          "train_loss": 0.00014402321428297134,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.797606207796554e-06,
+          "head_lr": 0.00016626926212375025
+        },
+        {
+          "epoch": 39,
+          "train_loss": 0.00014063198771870116,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.069572895089555e-06,
+          "head_lr": 0.00014118976973084363
+        },
+        {
+          "epoch": 40,
+          "train_loss": 0.00013748175544709226,
+          "train_accuracy": 1.0,
+          "backbone_lr": 4.3923555747748205e-06,
+          "head_lr": 0.00011786080066207051
+        },
+        {
+          "epoch": 41,
+          "train_loss": 0.0001348562533298261,
+          "train_accuracy": 1.0,
+          "backbone_lr": 3.769253581563264e-06,
+          "head_lr": 9.639601130971378e-05
+        },
+        {
+          "epoch": 42,
+          "train_loss": 0.000132506598801315,
+          "train_accuracy": 1.0,
+          "backbone_lr": 3.203302605731824e-06,
+          "head_lr": 7.689997596986521e-05
+        },
+        {
+          "epoch": 43,
+          "train_loss": 0.0001304939258133849,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.6972599035455624e-06,
+          "head_lr": 5.9467677366966064e-05
+        },
+        {
+          "epoch": 44,
+          "train_loss": 0.00012878853271322785,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.2535908641822898e-06,
+          "head_lr": 4.418404390752091e-05
+        },
+        {
+          "epoch": 45,
+          "train_loss": 0.00012735387587353554,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.8744569986043297e-06,
+          "head_lr": 3.112353591743879e-05
+        },
+        {
+          "epoch": 46,
+          "train_loss": 0.00012616649179994982,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.5617054088943795e-06,
+          "head_lr": 2.034978287880982e-05
+        },
+        {
+          "epoch": 47,
+          "train_loss": 0.00012517961433140346,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.3168597893598177e-06,
+          "head_lr": 1.1915273433464056e-05
+        },
+        {
+          "epoch": 48,
+          "train_loss": 0.0001244315177119374,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1411130032472314e-06,
+          "head_lr": 5.861099663585658e-06
+        },
+        {
+          "epoch": 49,
+          "train_loss": 0.00012379768007298288,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.0353212712325491e-06,
+          "head_lr": 2.216756895217813e-06
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.00012326985095515358,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1e-06,
+          "head_lr": 1e-06
+        }
+      ],
+      "export_error": "ValueError(\"dict contains fields not in fieldnames: 'accuracy'\")"
+    },
+    {
+      "settings": {
+        "experiment_name": "swin_tiny_full",
+        "model_name": "swin_tiny",
+        "pretrained": true,
+        "use_augmentation": true,
+        "use_label_smoothing": true,
+        "use_ema": true,
+        "evaluation_protocol": "The model is trained for a fixed number of epochs. The test set is evaluated once after training and is not used for model selection.",
+        "config": {
+          "data_root": "data/classifier_dataset",
+          "output_root": "results/classifier_training",
+          "run_mode": "ablations",
+          "single_model": "convnextv2_tiny",
+          "input_size": 224,
+          "num_classes": 12,
+          "num_epochs": 50,
+          "batch_size": 32,
+          "learning_rate_head": 0.001,
+          "learning_rate_backbone": 3e-05,
+          "weight_decay": 0.05,
+          "warmup_epochs": 5,
+          "warmup_start_factor": 0.1,
+          "num_workers": 4,
+          "prefetch_factor": 2,
+          "persistent_workers": true,
+          "pin_memory": true,
+          "use_amp": true,
+          "ema_decay": 0.999,
+          "label_smoothing": 0.05,
+          "use_random_resized_crop": true,
+          "use_horizontal_flip": true,
+          "use_color_jitter": true,
+          "use_random_erasing": true,
+          "random_erasing_probability": 0.2,
+          "use_tta": false,
+          "save_confusion_matrix_figure": true,
+          "save_full_checkpoint": true,
+          "save_loss_curve_figure": true,
+          "save_combined_loss_curve": true,
+          "loss_curve_moving_average_window": 5,
+          "seed": 42
+        },
+        "experiment_settings": {
+          "model_name": "swin_tiny",
+          "pretrained": true,
+          "use_augmentation": true,
+          "use_label_smoothing": true,
+          "use_ema": true
+        }
+      },
+      "samples": {
+        "class_names": [
+          "Ancestral_Hall",
+          "Arch_Bridge",
+          "Beijing_Courtyard_House",
+          "Chinese_Pagoda",
+          "Chinese_Palace",
+          "Chinese_Pavilion",
+          "Fujian_Hakka_Tulou",
+          "Guangxi_Ganlan_Style_Stilt_Houses",
+          "Memorial_Archway",
+          "Shanxi_Cave_Dwellings",
+          "Traditional_Opera_Stage",
+          "Yunnan_one_seal_Courtyard_Houses"
+        ],
+        "train_count": 2962,
+        "test_count": 1274,
+        "train_class_counts": [
+          221,
+          238,
+          237,
+          325,
+          192,
+          255,
+          307,
+          222,
+          360,
+          239,
+          266,
+          100
+        ],
+        "test_class_counts": [
+          95,
+          102,
+          102,
+          140,
+          81,
+          110,
+          132,
+          96,
+          154,
+          103,
+          115,
+          44
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.9207221350078493,
+        "macro_precision": 0.9176612958162318,
+        "macro_recall": 0.9063652413397127,
+        "macro_f1": 0.9094720538535924,
+        "weighted_precision": 0.9225649937983876,
+        "weighted_recall": 0.9207221350078493,
+        "weighted_f1": 0.9197354877941406,
+        "per_class": [
+          {
+            "class_index": 0,
+            "class_name": "Ancestral_Hall",
+            "precision": 0.794392523364486,
+            "recall": 0.8947368421052632,
+            "f1": 0.8415841584158416,
+            "accuracy": 0.8947368421052632,
+            "support": 95
+          },
+          {
+            "class_index": 1,
+            "class_name": "Arch_Bridge",
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714,
+            "accuracy": 1.0,
+            "support": 102
+          },
+          {
+            "class_index": 2,
+            "class_name": "Beijing_Courtyard_House",
+            "precision": 0.8032786885245902,
+            "recall": 0.9607843137254902,
+            "f1": 0.875,
+            "accuracy": 0.9607843137254902,
+            "support": 102
+          },
+          {
+            "class_index": 3,
+            "class_name": "Chinese_Pagoda",
+            "precision": 0.9928057553956835,
+            "recall": 0.9857142857142858,
+            "f1": 0.989247311827957,
+            "accuracy": 0.9857142857142858,
+            "support": 140
+          },
+          {
+            "class_index": 4,
+            "class_name": "Chinese_Palace",
+            "precision": 0.9014084507042254,
+            "recall": 0.7901234567901234,
+            "f1": 0.8421052631578947,
+            "accuracy": 0.7901234567901234,
+            "support": 81
+          },
+          {
+            "class_index": 5,
+            "class_name": "Chinese_Pavilion",
+            "precision": 0.9532710280373832,
+            "recall": 0.9272727272727272,
+            "f1": 0.9400921658986175,
+            "accuracy": 0.9272727272727272,
+            "support": 110
+          },
+          {
+            "class_index": 6,
+            "class_name": "Fujian_Hakka_Tulou",
+            "precision": 0.9558823529411765,
+            "recall": 0.9848484848484849,
+            "f1": 0.9701492537313433,
+            "accuracy": 0.9848484848484849,
+            "support": 132
+          },
+          {
+            "class_index": 7,
+            "class_name": "Guangxi_Ganlan_Style_Stilt_Houses",
+            "precision": 0.945054945054945,
+            "recall": 0.8958333333333334,
+            "f1": 0.9197860962566845,
+            "accuracy": 0.8958333333333334,
+            "support": 96
+          },
+          {
+            "class_index": 8,
+            "class_name": "Memorial_Archway",
+            "precision": 0.9868421052631579,
+            "recall": 0.974025974025974,
+            "f1": 0.9803921568627451,
+            "accuracy": 0.974025974025974,
+            "support": 154
+          },
+          {
+            "class_index": 9,
+            "class_name": "Shanxi_Cave_Dwellings",
+            "precision": 0.9716981132075472,
+            "recall": 1.0,
+            "f1": 0.9856459330143541,
+            "accuracy": 1.0,
+            "support": 103
+          },
+          {
+            "class_index": 10,
+            "class_name": "Traditional_Opera_Stage",
+            "precision": 0.82,
+            "recall": 0.7130434782608696,
+            "f1": 0.7627906976744186,
+            "accuracy": 0.7130434782608696,
+            "support": 115
+          },
+          {
+            "class_index": 11,
+            "class_name": "Yunnan_one_seal_Courtyard_Houses",
+            "precision": 0.9428571428571428,
+            "recall": 0.75,
+            "f1": 0.8354430379746836,
+            "accuracy": 0.75,
+            "support": 44
+          }
+        ],
+        "loss": 0.5295956106724882
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 2.108039555076326,
+          "train_accuracy": 0.42133693450371373,
+          "backbone_lr": 8.4e-06,
+          "head_lr": 0.00028
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.9554426005206987,
+          "train_accuracy": 0.8075624577987845,
+          "backbone_lr": 1.3799999999999998e-05,
+          "head_lr": 0.00045999999999999996
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6384001530802467,
+          "train_accuracy": 0.8916272788656313,
+          "backbone_lr": 1.9199999999999996e-05,
+          "head_lr": 0.0006399999999999999
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.5361435312745058,
+          "train_accuracy": 0.9294395678595544,
+          "backbone_lr": 2.4599999999999995e-05,
+          "head_lr": 0.00082
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4679725664761483,
+          "train_accuracy": 0.9537474679270763,
+          "backbone_lr": 3e-05,
+          "head_lr": 0.001
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.41188402980022704,
+          "train_accuracy": 0.9770425388251182,
+          "backbone_lr": 2.996467872876745e-05,
+          "head_lr": 0.0009987832431047822
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3767934771585432,
+          "train_accuracy": 0.9895340985820391,
+          "backbone_lr": 2.9858886996752768e-05,
+          "head_lr": 0.0009951389003364144
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3548663918188019,
+          "train_accuracy": 0.9929101958136395,
+          "backbone_lr": 2.968314021064018e-05,
+          "head_lr": 0.000989084726566536
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.34828977756690205,
+          "train_accuracy": 0.9939230249831195,
+          "backbone_lr": 2.943829459110562e-05,
+          "head_lr": 0.0009806502171211904
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.33470652435052883,
+          "train_accuracy": 0.9972991222147198,
+          "backbone_lr": 2.912554300139567e-05,
+          "head_lr": 0.0009698764640825615
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.3334250287539568,
+          "train_accuracy": 0.9983119513841998,
+          "backbone_lr": 2.874640913581771e-05,
+          "head_lr": 0.0009568159560924792
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.32818349266197133,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.830274009645444e-05,
+          "head_lr": 0.0009415323226330341
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.324452743024781,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.779669739426817e-05,
+          "head_lr": 0.0009241000240301347
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.323480697035548,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 2.7230746418436735e-05,
+          "head_lr": 0.0009046039886902862
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.3183826909404925,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.6607644425225176e-05,
+          "head_lr": 0.0008831391993379294
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.3181620995632947,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.5930427104910437e-05,
+          "head_lr": 0.0008598102302691562
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.3176982941295874,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 2.520239379220344e-05,
+          "head_lr": 0.0008347307378762497
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.31705298114273694,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.442709139222204e-05,
+          "head_lr": 0.0008080229069251663
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.3182601499887514,
+          "train_accuracy": 0.9983119513841998,
+          "backbone_lr": 2.3608297100325822e-05,
+          "head_lr": 0.000779816855283638
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.31642887336349745,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.2749999999999994e-05,
+          "head_lr": 0.0007502499999999999
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.3143528470471451,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.185638162844162e-05,
+          "head_lr": 0.0007194663878211441
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.3108506010723307,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.093179560453072e-05,
+          "head_lr": 0.0006876159934112479
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.31108126084519594,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 1.9980746418436735e-05,
+          "head_lr": 0.0006548539886902862
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.30969570574126154,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.900786748619518e-05,
+          "head_lr": 0.000621339986852034
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.3092023359610373,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.801789857617049e-05,
+          "head_lr": 0.0005872372647446317
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.30889364571928735,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.7015662717380975e-05,
+          "head_lr": 0.0005527119674021929
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.307891940503085,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.6006042702186265e-05,
+          "head_lr": 0.0005179322986028993
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.30812738239161475,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 1.4993957297813738e-05,
+          "head_lr": 0.0004830677013971009
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.3081510290956272,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 1.3984337282619025e-05,
+          "head_lr": 0.00044828803259780713
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.3051499372233739,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.298210142382951e-05,
+          "head_lr": 0.0004137627352553683
+        },
+        {
+          "epoch": 31,
+          "train_loss": 0.30650885054020366,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.1992132513804815e-05,
+          "head_lr": 0.0003796600131479659
+        },
+        {
+          "epoch": 32,
+          "train_loss": 0.3059956815740211,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.1019253581563263e-05,
+          "head_lr": 0.0003461460113097138
+        },
+        {
+          "epoch": 33,
+          "train_loss": 0.3079955493936983,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 1.0068204395469275e-05,
+          "head_lr": 0.0003133840065887519
+        },
+        {
+          "epoch": 34,
+          "train_loss": 0.30574243759722586,
+          "train_accuracy": 1.0,
+          "backbone_lr": 9.143618371558376e-06,
+          "head_lr": 0.0002815336121788557
+        },
+        {
+          "epoch": 35,
+          "train_loss": 0.3060370676023263,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 8.250000000000002e-06,
+          "head_lr": 0.00025075000000000005
+        },
+        {
+          "epoch": 36,
+          "train_loss": 0.30507509990932974,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 7.391702899674172e-06,
+          "head_lr": 0.00022118314471636195
+        },
+        {
+          "epoch": 37,
+          "train_loss": 0.3043727034012423,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 6.572908607777954e-06,
+          "head_lr": 0.00019297709307483364
+        },
+        {
+          "epoch": 38,
+          "train_loss": 0.3055096868724939,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 5.797606207796554e-06,
+          "head_lr": 0.00016626926212375025
+        },
+        {
+          "epoch": 39,
+          "train_loss": 0.3039864254593447,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.069572895089555e-06,
+          "head_lr": 0.00014118976973084363
+        },
+        {
+          "epoch": 40,
+          "train_loss": 0.30472686540669963,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 4.3923555747748205e-06,
+          "head_lr": 0.00011786080066207051
+        },
+        {
+          "epoch": 41,
+          "train_loss": 0.3035915346865232,
+          "train_accuracy": 1.0,
+          "backbone_lr": 3.769253581563264e-06,
+          "head_lr": 9.639601130971378e-05
+        },
+        {
+          "epoch": 42,
+          "train_loss": 0.30516358684801237,
+          "train_accuracy": 1.0,
+          "backbone_lr": 3.203302605731824e-06,
+          "head_lr": 7.689997596986521e-05
+        },
+        {
+          "epoch": 43,
+          "train_loss": 0.30316877584454177,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.6972599035455624e-06,
+          "head_lr": 5.9467677366966064e-05
+        },
+        {
+          "epoch": 44,
+          "train_loss": 0.30338735903621444,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.2535908641822898e-06,
+          "head_lr": 4.418404390752091e-05
+        },
+        {
+          "epoch": 45,
+          "train_loss": 0.30456173156339683,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.8744569986043297e-06,
+          "head_lr": 3.112353591743879e-05
+        },
+        {
+          "epoch": 46,
+          "train_loss": 0.3033944585289527,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.5617054088943795e-06,
+          "head_lr": 2.034978287880982e-05
+        },
+        {
+          "epoch": 47,
+          "train_loss": 0.304202997245795,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.3168597893598177e-06,
+          "head_lr": 1.1915273433464056e-05
+        },
+        {
+          "epoch": 48,
+          "train_loss": 0.30372431278631223,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.1411130032472314e-06,
+          "head_lr": 5.861099663585658e-06
+        },
+        {
+          "epoch": 49,
+          "train_loss": 0.30346762206327427,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.0353212712325491e-06,
+          "head_lr": 2.216756895217813e-06
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.3025974149964775,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1e-06,
+          "head_lr": 1e-06
+        }
+      ],
+      "export_error": "ValueError(\"dict contains fields not in fieldnames: 'accuracy'\")"
+    },
+    {
+      "settings": {
+        "experiment_name": "swin_tiny_no_augmentation",
+        "model_name": "swin_tiny",
+        "pretrained": true,
+        "use_augmentation": false,
+        "use_label_smoothing": true,
+        "use_ema": true,
+        "evaluation_protocol": "The model is trained for a fixed number of epochs. The test set is evaluated once after training and is not used for model selection.",
+        "config": {
+          "data_root": "data/classifier_dataset",
+          "output_root": "results/classifier_training",
+          "run_mode": "ablations",
+          "single_model": "convnextv2_tiny",
+          "input_size": 224,
+          "num_classes": 12,
+          "num_epochs": 50,
+          "batch_size": 32,
+          "learning_rate_head": 0.001,
+          "learning_rate_backbone": 3e-05,
+          "weight_decay": 0.05,
+          "warmup_epochs": 5,
+          "warmup_start_factor": 0.1,
+          "num_workers": 4,
+          "prefetch_factor": 2,
+          "persistent_workers": true,
+          "pin_memory": true,
+          "use_amp": true,
+          "ema_decay": 0.999,
+          "label_smoothing": 0.05,
+          "use_random_resized_crop": true,
+          "use_horizontal_flip": true,
+          "use_color_jitter": true,
+          "use_random_erasing": true,
+          "random_erasing_probability": 0.2,
+          "use_tta": false,
+          "save_confusion_matrix_figure": true,
+          "save_full_checkpoint": true,
+          "save_loss_curve_figure": true,
+          "save_combined_loss_curve": true,
+          "loss_curve_moving_average_window": 5,
+          "seed": 42
+        },
+        "experiment_settings": {
+          "model_name": "swin_tiny",
+          "pretrained": true,
+          "use_augmentation": false,
+          "use_label_smoothing": true,
+          "use_ema": true
+        }
+      },
+      "samples": {
+        "class_names": [
+          "Ancestral_Hall",
+          "Arch_Bridge",
+          "Beijing_Courtyard_House",
+          "Chinese_Pagoda",
+          "Chinese_Palace",
+          "Chinese_Pavilion",
+          "Fujian_Hakka_Tulou",
+          "Guangxi_Ganlan_Style_Stilt_Houses",
+          "Memorial_Archway",
+          "Shanxi_Cave_Dwellings",
+          "Traditional_Opera_Stage",
+          "Yunnan_one_seal_Courtyard_Houses"
+        ],
+        "train_count": 2962,
+        "test_count": 1274,
+        "train_class_counts": [
+          221,
+          238,
+          237,
+          325,
+          192,
+          255,
+          307,
+          222,
+          360,
+          239,
+          266,
+          100
+        ],
+        "test_class_counts": [
+          95,
+          102,
+          102,
+          140,
+          81,
+          110,
+          132,
+          96,
+          154,
+          103,
+          115,
+          44
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.9113029827315542,
+        "macro_precision": 0.9051814200906857,
+        "macro_recall": 0.8974862170172216,
+        "macro_f1": 0.8999621668535035,
+        "weighted_precision": 0.911886069082611,
+        "weighted_recall": 0.9113029827315542,
+        "weighted_f1": 0.9105362252778207,
+        "per_class": [
+          {
+            "class_index": 0,
+            "class_name": "Ancestral_Hall",
+            "precision": 0.7641509433962265,
+            "recall": 0.8526315789473684,
+            "f1": 0.8059701492537313,
+            "accuracy": 0.8526315789473684,
+            "support": 95
+          },
+          {
+            "class_index": 1,
+            "class_name": "Arch_Bridge",
+            "precision": 0.9439252336448598,
+            "recall": 0.9901960784313726,
+            "f1": 0.9665071770334929,
+            "accuracy": 0.9901960784313726,
+            "support": 102
+          },
+          {
+            "class_index": 2,
+            "class_name": "Beijing_Courtyard_House",
+            "precision": 0.8558558558558559,
+            "recall": 0.9313725490196079,
+            "f1": 0.892018779342723,
+            "accuracy": 0.9313725490196079,
+            "support": 102
+          },
+          {
+            "class_index": 3,
+            "class_name": "Chinese_Pagoda",
+            "precision": 0.9577464788732394,
+            "recall": 0.9714285714285714,
+            "f1": 0.9645390070921985,
+            "accuracy": 0.9714285714285714,
+            "support": 140
+          },
+          {
+            "class_index": 4,
+            "class_name": "Chinese_Palace",
+            "precision": 0.8571428571428571,
+            "recall": 0.7407407407407407,
+            "f1": 0.7947019867549668,
+            "accuracy": 0.7407407407407407,
+            "support": 81
+          },
+          {
+            "class_index": 5,
+            "class_name": "Chinese_Pavilion",
+            "precision": 0.9433962264150944,
+            "recall": 0.9090909090909091,
+            "f1": 0.9259259259259259,
+            "accuracy": 0.9090909090909091,
+            "support": 110
+          },
+          {
+            "class_index": 6,
+            "class_name": "Fujian_Hakka_Tulou",
+            "precision": 0.9565217391304348,
+            "recall": 1.0,
+            "f1": 0.9777777777777777,
+            "accuracy": 1.0,
+            "support": 132
+          },
+          {
+            "class_index": 7,
+            "class_name": "Guangxi_Ganlan_Style_Stilt_Houses",
+            "precision": 0.9777777777777777,
+            "recall": 0.9166666666666666,
+            "f1": 0.946236559139785,
+            "accuracy": 0.9166666666666666,
+            "support": 96
+          },
+          {
+            "class_index": 8,
+            "class_name": "Memorial_Archway",
+            "precision": 0.9865771812080537,
+            "recall": 0.9545454545454546,
+            "f1": 0.9702970297029703,
+            "accuracy": 0.9545454545454546,
+            "support": 154
+          },
+          {
+            "class_index": 9,
+            "class_name": "Shanxi_Cave_Dwellings",
+            "precision": 0.9537037037037037,
+            "recall": 1.0,
+            "f1": 0.976303317535545,
+            "accuracy": 1.0,
+            "support": 103
+          },
+          {
+            "class_index": 10,
+            "class_name": "Traditional_Opera_Stage",
+            "precision": 0.7706422018348624,
+            "recall": 0.7304347826086957,
+            "f1": 0.75,
+            "accuracy": 0.7304347826086957,
+            "support": 115
+          },
+          {
+            "class_index": 11,
+            "class_name": "Yunnan_one_seal_Courtyard_Houses",
+            "precision": 0.8947368421052632,
+            "recall": 0.7727272727272727,
+            "f1": 0.8292682926829268,
+            "accuracy": 0.7727272727272727,
+            "support": 44
+          }
+        ],
+        "loss": 0.551363972704302
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 2.029615810076825,
+          "train_accuracy": 0.4706279540850776,
+          "backbone_lr": 8.4e-06,
+          "head_lr": 0.00028
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.9156256755568706,
+          "train_accuracy": 0.8193787981093855,
+          "backbone_lr": 1.3799999999999998e-05,
+          "head_lr": 0.00045999999999999996
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6072358782029007,
+          "train_accuracy": 0.9071573261309925,
+          "backbone_lr": 1.9199999999999996e-05,
+          "head_lr": 0.0006399999999999999
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.49643473179255043,
+          "train_accuracy": 0.9523970290344362,
+          "backbone_lr": 2.4599999999999995e-05,
+          "head_lr": 0.00082
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4233412485642662,
+          "train_accuracy": 0.9767049291019582,
+          "backbone_lr": 3e-05,
+          "head_lr": 0.001
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.3768716702623837,
+          "train_accuracy": 0.987846049966239,
+          "backbone_lr": 2.996467872876745e-05,
+          "head_lr": 0.0009987832431047822
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3458508529790264,
+          "train_accuracy": 0.9983119513841998,
+          "backbone_lr": 2.9858886996752768e-05,
+          "head_lr": 0.0009951389003364144
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3371316182057975,
+          "train_accuracy": 0.9983119513841998,
+          "backbone_lr": 2.968314021064018e-05,
+          "head_lr": 0.000989084726566536
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.33061078870964566,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.943829459110562e-05,
+          "head_lr": 0.0009806502171211904
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.324918660338387,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.912554300139567e-05,
+          "head_lr": 0.0009698764640825615
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.3215009361243908,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.874640913581771e-05,
+          "head_lr": 0.0009568159560924792
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.31893577684750835,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 2.830274009645444e-05,
+          "head_lr": 0.0009415323226330341
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.3161332324338394,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.779669739426817e-05,
+          "head_lr": 0.0009241000240301347
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.31465895173116604,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.7230746418436735e-05,
+          "head_lr": 0.0009046039886902862
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.31272375153014176,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.6607644425225176e-05,
+          "head_lr": 0.0008831391993379294
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.31182161043979767,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.5930427104910437e-05,
+          "head_lr": 0.0008598102302691562
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.31151790662362394,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.520239379220344e-05,
+          "head_lr": 0.0008347307378762497
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.30911229686669445,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.442709139222204e-05,
+          "head_lr": 0.0008080229069251663
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.308482334933355,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.3608297100325822e-05,
+          "head_lr": 0.000779816855283638
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.30927555841581794,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.2749999999999994e-05,
+          "head_lr": 0.0007502499999999999
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.3065386332224383,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.185638162844162e-05,
+          "head_lr": 0.0007194663878211441
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.3063828392780608,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.093179560453072e-05,
+          "head_lr": 0.0006876159934112479
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.30509714396880494,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.9980746418436735e-05,
+          "head_lr": 0.0006548539886902862
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.3055013701128525,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.900786748619518e-05,
+          "head_lr": 0.000621339986852034
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.30400043774262864,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.801789857617049e-05,
+          "head_lr": 0.0005872372647446317
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.3036299195344347,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.7015662717380975e-05,
+          "head_lr": 0.0005527119674021929
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.303970604571517,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.6006042702186265e-05,
+          "head_lr": 0.0005179322986028993
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.3024819065677725,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.4993957297813738e-05,
+          "head_lr": 0.0004830677013971009
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.30255446308855266,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.3984337282619025e-05,
+          "head_lr": 0.00044828803259780713
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.3025204192376636,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.298210142382951e-05,
+          "head_lr": 0.0004137627352553683
+        },
+        {
+          "epoch": 31,
+          "train_loss": 0.3027206030268672,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.1992132513804815e-05,
+          "head_lr": 0.0003796600131479659
+        },
+        {
+          "epoch": 32,
+          "train_loss": 0.3017681253109326,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1019253581563263e-05,
+          "head_lr": 0.0003461460113097138
+        },
+        {
+          "epoch": 33,
+          "train_loss": 0.3021672078478103,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.0068204395469275e-05,
+          "head_lr": 0.0003133840065887519
+        },
+        {
+          "epoch": 34,
+          "train_loss": 0.3019908819546336,
+          "train_accuracy": 1.0,
+          "backbone_lr": 9.143618371558376e-06,
+          "head_lr": 0.0002815336121788557
+        },
+        {
+          "epoch": 35,
+          "train_loss": 0.30181936838190593,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 8.250000000000002e-06,
+          "head_lr": 0.00025075000000000005
+        },
+        {
+          "epoch": 36,
+          "train_loss": 0.3018447781719926,
+          "train_accuracy": 1.0,
+          "backbone_lr": 7.391702899674172e-06,
+          "head_lr": 0.00022118314471636195
+        },
+        {
+          "epoch": 37,
+          "train_loss": 0.3006297368845531,
+          "train_accuracy": 1.0,
+          "backbone_lr": 6.572908607777954e-06,
+          "head_lr": 0.00019297709307483364
+        },
+        {
+          "epoch": 38,
+          "train_loss": 0.3010865448295547,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.797606207796554e-06,
+          "head_lr": 0.00016626926212375025
+        },
+        {
+          "epoch": 39,
+          "train_loss": 0.3011326221780629,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.069572895089555e-06,
+          "head_lr": 0.00014118976973084363
+        },
+        {
+          "epoch": 40,
+          "train_loss": 0.3007672850060189,
+          "train_accuracy": 1.0,
+          "backbone_lr": 4.3923555747748205e-06,
+          "head_lr": 0.00011786080066207051
+        },
+        {
+          "epoch": 41,
+          "train_loss": 0.3005943651902845,
+          "train_accuracy": 1.0,
+          "backbone_lr": 3.769253581563264e-06,
+          "head_lr": 9.639601130971378e-05
+        },
+        {
+          "epoch": 42,
+          "train_loss": 0.30097839852026553,
+          "train_accuracy": 1.0,
+          "backbone_lr": 3.203302605731824e-06,
+          "head_lr": 7.689997596986521e-05
+        },
+        {
+          "epoch": 43,
+          "train_loss": 0.30008459867938475,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.6972599035455624e-06,
+          "head_lr": 5.9467677366966064e-05
+        },
+        {
+          "epoch": 44,
+          "train_loss": 0.30052168750827335,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.2535908641822898e-06,
+          "head_lr": 4.418404390752091e-05
+        },
+        {
+          "epoch": 45,
+          "train_loss": 0.3006284894933578,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.8744569986043297e-06,
+          "head_lr": 3.112353591743879e-05
+        },
+        {
+          "epoch": 46,
+          "train_loss": 0.3001453683514759,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.5617054088943795e-06,
+          "head_lr": 2.034978287880982e-05
+        },
+        {
+          "epoch": 47,
+          "train_loss": 0.3002266557855754,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.3168597893598177e-06,
+          "head_lr": 1.1915273433464056e-05
+        },
+        {
+          "epoch": 48,
+          "train_loss": 0.29973111868629093,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1411130032472314e-06,
+          "head_lr": 5.861099663585658e-06
+        },
+        {
+          "epoch": 49,
+          "train_loss": 0.3004973867831401,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.0353212712325491e-06,
+          "head_lr": 2.216756895217813e-06
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.30003902157120893,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1e-06,
+          "head_lr": 1e-06
+        }
+      ],
+      "export_error": "ValueError(\"dict contains fields not in fieldnames: 'accuracy'\")"
+    },
+    {
+      "settings": {
+        "experiment_name": "swin_tiny_no_label_smoothing",
+        "model_name": "swin_tiny",
+        "pretrained": true,
+        "use_augmentation": true,
+        "use_label_smoothing": false,
+        "use_ema": true,
+        "evaluation_protocol": "The model is trained for a fixed number of epochs. The test set is evaluated once after training and is not used for model selection.",
+        "config": {
+          "data_root": "data/classifier_dataset",
+          "output_root": "results/classifier_training",
+          "run_mode": "ablations",
+          "single_model": "convnextv2_tiny",
+          "input_size": 224,
+          "num_classes": 12,
+          "num_epochs": 50,
+          "batch_size": 32,
+          "learning_rate_head": 0.001,
+          "learning_rate_backbone": 3e-05,
+          "weight_decay": 0.05,
+          "warmup_epochs": 5,
+          "warmup_start_factor": 0.1,
+          "num_workers": 4,
+          "prefetch_factor": 2,
+          "persistent_workers": true,
+          "pin_memory": true,
+          "use_amp": true,
+          "ema_decay": 0.999,
+          "label_smoothing": 0.05,
+          "use_random_resized_crop": true,
+          "use_horizontal_flip": true,
+          "use_color_jitter": true,
+          "use_random_erasing": true,
+          "random_erasing_probability": 0.2,
+          "use_tta": false,
+          "save_confusion_matrix_figure": true,
+          "save_full_checkpoint": true,
+          "save_loss_curve_figure": true,
+          "save_combined_loss_curve": true,
+          "loss_curve_moving_average_window": 5,
+          "seed": 42
+        },
+        "experiment_settings": {
+          "model_name": "swin_tiny",
+          "pretrained": true,
+          "use_augmentation": true,
+          "use_label_smoothing": false,
+          "use_ema": true
+        }
+      },
+      "samples": {
+        "class_names": [
+          "Ancestral_Hall",
+          "Arch_Bridge",
+          "Beijing_Courtyard_House",
+          "Chinese_Pagoda",
+          "Chinese_Palace",
+          "Chinese_Pavilion",
+          "Fujian_Hakka_Tulou",
+          "Guangxi_Ganlan_Style_Stilt_Houses",
+          "Memorial_Archway",
+          "Shanxi_Cave_Dwellings",
+          "Traditional_Opera_Stage",
+          "Yunnan_one_seal_Courtyard_Houses"
+        ],
+        "train_count": 2962,
+        "test_count": 1274,
+        "train_class_counts": [
+          221,
+          238,
+          237,
+          325,
+          192,
+          255,
+          307,
+          222,
+          360,
+          239,
+          266,
+          100
+        ],
+        "test_class_counts": [
+          95,
+          102,
+          102,
+          140,
+          81,
+          110,
+          132,
+          96,
+          154,
+          103,
+          115,
+          44
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.9222919937205651,
+        "macro_precision": 0.9162854786748467,
+        "macro_recall": 0.9105446517701045,
+        "macro_f1": 0.9122512697599908,
+        "weighted_precision": 0.9242884598531937,
+        "weighted_recall": 0.9222919937205651,
+        "weighted_f1": 0.922312701390089,
+        "per_class": [
+          {
+            "class_index": 0,
+            "class_name": "Ancestral_Hall",
+            "precision": 0.8076923076923077,
+            "recall": 0.8842105263157894,
+            "f1": 0.8442211055276382,
+            "accuracy": 0.8842105263157894,
+            "support": 95
+          },
+          {
+            "class_index": 1,
+            "class_name": "Arch_Bridge",
+            "precision": 0.9439252336448598,
+            "recall": 0.9901960784313726,
+            "f1": 0.9665071770334929,
+            "accuracy": 0.9901960784313726,
+            "support": 102
+          },
+          {
+            "class_index": 2,
+            "class_name": "Beijing_Courtyard_House",
+            "precision": 0.8220338983050848,
+            "recall": 0.9509803921568627,
+            "f1": 0.8818181818181818,
+            "accuracy": 0.9509803921568627,
+            "support": 102
+          },
+          {
+            "class_index": 3,
+            "class_name": "Chinese_Pagoda",
+            "precision": 1.0,
+            "recall": 0.9785714285714285,
+            "f1": 0.9891696750902527,
+            "accuracy": 0.9785714285714285,
+            "support": 140
+          },
+          {
+            "class_index": 4,
+            "class_name": "Chinese_Palace",
+            "precision": 0.8933333333333333,
+            "recall": 0.8271604938271605,
+            "f1": 0.8589743589743589,
+            "accuracy": 0.8271604938271605,
+            "support": 81
+          },
+          {
+            "class_index": 5,
+            "class_name": "Chinese_Pavilion",
+            "precision": 0.9509803921568627,
+            "recall": 0.8818181818181818,
+            "f1": 0.9150943396226415,
+            "accuracy": 0.8818181818181818,
+            "support": 110
+          },
+          {
+            "class_index": 6,
+            "class_name": "Fujian_Hakka_Tulou",
+            "precision": 0.9558823529411765,
+            "recall": 0.9848484848484849,
+            "f1": 0.9701492537313433,
+            "accuracy": 0.9848484848484849,
+            "support": 132
+          },
+          {
+            "class_index": 7,
+            "class_name": "Guangxi_Ganlan_Style_Stilt_Houses",
+            "precision": 0.967032967032967,
+            "recall": 0.9166666666666666,
+            "f1": 0.9411764705882353,
+            "accuracy": 0.9166666666666666,
+            "support": 96
+          },
+          {
+            "class_index": 8,
+            "class_name": "Memorial_Archway",
+            "precision": 0.9798657718120806,
+            "recall": 0.948051948051948,
+            "f1": 0.9636963696369637,
+            "accuracy": 0.948051948051948,
+            "support": 154
+          },
+          {
+            "class_index": 9,
+            "class_name": "Shanxi_Cave_Dwellings",
+            "precision": 0.9903846153846154,
+            "recall": 1.0,
+            "f1": 0.9951690821256038,
+            "accuracy": 1.0,
+            "support": 103
+          },
+          {
+            "class_index": 10,
+            "class_name": "Traditional_Opera_Stage",
+            "precision": 0.8125,
+            "recall": 0.7913043478260869,
+            "f1": 0.801762114537445,
+            "accuracy": 0.7913043478260869,
+            "support": 115
+          },
+          {
+            "class_index": 11,
+            "class_name": "Yunnan_one_seal_Courtyard_Houses",
+            "precision": 0.8717948717948718,
+            "recall": 0.7727272727272727,
+            "f1": 0.8192771084337349,
+            "accuracy": 0.7727272727272727,
+            "support": 44
+          }
+        ],
+        "loss": 0.44570268697603904
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 2.0984988731761627,
+          "train_accuracy": 0.3946657663740716,
+          "backbone_lr": 8.4e-06,
+          "head_lr": 0.00028
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.7737089484769054,
+          "train_accuracy": 0.812626603646185,
+          "backbone_lr": 1.3799999999999998e-05,
+          "head_lr": 0.00045999999999999996
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.34878054693854393,
+          "train_accuracy": 0.8983794733288318,
+          "backbone_lr": 1.9199999999999996e-05,
+          "head_lr": 0.0006399999999999999
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.2039105761330889,
+          "train_accuracy": 0.9388926401080351,
+          "backbone_lr": 2.4599999999999995e-05,
+          "head_lr": 0.00082
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.14811003582450202,
+          "train_accuracy": 0.9571235651586766,
+          "backbone_lr": 3e-05,
+          "head_lr": 0.001
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.08405482597462959,
+          "train_accuracy": 0.9770425388251182,
+          "backbone_lr": 2.996467872876745e-05,
+          "head_lr": 0.0009987832431047822
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.0618797634847105,
+          "train_accuracy": 0.9807562457798784,
+          "backbone_lr": 2.9858886996752768e-05,
+          "head_lr": 0.0009951389003364144
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.04015336596708214,
+          "train_accuracy": 0.9888588791357191,
+          "backbone_lr": 2.968314021064018e-05,
+          "head_lr": 0.000989084726566536
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.03231894277768168,
+          "train_accuracy": 0.9922349763673194,
+          "backbone_lr": 2.943829459110562e-05,
+          "head_lr": 0.0009806502171211904
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.02509443390442236,
+          "train_accuracy": 0.9949358541525996,
+          "backbone_lr": 2.912554300139567e-05,
+          "head_lr": 0.0009698764640825615
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.016075057168110734,
+          "train_accuracy": 0.9966239027683997,
+          "backbone_lr": 2.874640913581771e-05,
+          "head_lr": 0.0009568159560924792
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.01614188906975005,
+          "train_accuracy": 0.9969615124915597,
+          "backbone_lr": 2.830274009645444e-05,
+          "head_lr": 0.0009415323226330341
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.0201507024341222,
+          "train_accuracy": 0.9939230249831195,
+          "backbone_lr": 2.779669739426817e-05,
+          "head_lr": 0.0009241000240301347
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.012885654842887253,
+          "train_accuracy": 0.9969615124915597,
+          "backbone_lr": 2.7230746418436735e-05,
+          "head_lr": 0.0009046039886902862
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.018452499220763998,
+          "train_accuracy": 0.9929101958136395,
+          "backbone_lr": 2.6607644425225176e-05,
+          "head_lr": 0.0008831391993379294
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.024675067969466447,
+          "train_accuracy": 0.9905469277515192,
+          "backbone_lr": 2.5930427104910437e-05,
+          "head_lr": 0.0008598102302691562
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.018174186861111073,
+          "train_accuracy": 0.9962862930452397,
+          "backbone_lr": 2.520239379220344e-05,
+          "head_lr": 0.0008347307378762497
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.01154334117532038,
+          "train_accuracy": 0.9972991222147198,
+          "backbone_lr": 2.442709139222204e-05,
+          "head_lr": 0.0008080229069251663
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.011536190793758345,
+          "train_accuracy": 0.9972991222147198,
+          "backbone_lr": 2.3608297100325822e-05,
+          "head_lr": 0.000779816855283638
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.009119978754305307,
+          "train_accuracy": 0.9979743416610398,
+          "backbone_lr": 2.2749999999999994e-05,
+          "head_lr": 0.0007502499999999999
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.01185829068139789,
+          "train_accuracy": 0.9952734638757597,
+          "backbone_lr": 2.185638162844162e-05,
+          "head_lr": 0.0007194663878211441
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.012778388214275033,
+          "train_accuracy": 0.9959486833220796,
+          "backbone_lr": 2.093179560453072e-05,
+          "head_lr": 0.0006876159934112479
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.010079905722849322,
+          "train_accuracy": 0.9972991222147198,
+          "backbone_lr": 1.9980746418436735e-05,
+          "head_lr": 0.0006548539886902862
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.008514853203199127,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 1.900786748619518e-05,
+          "head_lr": 0.000621339986852034
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.008729768314607603,
+          "train_accuracy": 0.9972991222147198,
+          "backbone_lr": 1.801789857617049e-05,
+          "head_lr": 0.0005872372647446317
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.0061552505650880095,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 1.7015662717380975e-05,
+          "head_lr": 0.0005527119674021929
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.00851924116751906,
+          "train_accuracy": 0.9969615124915597,
+          "backbone_lr": 1.6006042702186265e-05,
+          "head_lr": 0.0005179322986028993
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.00794915175823159,
+          "train_accuracy": 0.9979743416610398,
+          "backbone_lr": 1.4993957297813738e-05,
+          "head_lr": 0.0004830677013971009
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.008454417635063823,
+          "train_accuracy": 0.9969615124915597,
+          "backbone_lr": 1.3984337282619025e-05,
+          "head_lr": 0.00044828803259780713
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.0065811168123225275,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 1.298210142382951e-05,
+          "head_lr": 0.0004137627352553683
+        },
+        {
+          "epoch": 31,
+          "train_loss": 0.0028408273179196665,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.1992132513804815e-05,
+          "head_lr": 0.0003796600131479659
+        },
+        {
+          "epoch": 32,
+          "train_loss": 0.002290779756159496,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1019253581563263e-05,
+          "head_lr": 0.0003461460113097138
+        },
+        {
+          "epoch": 33,
+          "train_loss": 0.002438393780540364,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.0068204395469275e-05,
+          "head_lr": 0.0003133840065887519
+        },
+        {
+          "epoch": 34,
+          "train_loss": 0.002485602067812638,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 9.143618371558376e-06,
+          "head_lr": 0.0002815336121788557
+        },
+        {
+          "epoch": 35,
+          "train_loss": 0.00346454573640503,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 8.250000000000002e-06,
+          "head_lr": 0.00025075000000000005
+        },
+        {
+          "epoch": 36,
+          "train_loss": 0.0013476289822270365,
+          "train_accuracy": 1.0,
+          "backbone_lr": 7.391702899674172e-06,
+          "head_lr": 0.00022118314471636195
+        },
+        {
+          "epoch": 37,
+          "train_loss": 0.003758876972468941,
+          "train_accuracy": 0.9983119513841998,
+          "backbone_lr": 6.572908607777954e-06,
+          "head_lr": 0.00019297709307483364
+        },
+        {
+          "epoch": 38,
+          "train_loss": 0.0018593129638386564,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.797606207796554e-06,
+          "head_lr": 0.00016626926212375025
+        },
+        {
+          "epoch": 39,
+          "train_loss": 0.002013332130932007,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 5.069572895089555e-06,
+          "head_lr": 0.00014118976973084363
+        },
+        {
+          "epoch": 40,
+          "train_loss": 0.0025001580369137452,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 4.3923555747748205e-06,
+          "head_lr": 0.00011786080066207051
+        },
+        {
+          "epoch": 41,
+          "train_loss": 0.0022607550759086666,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 3.769253581563264e-06,
+          "head_lr": 9.639601130971378e-05
+        },
+        {
+          "epoch": 42,
+          "train_loss": 0.002255979218562534,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 3.203302605731824e-06,
+          "head_lr": 7.689997596986521e-05
+        },
+        {
+          "epoch": 43,
+          "train_loss": 0.003107145338083896,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 2.6972599035455624e-06,
+          "head_lr": 5.9467677366966064e-05
+        },
+        {
+          "epoch": 44,
+          "train_loss": 0.0020454117851046493,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.2535908641822898e-06,
+          "head_lr": 4.418404390752091e-05
+        },
+        {
+          "epoch": 45,
+          "train_loss": 0.002526679770344369,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.8744569986043297e-06,
+          "head_lr": 3.112353591743879e-05
+        },
+        {
+          "epoch": 46,
+          "train_loss": 0.0015037434878661614,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.5617054088943795e-06,
+          "head_lr": 2.034978287880982e-05
+        },
+        {
+          "epoch": 47,
+          "train_loss": 0.001670092444929073,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.3168597893598177e-06,
+          "head_lr": 1.1915273433464056e-05
+        },
+        {
+          "epoch": 48,
+          "train_loss": 0.0008734760454674751,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1411130032472314e-06,
+          "head_lr": 5.861099663585658e-06
+        },
+        {
+          "epoch": 49,
+          "train_loss": 0.0013079970841126858,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.0353212712325491e-06,
+          "head_lr": 2.216756895217813e-06
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.001649231986338974,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1e-06,
+          "head_lr": 1e-06
+        }
+      ],
+      "export_error": "ValueError(\"dict contains fields not in fieldnames: 'accuracy'\")"
+    },
+    {
+      "settings": {
+        "experiment_name": "swin_tiny_no_ema",
+        "model_name": "swin_tiny",
+        "pretrained": true,
+        "use_augmentation": true,
+        "use_label_smoothing": true,
+        "use_ema": false,
+        "evaluation_protocol": "The model is trained for a fixed number of epochs. The test set is evaluated once after training and is not used for model selection.",
+        "config": {
+          "data_root": "data/classifier_dataset",
+          "output_root": "results/classifier_training",
+          "run_mode": "ablations",
+          "single_model": "convnextv2_tiny",
+          "input_size": 224,
+          "num_classes": 12,
+          "num_epochs": 50,
+          "batch_size": 32,
+          "learning_rate_head": 0.001,
+          "learning_rate_backbone": 3e-05,
+          "weight_decay": 0.05,
+          "warmup_epochs": 5,
+          "warmup_start_factor": 0.1,
+          "num_workers": 4,
+          "prefetch_factor": 2,
+          "persistent_workers": true,
+          "pin_memory": true,
+          "use_amp": true,
+          "ema_decay": 0.999,
+          "label_smoothing": 0.05,
+          "use_random_resized_crop": true,
+          "use_horizontal_flip": true,
+          "use_color_jitter": true,
+          "use_random_erasing": true,
+          "random_erasing_probability": 0.2,
+          "use_tta": false,
+          "save_confusion_matrix_figure": true,
+          "save_full_checkpoint": true,
+          "save_loss_curve_figure": true,
+          "save_combined_loss_curve": true,
+          "loss_curve_moving_average_window": 5,
+          "seed": 42
+        },
+        "experiment_settings": {
+          "model_name": "swin_tiny",
+          "pretrained": true,
+          "use_augmentation": true,
+          "use_label_smoothing": true,
+          "use_ema": false
+        }
+      },
+      "samples": {
+        "class_names": [
+          "Ancestral_Hall",
+          "Arch_Bridge",
+          "Beijing_Courtyard_House",
+          "Chinese_Pagoda",
+          "Chinese_Palace",
+          "Chinese_Pavilion",
+          "Fujian_Hakka_Tulou",
+          "Guangxi_Ganlan_Style_Stilt_Houses",
+          "Memorial_Archway",
+          "Shanxi_Cave_Dwellings",
+          "Traditional_Opera_Stage",
+          "Yunnan_one_seal_Courtyard_Houses"
+        ],
+        "train_count": 2962,
+        "test_count": 1274,
+        "train_class_counts": [
+          221,
+          238,
+          237,
+          325,
+          192,
+          255,
+          307,
+          222,
+          360,
+          239,
+          266,
+          100
+        ],
+        "test_class_counts": [
+          95,
+          102,
+          102,
+          140,
+          81,
+          110,
+          132,
+          96,
+          154,
+          103,
+          115,
+          44
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.9254317111459969,
+        "macro_precision": 0.923607061844708,
+        "macro_recall": 0.9114774072535091,
+        "macro_f1": 0.9154203648445968,
+        "weighted_precision": 0.9276918129972339,
+        "weighted_recall": 0.9254317111459969,
+        "weighted_f1": 0.9251275493331232,
+        "per_class": [
+          {
+            "class_index": 0,
+            "class_name": "Ancestral_Hall",
+            "precision": 0.7798165137614679,
+            "recall": 0.8947368421052632,
+            "f1": 0.8333333333333334,
+            "accuracy": 0.8947368421052632,
+            "support": 95
+          },
+          {
+            "class_index": 1,
+            "class_name": "Arch_Bridge",
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714,
+            "accuracy": 1.0,
+            "support": 102
+          },
+          {
+            "class_index": 2,
+            "class_name": "Beijing_Courtyard_House",
+            "precision": 0.8596491228070176,
+            "recall": 0.9607843137254902,
+            "f1": 0.9074074074074074,
+            "accuracy": 0.9607843137254902,
+            "support": 102
+          },
+          {
+            "class_index": 3,
+            "class_name": "Chinese_Pagoda",
+            "precision": 0.9928057553956835,
+            "recall": 0.9857142857142858,
+            "f1": 0.989247311827957,
+            "accuracy": 0.9857142857142858,
+            "support": 140
+          },
+          {
+            "class_index": 4,
+            "class_name": "Chinese_Palace",
+            "precision": 0.927536231884058,
+            "recall": 0.7901234567901234,
+            "f1": 0.8533333333333334,
+            "accuracy": 0.7901234567901234,
+            "support": 81
+          },
+          {
+            "class_index": 5,
+            "class_name": "Chinese_Pavilion",
+            "precision": 0.9439252336448598,
+            "recall": 0.9181818181818182,
+            "f1": 0.9308755760368663,
+            "accuracy": 0.9181818181818182,
+            "support": 110
+          },
+          {
+            "class_index": 6,
+            "class_name": "Fujian_Hakka_Tulou",
+            "precision": 0.9701492537313433,
+            "recall": 0.9848484848484849,
+            "f1": 0.9774436090225563,
+            "accuracy": 0.9848484848484849,
+            "support": 132
+          },
+          {
+            "class_index": 7,
+            "class_name": "Guangxi_Ganlan_Style_Stilt_Houses",
+            "precision": 0.978021978021978,
+            "recall": 0.9270833333333334,
+            "f1": 0.9518716577540107,
+            "accuracy": 0.9270833333333334,
+            "support": 96
+          },
+          {
+            "class_index": 8,
+            "class_name": "Memorial_Archway",
+            "precision": 0.9866666666666667,
+            "recall": 0.961038961038961,
+            "f1": 0.9736842105263158,
+            "accuracy": 0.961038961038961,
+            "support": 154
+          },
+          {
+            "class_index": 9,
+            "class_name": "Shanxi_Cave_Dwellings",
+            "precision": 0.9716981132075472,
+            "recall": 1.0,
+            "f1": 0.9856459330143541,
+            "accuracy": 1.0,
+            "support": 103
+          },
+          {
+            "class_index": 10,
+            "class_name": "Traditional_Opera_Stage",
+            "precision": 0.7857142857142857,
+            "recall": 0.7652173913043478,
+            "f1": 0.775330396475771,
+            "accuracy": 0.7652173913043478,
+            "support": 115
+          },
+          {
+            "class_index": 11,
+            "class_name": "Yunnan_one_seal_Courtyard_Houses",
+            "precision": 0.9428571428571428,
+            "recall": 0.75,
+            "f1": 0.8354430379746836,
+            "accuracy": 0.75,
+            "support": 44
+          }
+        ],
+        "loss": 0.5185248662762963
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 2.1302184062902385,
+          "train_accuracy": 0.39567859554355167,
+          "backbone_lr": 8.4e-06,
+          "head_lr": 0.00028
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.9719993300650427,
+          "train_accuracy": 0.7960837272113437,
+          "backbone_lr": 1.3799999999999998e-05,
+          "head_lr": 0.00045999999999999996
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6236698668523063,
+          "train_accuracy": 0.900067521944632,
+          "backbone_lr": 1.9199999999999996e-05,
+          "head_lr": 0.0006399999999999999
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.5410242600669577,
+          "train_accuracy": 0.9294395678595544,
+          "backbone_lr": 2.4599999999999995e-05,
+          "head_lr": 0.00082
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4586089668162846,
+          "train_accuracy": 0.9611748818365969,
+          "backbone_lr": 3e-05,
+          "head_lr": 0.001
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.40588563817485934,
+          "train_accuracy": 0.9827819041188386,
+          "backbone_lr": 2.996467872876745e-05,
+          "head_lr": 0.0009987832431047822
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3748765324998916,
+          "train_accuracy": 0.9905469277515192,
+          "backbone_lr": 2.9858886996752768e-05,
+          "head_lr": 0.0009951389003364144
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3572577720232544,
+          "train_accuracy": 0.9939230249831195,
+          "backbone_lr": 2.968314021064018e-05,
+          "head_lr": 0.000989084726566536
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.3440776095045812,
+          "train_accuracy": 0.9966239027683997,
+          "backbone_lr": 2.943829459110562e-05,
+          "head_lr": 0.0009806502171211904
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.33615883450343914,
+          "train_accuracy": 0.9976367319378798,
+          "backbone_lr": 2.912554300139567e-05,
+          "head_lr": 0.0009698764640825615
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.3310828371115587,
+          "train_accuracy": 0.9979743416610398,
+          "backbone_lr": 2.874640913581771e-05,
+          "head_lr": 0.0009568159560924792
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.3277981184890832,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 2.830274009645444e-05,
+          "head_lr": 0.0009415323226330341
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.3265154709452153,
+          "train_accuracy": 0.9979743416610398,
+          "backbone_lr": 2.779669739426817e-05,
+          "head_lr": 0.0009241000240301347
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.3231000307039342,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.7230746418436735e-05,
+          "head_lr": 0.0009046039886902862
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.3214461328530939,
+          "train_accuracy": 0.9983119513841998,
+          "backbone_lr": 2.6607644425225176e-05,
+          "head_lr": 0.0008831391993379294
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.3188944815542954,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.5930427104910437e-05,
+          "head_lr": 0.0008598102302691562
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.31663148766188587,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.520239379220344e-05,
+          "head_lr": 0.0008347307378762497
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.31753994042530487,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 2.442709139222204e-05,
+          "head_lr": 0.0008080229069251663
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.3134211555757207,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 2.3608297100325822e-05,
+          "head_lr": 0.000779816855283638
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.31259919585286566,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.2749999999999994e-05,
+          "head_lr": 0.0007502499999999999
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.3119214520834331,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.185638162844162e-05,
+          "head_lr": 0.0007194663878211441
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.3102416563565308,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.093179560453072e-05,
+          "head_lr": 0.0006876159934112479
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.3135030425979349,
+          "train_accuracy": 0.9979743416610398,
+          "backbone_lr": 1.9980746418436735e-05,
+          "head_lr": 0.0006548539886902862
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.31040643390009004,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.900786748619518e-05,
+          "head_lr": 0.000621339986852034
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.30959910100010263,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.801789857617049e-05,
+          "head_lr": 0.0005872372647446317
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.3102442013661979,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.7015662717380975e-05,
+          "head_lr": 0.0005527119674021929
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.30910863778142006,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.6006042702186265e-05,
+          "head_lr": 0.0005179322986028993
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.30743016323714867,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.4993957297813738e-05,
+          "head_lr": 0.0004830677013971009
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.3079902881468413,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.3984337282619025e-05,
+          "head_lr": 0.00044828803259780713
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.30681079891708396,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.298210142382951e-05,
+          "head_lr": 0.0004137627352553683
+        },
+        {
+          "epoch": 31,
+          "train_loss": 0.3062764755541372,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.1992132513804815e-05,
+          "head_lr": 0.0003796600131479659
+        },
+        {
+          "epoch": 32,
+          "train_loss": 0.3067016989334784,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.1019253581563263e-05,
+          "head_lr": 0.0003461460113097138
+        },
+        {
+          "epoch": 33,
+          "train_loss": 0.307010857319204,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.0068204395469275e-05,
+          "head_lr": 0.0003133840065887519
+        },
+        {
+          "epoch": 34,
+          "train_loss": 0.3055613348002695,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 9.143618371558376e-06,
+          "head_lr": 0.0002815336121788557
+        },
+        {
+          "epoch": 35,
+          "train_loss": 0.3048299127619947,
+          "train_accuracy": 1.0,
+          "backbone_lr": 8.250000000000002e-06,
+          "head_lr": 0.00025075000000000005
+        },
+        {
+          "epoch": 36,
+          "train_loss": 0.3051447080728736,
+          "train_accuracy": 1.0,
+          "backbone_lr": 7.391702899674172e-06,
+          "head_lr": 0.00022118314471636195
+        },
+        {
+          "epoch": 37,
+          "train_loss": 0.30432244666438907,
+          "train_accuracy": 1.0,
+          "backbone_lr": 6.572908607777954e-06,
+          "head_lr": 0.00019297709307483364
+        },
+        {
+          "epoch": 38,
+          "train_loss": 0.30387795945424473,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.797606207796554e-06,
+          "head_lr": 0.00016626926212375025
+        },
+        {
+          "epoch": 39,
+          "train_loss": 0.3036176799761935,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.069572895089555e-06,
+          "head_lr": 0.00014118976973084363
+        },
+        {
+          "epoch": 40,
+          "train_loss": 0.30358551057265626,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 4.3923555747748205e-06,
+          "head_lr": 0.00011786080066207051
+        },
+        {
+          "epoch": 41,
+          "train_loss": 0.3043966914334062,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 3.769253581563264e-06,
+          "head_lr": 9.639601130971378e-05
+        },
+        {
+          "epoch": 42,
+          "train_loss": 0.30449842030256685,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 3.203302605731824e-06,
+          "head_lr": 7.689997596986521e-05
+        },
+        {
+          "epoch": 43,
+          "train_loss": 0.3044130144732615,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.6972599035455624e-06,
+          "head_lr": 5.9467677366966064e-05
+        },
+        {
+          "epoch": 44,
+          "train_loss": 0.3036170756591485,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.2535908641822898e-06,
+          "head_lr": 4.418404390752091e-05
+        },
+        {
+          "epoch": 45,
+          "train_loss": 0.30320690943533146,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.8744569986043297e-06,
+          "head_lr": 3.112353591743879e-05
+        },
+        {
+          "epoch": 46,
+          "train_loss": 0.30350111727775714,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.5617054088943795e-06,
+          "head_lr": 2.034978287880982e-05
+        },
+        {
+          "epoch": 47,
+          "train_loss": 0.30455094716743714,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.3168597893598177e-06,
+          "head_lr": 1.1915273433464056e-05
+        },
+        {
+          "epoch": 48,
+          "train_loss": 0.3035478545635798,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.1411130032472314e-06,
+          "head_lr": 5.861099663585658e-06
+        },
+        {
+          "epoch": 49,
+          "train_loss": 0.30319953093570606,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.0353212712325491e-06,
+          "head_lr": 2.216756895217813e-06
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.3034564878874578,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1e-06,
+          "head_lr": 1e-06
+        }
+      ],
+      "export_error": "ValueError(\"dict contains fields not in fieldnames: 'accuracy'\")"
+    },
+    {
+      "settings": {
+        "experiment_name": "swin_tiny_plain",
+        "model_name": "swin_tiny",
+        "pretrained": true,
+        "use_augmentation": false,
+        "use_label_smoothing": false,
+        "use_ema": false,
+        "evaluation_protocol": "The model is trained for a fixed number of epochs. The test set is evaluated once after training and is not used for model selection.",
+        "config": {
+          "data_root": "data/classifier_dataset",
+          "output_root": "results/classifier_training",
+          "run_mode": "ablations",
+          "single_model": "convnextv2_tiny",
+          "input_size": 224,
+          "num_classes": 12,
+          "num_epochs": 50,
+          "batch_size": 32,
+          "learning_rate_head": 0.001,
+          "learning_rate_backbone": 3e-05,
+          "weight_decay": 0.05,
+          "warmup_epochs": 5,
+          "warmup_start_factor": 0.1,
+          "num_workers": 4,
+          "prefetch_factor": 2,
+          "persistent_workers": true,
+          "pin_memory": true,
+          "use_amp": true,
+          "ema_decay": 0.999,
+          "label_smoothing": 0.05,
+          "use_random_resized_crop": true,
+          "use_horizontal_flip": true,
+          "use_color_jitter": true,
+          "use_random_erasing": true,
+          "random_erasing_probability": 0.2,
+          "use_tta": false,
+          "save_confusion_matrix_figure": true,
+          "save_full_checkpoint": true,
+          "save_loss_curve_figure": true,
+          "save_combined_loss_curve": true,
+          "loss_curve_moving_average_window": 5,
+          "seed": 42
+        },
+        "experiment_settings": {
+          "model_name": "swin_tiny",
+          "pretrained": true,
+          "use_augmentation": false,
+          "use_label_smoothing": false,
+          "use_ema": false
+        }
+      },
+      "samples": {
+        "class_names": [
+          "Ancestral_Hall",
+          "Arch_Bridge",
+          "Beijing_Courtyard_House",
+          "Chinese_Pagoda",
+          "Chinese_Palace",
+          "Chinese_Pavilion",
+          "Fujian_Hakka_Tulou",
+          "Guangxi_Ganlan_Style_Stilt_Houses",
+          "Memorial_Archway",
+          "Shanxi_Cave_Dwellings",
+          "Traditional_Opera_Stage",
+          "Yunnan_one_seal_Courtyard_Houses"
+        ],
+        "train_count": 2962,
+        "test_count": 1274,
+        "train_class_counts": [
+          221,
+          238,
+          237,
+          325,
+          192,
+          255,
+          307,
+          222,
+          360,
+          239,
+          266,
+          100
+        ],
+        "test_class_counts": [
+          95,
+          102,
+          102,
+          140,
+          81,
+          110,
+          132,
+          96,
+          154,
+          103,
+          115,
+          44
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.9160125588697017,
+        "macro_precision": 0.9072191647844919,
+        "macro_recall": 0.9043486639449253,
+        "macro_f1": 0.9049239724391135,
+        "weighted_precision": 0.9168763399346145,
+        "weighted_recall": 0.9160125588697017,
+        "weighted_f1": 0.9156575540842922,
+        "per_class": [
+          {
+            "class_index": 0,
+            "class_name": "Ancestral_Hall",
+            "precision": 0.8155339805825242,
+            "recall": 0.8842105263157894,
+            "f1": 0.8484848484848485,
+            "accuracy": 0.8842105263157894,
+            "support": 95
+          },
+          {
+            "class_index": 1,
+            "class_name": "Arch_Bridge",
+            "precision": 0.9439252336448598,
+            "recall": 0.9901960784313726,
+            "f1": 0.9665071770334929,
+            "accuracy": 0.9901960784313726,
+            "support": 102
+          },
+          {
+            "class_index": 2,
+            "class_name": "Beijing_Courtyard_House",
+            "precision": 0.8761061946902655,
+            "recall": 0.9705882352941176,
+            "f1": 0.9209302325581395,
+            "accuracy": 0.9705882352941176,
+            "support": 102
+          },
+          {
+            "class_index": 3,
+            "class_name": "Chinese_Pagoda",
+            "precision": 0.9856115107913669,
+            "recall": 0.9785714285714285,
+            "f1": 0.982078853046595,
+            "accuracy": 0.9785714285714285,
+            "support": 140
+          },
+          {
+            "class_index": 4,
+            "class_name": "Chinese_Palace",
+            "precision": 0.863013698630137,
+            "recall": 0.7777777777777778,
+            "f1": 0.8181818181818182,
+            "accuracy": 0.7777777777777778,
+            "support": 81
+          },
+          {
+            "class_index": 5,
+            "class_name": "Chinese_Pavilion",
+            "precision": 0.9405940594059405,
+            "recall": 0.8636363636363636,
+            "f1": 0.9004739336492891,
+            "accuracy": 0.8636363636363636,
+            "support": 110
+          },
+          {
+            "class_index": 6,
+            "class_name": "Fujian_Hakka_Tulou",
+            "precision": 0.948905109489051,
+            "recall": 0.9848484848484849,
+            "f1": 0.966542750929368,
+            "accuracy": 0.9848484848484849,
+            "support": 132
+          },
+          {
+            "class_index": 7,
+            "class_name": "Guangxi_Ganlan_Style_Stilt_Houses",
+            "precision": 0.9555555555555556,
+            "recall": 0.8958333333333334,
+            "f1": 0.9247311827956989,
+            "accuracy": 0.8958333333333334,
+            "support": 96
+          },
+          {
+            "class_index": 8,
+            "class_name": "Memorial_Archway",
+            "precision": 0.9865771812080537,
+            "recall": 0.9545454545454546,
+            "f1": 0.9702970297029703,
+            "accuracy": 0.9545454545454546,
+            "support": 154
+          },
+          {
+            "class_index": 9,
+            "class_name": "Shanxi_Cave_Dwellings",
+            "precision": 0.9809523809523809,
+            "recall": 1.0,
+            "f1": 0.9903846153846154,
+            "accuracy": 1.0,
+            "support": 103
+          },
+          {
+            "class_index": 10,
+            "class_name": "Traditional_Opera_Stage",
+            "precision": 0.7565217391304347,
+            "recall": 0.7565217391304347,
+            "f1": 0.7565217391304347,
+            "accuracy": 0.7565217391304347,
+            "support": 115
+          },
+          {
+            "class_index": 11,
+            "class_name": "Yunnan_one_seal_Courtyard_Houses",
+            "precision": 0.8333333333333334,
+            "recall": 0.7954545454545454,
+            "f1": 0.813953488372093,
+            "accuracy": 0.7954545454545454,
+            "support": 44
+          }
+        ],
+        "loss": 0.48626810068986853
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 2.0633196268107423,
+          "train_accuracy": 0.424713031735314,
+          "backbone_lr": 8.4e-06,
+          "head_lr": 0.00028
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.7666462740328246,
+          "train_accuracy": 0.8109385550303849,
+          "backbone_lr": 1.3799999999999998e-05,
+          "head_lr": 0.00045999999999999996
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.3293399392230377,
+          "train_accuracy": 0.9047940580688724,
+          "backbone_lr": 1.9199999999999996e-05,
+          "head_lr": 0.0006399999999999999
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.17911988158963726,
+          "train_accuracy": 0.9523970290344362,
+          "backbone_lr": 2.4599999999999995e-05,
+          "head_lr": 0.00082
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.08880611720503101,
+          "train_accuracy": 0.9837947332883187,
+          "backbone_lr": 3e-05,
+          "head_lr": 0.001
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.06808105371213298,
+          "train_accuracy": 0.9824442943956786,
+          "backbone_lr": 2.996467872876745e-05,
+          "head_lr": 0.0009987832431047822
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.027989594734938544,
+          "train_accuracy": 0.9942606347062796,
+          "backbone_lr": 2.9858886996752768e-05,
+          "head_lr": 0.0009951389003364144
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.0179648625536757,
+          "train_accuracy": 0.9952734638757597,
+          "backbone_lr": 2.968314021064018e-05,
+          "head_lr": 0.000989084726566536
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.019215930239432653,
+          "train_accuracy": 0.9949358541525996,
+          "backbone_lr": 2.943829459110562e-05,
+          "head_lr": 0.0009806502171211904
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.011876563579321995,
+          "train_accuracy": 0.9966239027683997,
+          "backbone_lr": 2.912554300139567e-05,
+          "head_lr": 0.0009698764640825615
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.013288568879196586,
+          "train_accuracy": 0.9976367319378798,
+          "backbone_lr": 2.874640913581771e-05,
+          "head_lr": 0.0009568159560924792
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.014645319989178729,
+          "train_accuracy": 0.9956110735989196,
+          "backbone_lr": 2.830274009645444e-05,
+          "head_lr": 0.0009415323226330341
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.009105997339612946,
+          "train_accuracy": 0.9976367319378798,
+          "backbone_lr": 2.779669739426817e-05,
+          "head_lr": 0.0009241000240301347
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.007088089939147098,
+          "train_accuracy": 0.9983119513841998,
+          "backbone_lr": 2.7230746418436735e-05,
+          "head_lr": 0.0009046039886902862
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.010758318023027942,
+          "train_accuracy": 0.9969615124915597,
+          "backbone_lr": 2.6607644425225176e-05,
+          "head_lr": 0.0008831391993379294
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.004292478841475722,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 2.5930427104910437e-05,
+          "head_lr": 0.0008598102302691562
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.0037693378492274212,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 2.520239379220344e-05,
+          "head_lr": 0.0008347307378762497
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.008900371412221521,
+          "train_accuracy": 0.9976367319378798,
+          "backbone_lr": 2.442709139222204e-05,
+          "head_lr": 0.0008080229069251663
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.009263063346434978,
+          "train_accuracy": 0.9972991222147198,
+          "backbone_lr": 2.3608297100325822e-05,
+          "head_lr": 0.000779816855283638
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.007858079201293446,
+          "train_accuracy": 0.9972991222147198,
+          "backbone_lr": 2.2749999999999994e-05,
+          "head_lr": 0.0007502499999999999
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.004158662027161725,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 2.185638162844162e-05,
+          "head_lr": 0.0007194663878211441
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.007359560239366158,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 2.093179560453072e-05,
+          "head_lr": 0.0006876159934112479
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.0045428003596706635,
+          "train_accuracy": 0.9989871708305199,
+          "backbone_lr": 1.9980746418436735e-05,
+          "head_lr": 0.0006548539886902862
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.008822329659382816,
+          "train_accuracy": 0.9956110735989196,
+          "backbone_lr": 1.900786748619518e-05,
+          "head_lr": 0.000621339986852034
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.01374586480892918,
+          "train_accuracy": 0.9972991222147198,
+          "backbone_lr": 1.801789857617049e-05,
+          "head_lr": 0.0005872372647446317
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.0041194155679105116,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 1.7015662717380975e-05,
+          "head_lr": 0.0005527119674021929
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.0028317216118756154,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.6006042702186265e-05,
+          "head_lr": 0.0005179322986028993
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.0018169199751113378,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.4993957297813738e-05,
+          "head_lr": 0.0004830677013971009
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.0013374228647971057,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.3984337282619025e-05,
+          "head_lr": 0.00044828803259780713
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.0007922090756644637,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.298210142382951e-05,
+          "head_lr": 0.0004137627352553683
+        },
+        {
+          "epoch": 31,
+          "train_loss": 0.0014138647146362015,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1992132513804815e-05,
+          "head_lr": 0.0003796600131479659
+        },
+        {
+          "epoch": 32,
+          "train_loss": 0.0023299313575132503,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.1019253581563263e-05,
+          "head_lr": 0.0003461460113097138
+        },
+        {
+          "epoch": 33,
+          "train_loss": 0.004222829143877049,
+          "train_accuracy": 0.9986495611073599,
+          "backbone_lr": 1.0068204395469275e-05,
+          "head_lr": 0.0003133840065887519
+        },
+        {
+          "epoch": 34,
+          "train_loss": 0.0008139941916196714,
+          "train_accuracy": 1.0,
+          "backbone_lr": 9.143618371558376e-06,
+          "head_lr": 0.0002815336121788557
+        },
+        {
+          "epoch": 35,
+          "train_loss": 0.0024314281265344095,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 8.250000000000002e-06,
+          "head_lr": 0.00025075000000000005
+        },
+        {
+          "epoch": 36,
+          "train_loss": 0.002333733055172746,
+          "train_accuracy": 0.9993247805536799,
+          "backbone_lr": 7.391702899674172e-06,
+          "head_lr": 0.00022118314471636195
+        },
+        {
+          "epoch": 37,
+          "train_loss": 0.0019218676951811332,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 6.572908607777954e-06,
+          "head_lr": 0.00019297709307483364
+        },
+        {
+          "epoch": 38,
+          "train_loss": 0.0010699486502387752,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.797606207796554e-06,
+          "head_lr": 0.00016626926212375025
+        },
+        {
+          "epoch": 39,
+          "train_loss": 0.0006934802405093466,
+          "train_accuracy": 1.0,
+          "backbone_lr": 5.069572895089555e-06,
+          "head_lr": 0.00014118976973084363
+        },
+        {
+          "epoch": 40,
+          "train_loss": 0.0007871798290548112,
+          "train_accuracy": 1.0,
+          "backbone_lr": 4.3923555747748205e-06,
+          "head_lr": 0.00011786080066207051
+        },
+        {
+          "epoch": 41,
+          "train_loss": 0.001030690278820369,
+          "train_accuracy": 1.0,
+          "backbone_lr": 3.769253581563264e-06,
+          "head_lr": 9.639601130971378e-05
+        },
+        {
+          "epoch": 42,
+          "train_loss": 0.0009052610171861804,
+          "train_accuracy": 1.0,
+          "backbone_lr": 3.203302605731824e-06,
+          "head_lr": 7.689997596986521e-05
+        },
+        {
+          "epoch": 43,
+          "train_loss": 0.0012011013668481345,
+          "train_accuracy": 1.0,
+          "backbone_lr": 2.6972599035455624e-06,
+          "head_lr": 5.9467677366966064e-05
+        },
+        {
+          "epoch": 44,
+          "train_loss": 0.0015890368896050431,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 2.2535908641822898e-06,
+          "head_lr": 4.418404390752091e-05
+        },
+        {
+          "epoch": 45,
+          "train_loss": 0.0009520025691223849,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.8744569986043297e-06,
+          "head_lr": 3.112353591743879e-05
+        },
+        {
+          "epoch": 46,
+          "train_loss": 0.001374671098606648,
+          "train_accuracy": 0.99966239027684,
+          "backbone_lr": 1.5617054088943795e-06,
+          "head_lr": 2.034978287880982e-05
+        },
+        {
+          "epoch": 47,
+          "train_loss": 0.0006882423166460384,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.3168597893598177e-06,
+          "head_lr": 1.1915273433464056e-05
+        },
+        {
+          "epoch": 48,
+          "train_loss": 0.00041296150453437743,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.1411130032472314e-06,
+          "head_lr": 5.861099663585658e-06
+        },
+        {
+          "epoch": 49,
+          "train_loss": 0.0007127747191161117,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1.0353212712325491e-06,
+          "head_lr": 2.216756895217813e-06
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.0006867588813983841,
+          "train_accuracy": 1.0,
+          "backbone_lr": 1e-06,
+          "head_lr": 1e-06
+        }
+      ],
+      "export_error": "ValueError(\"dict contains fields not in fieldnames: 'accuracy'\")"
+    }
+  ]
+}

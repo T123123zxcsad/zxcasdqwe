@@ -1,0 +1,16 @@
+{
+  "classifier": "ConvNeXtV2-Tiny Full",
+  "test_accuracy_percent": 92.93563579277865,
+  "train_count": 2962,
+  "test_count": 1274,
+  "class_count": 12,
+  "seed": 42,
+  "training_script": "src/classifier/paper_classifier_experiments.py",
+  "inference_checkpoint": "models/classifier/ConvNeXtV2_Tiny_Full_92.94pct_state_dict.pth",
+  "inference_checkpoint_sha256": "e9c3dcdba8a76609381da2686c30d0c81292b64051da412317f11525bb3c679f",
+  "training_configuration": "results/classifier_training/experiment_config.json",
+  "metrics": "results/classifier_training/test_metrics.json",
+  "per_class_metrics": "results/classifier_training/test_per_class_metrics.csv",
+  "training_history": "results/classifier_training/training_history.csv",
+  "note": "The classifier state_dict is the latest paper checkpoint. The 446 MB optimizer/full-training checkpoint was not copied because it is unnecessary for inference or tagging."
+}

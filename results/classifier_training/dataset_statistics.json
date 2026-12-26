@@ -1,0 +1,46 @@
+{
+  "class_names": [
+    "Ancestral_Hall",
+    "Arch_Bridge",
+    "Beijing_Courtyard_House",
+    "Chinese_Pagoda",
+    "Chinese_Palace",
+    "Chinese_Pavilion",
+    "Fujian_Hakka_Tulou",
+    "Guangxi_Ganlan_Style_Stilt_Houses",
+    "Memorial_Archway",
+    "Shanxi_Cave_Dwellings",
+    "Traditional_Opera_Stage",
+    "Yunnan_one_seal_Courtyard_Houses"
+  ],
+  "train_count": 2962,
+  "test_count": 1274,
+  "train_class_counts": [
+    221,
+    238,
+    237,
+    325,
+    192,
+    255,
+    307,
+    222,
+    360,
+    239,
+    266,
+    100
+  ],
+  "test_class_counts": [
+    95,
+    102,
+    102,
+    140,
+    81,
+    110,
+    132,
+    96,
+    154,
+    103,
+    115,
+    44
+  ]
+}

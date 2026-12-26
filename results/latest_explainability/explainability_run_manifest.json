@@ -1,0 +1,65 @@
+{
+  "run_date": "2026-12-16",
+  "model": "ConvNeXtV2-Tiny Full",
+  "classifier_accuracy_percent": 92.93563579277865,
+  "classifier_state_dict": "models/classifier/ConvNeXtV2_Tiny_Full_92.94pct_state_dict.pth",
+  "classifier_state_dict_sha256": "e9c3dcdba8a76609381da2686c30d0c81292b64051da412317f11525bb3c679f",
+  "classifier_full_checkpoint": "ConvNeXtV2_Tiny_Full_full_checkpoint.pth (local training archive)",
+  "classifier_full_checkpoint_sha256": "bc7cab642f9f27051db11b56fe98babad6154a48cd4bc7e572751ff08fa5745a",
+  "classifier_training_manifest": "results/classifier_training/reproduction_manifest.json",
+  "classifier_training_manifest_sha256": "06f18818c84a3799656bf32ffedf0814f39f6b916f2b1ce3ff4949ac3f514213",
+  "eval_scripts": {
+    "batch_runner": "run_best_three.py (original local runner)",
+    "batch_runner_sha256": "8191c8d4d5f49fa65d68c0c8dbba7f8f3ff321dc0a9d18cbf27d56494adca679",
+    "classifier_config": "Hotphoto3_SAM (original local configuration)",
+    "classifier_config_sha256": "8272d41e9e2985c948b9dfe04cb782d9f1b47e9c0687e5414827e026ec7f2ad9",
+    "statistical_rebuild": "rebuild_paper_figures.py (original local analysis)",
+    "statistical_rebuild_sha256": "57b4092a82e093962d0d3f86ccc204322f80300c59f51f8b791ed2fea905eb26"
+  },
+  "protocol": {
+    "classifier_tta": true,
+    "building_segmentation_tta": true,
+    "roi_backend": "SegFormer with SAM refinement when accepted",
+    "C": "1 minus normalized Jensen-Shannon divergence of source/reconstruction class probabilities in the building ROI",
+    "F": "0.7 times HSCE plus 0.3 times regional multi-scale SSIM",
+    "N": "environment-ring similarity when available, otherwise boundary continuity, otherwise zero",
+    "S": "0.8 times min(C,F,N) plus 0.2 times (0.2C + 0.5F + 0.3N)"
+  },
+  "outputs": {
+    "2160": {
+      "file": "results/latest_explainability/best_2160.csv",
+      "rows": 2160,
+      "expected_rows": 2160,
+      "failed_rows": 0,
+      "valid_score_rows": 2158,
+      "missing_score_rows": 2,
+      "missing_score_image_ids": [
+        "F2160_0223",
+        "F2160_0224"
+      ],
+      "score_ranges_valid_for_completed_scores": true
+    },
+    "360": {
+      "file": "results/latest_explainability/best_360.csv",
+      "rows": 360,
+      "expected_rows": 360,
+      "failed_rows": 0,
+      "valid_score_rows": 360,
+      "missing_score_rows": 0,
+      "missing_score_image_ids": [],
+      "score_ranges_valid_for_completed_scores": true
+    },
+    "100": {
+      "file": "results/latest_explainability/best_100.csv",
+      "rows": 100,
+      "expected_rows": 100,
+      "failed_rows": 0,
+      "valid_score_rows": 100,
+      "missing_score_rows": 0,
+      "missing_score_image_ids": [],
+      "score_ranges_valid_for_completed_scores": true,
+      "latest_scoring_result_date": "2026-12-20",
+      "file_sha256": "e9236db643bda699b249e91cb43079253bf6dae6ca274ca9e223cef771dd7851"
+    }
+  }
+}

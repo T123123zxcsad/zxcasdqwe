@@ -1,0 +1,60 @@
+1
+no humans, window, scenery, crack, door, cracked wall, brick wall, building, shadow, from outside
+2
+no humans, scenery, window, stairs, building, architecture, traditional media, ruins, door, grass
+3
+no humans, scenery, tree, bare tree, arch, plant, window, building, outdoors, sky, bridge, real world location, traditional media, potted plant, flower, day, road, door, house, painting (medium), snow, bush, street
+4
+no humans, scenery, door, tree, arch, sky, window, day, outdoors, bare tree, blue sky, building, traditional media, gate, church
+5
+no humans, scenery, tree, outdoors, real world location, sky, window, building, poster (object), bench, day, banner, grey sky, power lines, bush, billboard, sign, grass, plant
+6
+scenery, building, architecture, multiple others, tree, town, stairs, house, bare tree, window, traditional media, 6+others, outdoors, stone wall, sky, east asian architecture, village
+7
+no humans, door, sliding doors, architecture, scenery, east asian architecture, open door, traditional media, house, building
+8
+building, scenery, window, arch, city, no humans, tree, real world location, cityscape, flag, tower, traditional media, 6+others, ruins, people, street
+9
+no humans, tree, scenery, bare tree, sky, window, outdoors, stone wall, day, ruins, overgrown, real world location, grass, moss, plant, nature, broken window, arch, cloud, traditional media
+10
+bare tree, scenery, window, no humans, building, tree, traditional media, sky, real world location, outdoors, arch, stone wall, painting (medium), house, chimney, brick, door, city, brick wall, town, architecture, street
+11
+no humans, banner, window, scenery, architecture, building, day, flag, outdoors, arch, brick wall, tire, traditional media, motor vehicle, real world location, floral print, east asian architecture, sky, wheel, painting (medium), plant
+12
+scenery, no humans, traditional media, stone wall, tree, architecture, painting (medium), building, arch, outdoors, window, real world location, stairs, brick wall
+13
+tree, multiple boys, scenery, realistic, house, dog, bare tree, outdoors, photo background, building, 4boys, photorealistic, jeans, window, denim, 3boys, goat, sitting, painting (medium), playground, traditional media, door, real world location, pants
+14
+no humans, scenery, multiple others, stone wall, architecture, stairs, window, east asian architecture, silhouette, lantern, building, traditional media, crack, cracked wall, indoors, stone stairs, 2others, grass
+15
+real world location, no humans, scenery, tree, bare tree, outdoors, bridge, tokyo (city), grass, photorealistic, power lines, sky, day, realistic, photo background, traditional media, road, building, window, river, stone wall, path, colored pencil (medium), house, painting (medium), arch
+16
+no humans, building, scenery, house, window, traditional media, painting (medium), town, path, door, tree, road, desert, outdoors, stone wall, shadow, arch, grass, brick wall, village
+17
+real world location, no humans, scenery, arch, sky, blue sky, day, stone wall, statue, outdoors, building, tree, traditional media, painting (medium), alley, architecture, window, cobblestone, tokyo (city), stairs, realistic, town, crate
+18
+no humans, scenery, architecture, arch, building, stone wall, traditional media, outdoors, day, window, east asian architecture, border, brick wall, real world location, signature, black border
+19
+real world location, no humans, tree, stone wall, scenery, grass, outdoors, sky, banner, bare tree, blue sky, day, traditional media, architecture, arch, brick wall, path, tokyo (city), photo background, stone stairs, gate, nature, plant, cobblestone, realistic
+20
+real world location, no humans, scenery, tree, bare tree, sky, blue sky, outdoors, stone wall, traditional media, day, building, painting (medium), tokyo (city), statue, railing, window, clear sky
+21
+no humans, stairs, scenery, architecture, building, window, stone wall, door, stone stairs, east asian architecture, traditional media, house, town, real world location, temple, arch, outdoors
+22
+arch, no humans, bare tree, tree, window, scenery, stone wall, door, traditional media, building, brick wall, grass, cobblestone, brick, path, painting (medium), day, real world location, outdoors, sunlight, shadow, gate, house, road
+23
+1boy, solo, male focus, architecture, scenery, lantern, outdoors, east asian architecture, stone wall, photo background, brick wall, day, sky, chair, black hair, realistic, from behind, real world location, building, paper lantern, banner
+24
+scenery, no humans, outdoors, day, real world location, architecture, building, sky, window, vending machine, arch, stone wall, stairs, east asian architecture, blue sky, bucket, tree, door, crate, bench, drum (container), barrel, house, stone stairs, traditional media
+25
+no humans, scenery, window, stone wall, grass, ruins, moss, plant, door, overgrown, building, outdoors, arch, nature, tree, house, traditional media, brick wall, day
+26
+no humans, scenery, window, tree, sky, outdoors, house, day, bucket, building, real world location, stone wall, cloud, ruins, photorealistic, brick, log
+27
+door, no humans, grass, traditional media, window, scenery, tree, outdoors, house, open door, plant, day, signature, painting (medium), path, doorway, nature, building, colored pencil (medium)
+28
+no humans, scenery, tree, real world location, building, outdoors, traditional media, day, stone wall, ruins, arch, plant, window, painting (medium), architecture, realistic, gate, brick, house
+29
+no humans, scenery, stool, building, window, banner, real world location, traditional media, sign
+30
+no humans, bare tree, scenery, painting (medium), tree, traditional media, window, shadow, building, hole, branch, still life, dirt, photorealistic, realistic, reflection, watercolor (medium), outdoors, door, path

@@ -1,0 +1,57 @@
+{
+  "data_n": 2158,
+  "sources": 360,
+  "settings_n": 6,
+  "bootstrap_reps": 5000,
+  "bootstrap_seed": 20261219,
+  "budget_per_setting": 36,
+  "target_fraction": 0.25,
+  "random_precision": 0.25,
+  "tie_policy": "Fractional membership at either cutoff; target and queue masses preserved.",
+  "inference": "Pointwise percentile 95% intervals, resampling source photos within all 12 building classes, retaining their setting combinations.",
+  "allocation_diagnostic": {
+    "pooled_target_n": 548,
+    "pooled_queue_n": 216,
+    "pooled_queue_hits": 125,
+    "matched_random_precision": 0.38392034773089406,
+    "settings": [
+      {
+        "version": "baseline",
+        "denoise": 0.5,
+        "global_target_rate": 0.116991643454039,
+        "f_queue_n": 13
+      },
+      {
+        "version": "baseline",
+        "denoise": 0.65,
+        "global_target_rate": 0.3,
+        "f_queue_n": 43
+      },
+      {
+        "version": "baseline",
+        "denoise": 0.75,
+        "global_target_rate": 0.5027777777777778,
+        "f_queue_n": 98
+      },
+      {
+        "version": "optimized",
+        "denoise": 0.5,
+        "global_target_rate": 0.04178272980501393,
+        "f_queue_n": 3
+      },
+      {
+        "version": "optimized",
+        "denoise": 0.65,
+        "global_target_rate": 0.16944444444444445,
+        "f_queue_n": 18
+      },
+      {
+        "version": "optimized",
+        "denoise": 0.75,
+        "global_target_rate": 0.39166666666666666,
+        "f_queue_n": 41
+      }
+    ]
+  },
+  "input_sha256": "c5c8b8b7ef59611328158b0ea22ad4af6a973033e3bd99dbcf5625a2d2ed12ba"
+}

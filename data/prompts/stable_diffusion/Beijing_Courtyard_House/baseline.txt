@@ -1,0 +1,60 @@
+1
+architecture, no humans, east asian architecture, scenery, plant, sky, potted plant, blue sky, tree, day, outdoors, lantern, garden, vase, flower pot, pavement, pillar, building, real world location, flower, road, shade, bare tree, stairs, street, bush, shadow, path, cobblestone, carpet, sunlight, window, balcony, gate
+2
+scenery, lantern, architecture, no humans, east asian architecture, plant, window, sky, building, potted plant, outdoors, door, paper lantern, traditional media, table, vase, lamp, night, pavement, carpet, arch, stairs, light, bush, blue sky, painting (medium), balcony
+3
+no humans, scenery, tree, outdoors, architecture, tree shade, day, real world location, plant, east asian architecture, sunlight, building, dappled sunlight, shade, road, sky, path, traditional media, street, bowl
+4
+no humans, traffic cone, cloud, sky, outdoors, scenery, day, tree, building, architecture, blue sky, east asian architecture, stairs, stone wall, shadow, road, window, cloudy sky, shade, sunlight, door, street, cobblestone, path, real world location, house, tree shade
+5
+scenery, no humans, architecture, east asian architecture, plant, statue, pillar, real world location, potted plant, tree, vase, day, garden, building, bush, flower pot, traditional media, photo background, sunlight, shade, window, realistic, photorealistic, outdoors, lattice
+6
+no humans, scenery, grass, architecture, outdoors, tree, east asian architecture, building, sky, real world location, day, plant, bush, window, reflection, grey sky, water, reflective water, watermark, path, pond, artist name, door
+7
+no humans, tree, scenery, plant, outdoors, architecture, day, sunlight, potted plant, east asian architecture, building, sky, dappled sunlight, pavement, path, bush, tree shade, shade, door, window, stairs, road, house, shadow, blue sky, real world location, flower pot, leaf, cobblestone, street
+8
+scenery, no humans, tree, architecture, bare tree, real world location, lantern, stairs, outdoors, east asian architecture, sky, day, traditional media, banner, blue sky, building, paper lantern, pavement, stone stairs, temple, painting (medium), stone wall, shrine, realistic, path, stone floor
+9
+scenery, no humans, real world location, tree, bush, power lines, outdoors, bare tree, architecture, east asian architecture, utility pole, sky, photorealistic, day, building, road, plant, street, gate, blue sky, realistic, shrine, grass, tokyo (city), statue, stairs, house, door, path, watermark, traditional media
+10
+no humans, east asian architecture, architecture, scenery, sky, outdoors, tree, plant, power lines, lantern, day, building, blue sky, torii, shrine, street, utility pole, road, potted plant, real world location, bare tree, watermark, path, house, paper lantern, snow, shade, shadow, artist name, gate, vase, pavement, statue, flower pot
+11
+bare tree, tree, scenery, no humans, outdoors, air conditioner, architecture, vending machine, east asian architecture, building, real world location, sky, road, day, street, window, door, photorealistic, pavement, washing machine, cobblestone, japan, power lines, japanese flag, lantern, house, reflective floor
+12
+no humans, scenery, architecture, east asian architecture, plant, sky, potted plant, outdoors, tree, flower pot, flower, vase, day, blue sky, building, power lines, window, road, pavement, bush, street, door, photorealistic, shadow, balcony, bare tree, utility pole, shade, garden, house
+13
+architecture, scenery, no humans, east asian architecture, plant, tree, potted plant, rock, garden, arch, day, pillar, flower pot, outdoors, grass, pavement, building, path, cobblestone, statue, lattice, road, real world location, fisheye, bridge, bush, stairs, stone floor, stone lantern, vase, moss
+14
+no humans, scenery, plant, sky, outdoors, blue sky, day, potted plant, sunlight, shade, architecture, building, door, grass, shadow, bug, pavement, traditional media, path, east asian architecture, cobblestone, painting (medium), real world location, window, flower pot, road, vase
+15
+architecture, east asian architecture, no humans, scenery, sky, day, pillar, tree, outdoors, building, cloud, plant, blue sky, bush, shade, statue, balcony, gate, column, pavement, banner, shadow, photorealistic, sunlight, real world location
+16
+no humans, scenery, architecture, east asian architecture, real world location, stairs, outdoors, day, building, sunlight, lantern, chair, road, shadow, shade, pavement, vase, street, window, lattice, door, cobblestone, white sky, stone stairs, traditional media
+17
+scenery, no humans, architecture, outdoors, sky, plant, east asian architecture, shade, bush, building, blue sky, day, tree, chair, umbrella, balcony, pavement, real world location, shadow, potted plant, door, sunlight, photorealistic, table, stairs, railing, cobblestone, house, garden
+18
+lily pad, no humans, pond, tree, scenery, grass, outdoors, architecture, building, plant, reflection, east asian architecture, traditional media, stairs, water, railing, instrument, reflective water, sky, day, painting (medium), flower, realistic, window, piano, bush
+19
+no humans, scenery, grass, tree, east asian architecture, outdoors, architecture, lantern, plant, day, table, chair, building, paper lantern, road, path, sunlight, bench, potted plant, sky, bush, shade, stool
+20
+no humans, plant, scenery, sky, blue sky, outdoors, potted plant, architecture, road, day, tree, east asian architecture, bush, shadow, street, building, path, sunlight, window, shade, traditional media, pavement
+21
+no humans, scenery, tree, bare tree, outdoors, sky, architecture, east asian architecture, grass, railing, blue sky, lantern, stairs, day, building, fence, real world location, artist name, balcony, watermark, water, path
+22
+tree, no humans, scenery, outdoors, architecture, real world location, east asian architecture, day, sky, bare tree, blue sky, building, photorealistic, bench, shadow, pavement, bush, stone wall, cobblestone, plant, tree shade, road, chair, street, shade, table, sunlight, window, path, stairs, realistic
+23
+east asian architecture, architecture, outdoors, scenery, horse, sky, cloud, tree, plant, pond, bamboo, building, statue, cloudy sky, water, grass, multiple boys, rock, horseback riding, garden, riding, overcast, cow, bush, stone lantern, no humans, grey sky, shrine, japanese clothes, pants, pavement, jacket
+24
+scenery, no humans, outdoors, real world location, lantern, sky, tree, architecture, day, blue sky, east asian architecture, photorealistic, building, paper lantern, stone wall, shadow, brick wall, photo background, bare tree, shade
+25
+no humans, tree, fence, scenery, grass, outdoors, sky, east asian architecture, architecture, blue sky, lantern, day, bush, path, wooden fence, building, plant, gate, house, shadow, shade, road, real world location, tree shade, railing, door, sunlight, paper lantern
+26
+no humans, scenery, east asian architecture, architecture, sky, plant, outdoors, lantern, cloud, chair, day, building, tree, blue sky, grass, shrine, pond, real world location, table, stairs, pillar, door, watermark, path, temple, artist name, paper lantern, bush, bamboo, gate
+27
+scenery, no humans, tree, east asian architecture, architecture, outdoors, chair, lantern, shade, day, basket, sunlight, table, building, plant, real world location, chinese text, tree shade, dappled sunlight, pillar, paper lantern, gate, road, bush, banner, path
+28
+scenery, no humans, plant, outdoors, shade, chair, sky, tree, day, bush, real world location, blue sky, umbrella, architecture, building, shadow, flower, potted plant, east asian architecture, sunlight, door, pavement, balcony, house, beach chair, photo background, traditional media, photorealistic
+29
+no humans, scenery, plant, architecture, flower, table, east asian architecture, sky, tree, outdoors, day, cloud, potted plant, flower pot, vase, chair, blue sky, building, pink flower, pavement, sunlight, door, shade, plate, chinese text, house, bush, lantern, cup, orange flower, stairs, leaf, purple flower, wooden table, window, cloudy sky
+30
+no humans, scenery, tree, outdoors, real world location, sky, day, blue sky, photorealistic, building, cloud, architecture, gate, house, road, realistic, lamppost, shadow, door, stone wall, east asian architecture, stone lantern, pavement, statue, street, path, fence

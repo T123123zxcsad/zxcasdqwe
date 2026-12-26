@@ -1,0 +1,22 @@
+{
+  "n_sources": 120,
+  "n_reconstructions": 720,
+  "conditions": 6,
+  "classes": 12,
+  "n_N_zero": 13,
+  "boot_replicates": 5000,
+  "seed": 20261219,
+  "source_sampling": "Stratified by architectural class, retaining all six conditions for each sampled source photograph.",
+  "tie_policy": "Mean ranks. Bottom-quartile and 10% queue cutoffs use fractional membership for ties. Quartile AUC is not estimated when both rating cutoffs coincide. Score ties count as half in AUC.",
+  "python": "3.12.13",
+  "numpy": "2.4.4",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "input_sha256": {
+    "task_manifest.csv": "0d7fcb946dbf11219433129d966423bc336dc73fcc70c33d0dc786b6ca4fc4a0",
+    "automatic_scores.csv": "408066800bbabcb216c9de6eb2391413e1d2d5d1111c9d1bafece45d51d45307",
+    "external_similarity_input.csv": "424578cb7490930515ec07288b5d5df80bfbca876b2c79fc171ecf496adf7bb4",
+    "expert_1_ratings.csv": "c5888490f05dc87b9465fc78aaee4643964184947eb69a3e6157d00810fad73a",
+    "expert_2_ratings.csv": "bcb9fdc38515e991da25b82c3f1c5837cf045375e630d32aabf5ccce3b293809"
+  }
+}

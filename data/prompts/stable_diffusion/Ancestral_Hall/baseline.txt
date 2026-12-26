@@ -1,0 +1,60 @@
+1
+no humans, scenery, architecture, outdoors, grass, chinese text, building, banner, real world location, east asian architecture, door, sky, day, sign, statue, stone wall, traditional media, border, poster (object), brick wall, watermark, house, artist name
+2
+no humans, architecture, scenery, east asian architecture, stone wall, door, outdoors, building, traditional media, real world location, gate, grey sky, temple, pillar, stone stairs, shrine, sky, stairs, stone floor, statue, cobblestone, day, arch, painting (medium), umbrella
+3
+no humans, scenery, building, outdoors, door, bush, tree, window, day, plant, house, sky, real world location, realistic, traditional media, architecture, road, grass
+4
+no humans, scenery, architecture, real world location, sky, building, outdoors, grey sky, east asian architecture, traditional media, cloudy sky, cloud, stone wall, door, painting (medium), photo background, day, gate, border, stairs, tree, brick wall
+5
+no humans, plant, sky, scenery, lantern, potted plant, architecture, east asian architecture, blue sky, outdoors, building, chinese text, day, paper lantern, english text, flower pot, door, weibo username, tree, watermark, grass
+6
+architecture, no humans, scenery, east asian architecture, grey sky, sky, outdoors, building, door, pillar, vase, statue, stairs, water, overcast, lattice, fountain, stone floor, table, stone stairs, shrine, window
+7
+scenery, outdoors, tree, building, architecture, day, no humans, real world location, sky, stone wall, grass, window, bucket, east asian architecture, door, house, gate, japanese clothes, tower, photorealistic
+8
+no humans, architecture, scenery, east asian architecture, sky, blue sky, traditional media, lantern, plant, outdoors, painting (medium), building, day, shrine, real world location, potted plant, pillar, watercolor (medium), bush, stairs, stone lantern
+9
+scenery, no humans, sky, outdoors, tree, day, cloud, blue sky, door, building, house, cloudy sky, watermark, chair, real world location, photo background, window, artist name, photorealistic, graffiti
+10
+stairs, outdoors, scenery, motorcycle, building, motor vehicle, multiple boys, day, bush, sky, helmet, window
+11
+real world location, scenery, east asian architecture, no humans, architecture, outdoors, shrine, building, tree, utility pole, power lines, statue, tokyo (city), photorealistic, photo background, grey sky, sign, road, street, temple, sky, day, stone lantern, white sky, pavement, stairs, realistic, banner, plant, gate, traditional media
+12
+no humans, scenery, architecture, cloud, sky, east asian architecture, outdoors, building, sign, cloudy sky, day, door, gate, real world location, chinese text, watermark, artist name, blue sky, grey sky, pillar
+13
+scenery, no humans, sign, outdoors, sky, lantern, stairs, cloud, real world location, architecture, tree, day, east asian architecture, building, cloudy sky, door, paper lantern, tokyo (city), stone stairs, banner, blue sky, plant, realistic, temple, chinese text
+14
+no humans, scenery, lantern, real world location, sky, outdoors, blue sky, architecture, tree, day, east asian architecture, building, paper lantern, traditional media, gate, plant, tokyo (city), photo background, statue, stone wall, bush, temple
+15
+no humans, real world location, scenery, sky, outdoors, blue sky, day, architecture, traditional media, stairs, east asian architecture, building, grass, shrine, tree, shade, sunlight, sign, stone stairs, painting (medium), clear sky, temple, shadow, gate
+16
+no humans, scenery, architecture, real world location, stairs, statue, east asian architecture, cloud, sky, pillar, day, outdoors, shrine, temple, brick wall, stone stairs, banner, gate, border, building, grey border, stone wall, cloudy sky, traditional media, bird, column, blue sky
+17
+no humans, scenery, sky, outdoors, day, cloud, blue sky, architecture, real world location, east asian architecture, building, shadow, tree, shrine, photorealistic, stone wall, traditional media, gate, pavement
+18
+no humans, scenery, sky, architecture, blue sky, outdoors, gate, real world location, fence, east asian architecture, traditional media, shrine, day, building, painting (medium), clear sky, door, stairs, road
+19
+scenery, no humans, sky, lantern, outdoors, blue sky, tree, architecture, building, road, day, east asian architecture, street, door, path, paper lantern, gate, real world location, cloud, stone wall, traditional media, shadow, painting (medium), plant
+20
+building, no humans, real world location, scenery, traditional media, window, architecture, tokyo (city), east asian architecture, outdoors, door, painting (medium), photorealistic, day, colored pencil (medium), city, sky, apartment, realistic, cityscape, tree, white sky
+21
+car, real world location, no humans, motor vehicle, scenery, outdoors, architecture, building, east asian architecture, power lines, day, tree, road, sky, street, lantern, tokyo (city), photorealistic, paper lantern, utility pole, stairs, window, sign, sports car, photo background, vehicle focus, chinese text, traditional media
+22
+no humans, scenery, architecture, east asian architecture, outdoors, grass, shrine, real world location, building, copyright notice, gate, day, white sky, grey sky, sky, plant, tree, temple
+23
+scenery, no humans, cloud, sky, shrine, outdoors, east asian architecture, architecture, statue, day, lantern, stairs, stone lantern, tree, building, power lines, blue sky, cloudy sky, nature, traditional media, real world location, utility pole, paper lantern, mountain, fence, grass, forest, shide, house, plant, torii
+24
+no humans, scenery, sky, real world location, outdoors, day, door, cloud, blue sky, arch, gate, architecture, building, stone wall, traditional media, photorealistic, stairs, brick wall, photo background, brick
+25
+sky, tree, blue sky, no humans, scenery, outdoors, weibo username, architecture, statue, clear sky, weibo logo, real world location, shadow, building, temple, traditional media, pillar, day, east asian architecture, mountain, gate, path
+26
+tree, scenery, no humans, sky, outdoors, stairs, architecture, day, east asian architecture, cloud, lantern, palm tree, real world location, blue sky, banner, temple, building, plant, paper lantern, stone stairs
+27
+no humans, scenery, architecture, outdoors, east asian architecture, plant, grey sky, sky, building, day, potted plant, door, stairs, trash can, traditional media, bucket, flower pot, drum (container)
+28
+scenery, no humans, architecture, plant, bench, east asian architecture, sky, outdoors, cloud, potted plant, chair, day, building, table, pillar, umbrella, traditional media, cloudy sky, blue sky, japanese flag, bush, red umbrella, photorealistic, real world location
+29
+scenery, architecture, no humans, sky, east asian architecture, lantern, outdoors, chinese text, stairs, blue sky, building, day, weibo username, tree, gate, door, weibo logo, paper lantern, cloud, real world location, watermark, stone stairs, shrine, temple
+30
+no humans, statue, architecture, scenery, car, motor vehicle, real world location, outdoors, sky, east asian architecture, grey sky, building, gate, door, shrine, cloud, day, temple, cloudy sky

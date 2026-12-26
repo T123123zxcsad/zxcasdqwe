@@ -1,0 +1,329 @@
+{
+  "classifier_checkpoint": "models/classifier/ConvNeXtV2_Tiny_Full_92.94pct_state_dict.pth",
+  "classifier_accuracy": 0.9293563579277865,
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 20261216,
+  "n_full_valid": 2158,
+  "n_full_sources": 360,
+  "n_360_valid": 360,
+  "n_360_sources": 249,
+  "rho": {
+    "full": {
+      "S_score": 0.32832466793322557,
+      "psnr_raw": 0.23132030949227952,
+      "ssim_raw": 0.1569619030182233
+    },
+    "360": {
+      "S_score": 0.375818542107185,
+      "psnr_raw": 0.18708019762057537,
+      "ssim_raw": 0.17015143794931156
+    },
+    "ci_full": {
+      "S_score": [
+        0.2637281818064299,
+        0.39071502800924174
+      ],
+      "psnr_raw": [
+        0.17005578278074987,
+        0.2944460914125523
+      ],
+      "ssim_raw": [
+        0.08689928549678673,
+        0.23356666970154893
+      ]
+    },
+    "ci_360": {
+      "S_score": [
+        0.2677623703989377,
+        0.4857848970918738
+      ],
+      "psnr_raw": [
+        0.06564054315073979,
+        0.2961442476596222
+      ],
+      "ssim_raw": [
+        0.05921090366560695,
+        0.2905206528088311
+      ]
+    }
+  },
+  "auc_quartile": {
+    "full": {
+      "S_score": 0.7266895972273276,
+      "psnr_raw": 0.6683321955574226,
+      "ssim_raw": 0.6112718584256682
+    },
+    "360": {
+      "S_score": 0.7510307346326837,
+      "psnr_raw": 0.6365254872563718,
+      "ssim_raw": 0.6159107946026986
+    },
+    "360_tier_A_vs_D": {
+      "S_score": 0.7635802469135803,
+      "psnr_raw": 0.6462962962962963,
+      "ssim_raw": 0.6320987654320988
+    }
+  },
+  "paired_differences_ci": {
+    "rho_S_minus_PSNR": {
+      "low": 0.018360939882592613,
+      "high": 0.17493851468803442
+    },
+    "rho_S_minus_SSIM": {
+      "low": 0.09698980230385233,
+      "high": 0.23882407821632606
+    },
+    "auc_S_minus_PSNR": {
+      "low": 0.0051947063482836705,
+      "high": 0.11265559755539796
+    },
+    "auc_S_minus_SSIM": {
+      "low": 0.062472703928297665,
+      "high": 0.1647724343467178
+    }
+  },
+  "ablation_spearman": {
+    "C only": 0.14174732997943065,
+    "F only": 0.36897215437887054,
+    "N only": 0.205683564614853,
+    "Mean": 0.284794879312361,
+    "Min": 0.3221394098812782,
+    "No-min": 0.3176976950681346,
+    "Full S": 0.32832466793322557
+  },
+  "review_budget": [
+    {
+      "budget": 0.1,
+      "method": "S",
+      "n_selected": 216,
+      "precision": 0.39814814814814814,
+      "low_hits": 86,
+      "lift": 1.567889970262233
+    },
+    {
+      "budget": 0.1,
+      "method": "PSNR",
+      "n_selected": 216,
+      "precision": 0.4305555555555556,
+      "low_hits": 93,
+      "lift": 1.6955089213300893
+    },
+    {
+      "budget": 0.1,
+      "method": "SSIM",
+      "n_selected": 216,
+      "precision": 0.4027777777777778,
+      "low_hits": 87,
+      "lift": 1.5861212489862127
+    },
+    {
+      "budget": 0.2,
+      "method": "S",
+      "n_selected": 432,
+      "precision": 0.44907407407407407,
+      "low_hits": 194,
+      "lift": 1.7684340362260071
+    },
+    {
+      "budget": 0.2,
+      "method": "PSNR",
+      "n_selected": 432,
+      "precision": 0.3888888888888889,
+      "low_hits": 168,
+      "lift": 1.5314274128142742
+    },
+    {
+      "budget": 0.2,
+      "method": "SSIM",
+      "n_selected": 432,
+      "precision": 0.35185185185185186,
+      "low_hits": 152,
+      "lift": 1.3855771830224386
+    },
+    {
+      "budget": 0.3,
+      "method": "S",
+      "n_selected": 647,
+      "precision": 0.41731066460587324,
+      "low_hits": 270,
+      "lift": 1.6433511208384572
+    },
+    {
+      "budget": 0.3,
+      "method": "PSNR",
+      "n_selected": 647,
+      "precision": 0.366306027820711,
+      "low_hits": 237,
+      "lift": 1.4424970949582014
+    },
+    {
+      "budget": 0.3,
+      "method": "SSIM",
+      "n_selected": 647,
+      "precision": 0.31839258114374036,
+      "low_hits": 206,
+      "lift": 1.2538160403434155
+    }
+  ],
+  "figure20": {
+    "paired_deterioration_F_drop": [
+      {
+        "dimension": "Type/form",
+        "deterioration_pairs": 192,
+        "fraction_deterioration_with_F_drop": 0.2708333333333333,
+        "ci_low": 0.1947295321637427,
+        "ci_high": 0.3563930022452689
+      },
+      {
+        "dimension": "Components",
+        "deterioration_pairs": 187,
+        "fraction_deterioration_with_F_drop": 0.2620320855614973,
+        "ci_low": 0.1886583967476285,
+        "ci_high": 0.3369375361480624
+      },
+      {
+        "dimension": "Material appearance",
+        "deterioration_pairs": 167,
+        "fraction_deterioration_with_F_drop": 0.2574850299401197,
+        "ci_low": 0.1824018229639035,
+        "ci_high": 0.341618837958959
+      }
+    ],
+    "low_F_queue": [
+      {
+        "dimension": "Type/form",
+        "all_images_fraction": 0.3785912882298424,
+        "low_F_queue_fraction": 0.7453703703703703,
+        "low_F_queue_ci_low": 0.6620370370370371,
+        "low_F_queue_ci_high": 0.8194444444444444,
+        "n_low_F": 216
+      },
+      {
+        "dimension": "Components",
+        "all_images_fraction": 0.2979610750695088,
+        "low_F_queue_fraction": 0.6203703703703703,
+        "low_F_queue_ci_low": 0.5324074074074074,
+        "low_F_queue_ci_high": 0.7070106589147287,
+        "n_low_F": 216
+      },
+      {
+        "dimension": "Material appearance",
+        "all_images_fraction": 0.4810009267840593,
+        "low_F_queue_fraction": 0.6990740740740741,
+        "low_F_queue_ci_low": 0.6202546296296296,
+        "low_F_queue_ci_high": 0.7916666666666666,
+        "n_low_F": 216
+      }
+    ]
+  },
+  "classifier_confidence_strata": [
+    {
+      "bin": "<0.50",
+      "n": 73,
+      "rho": 0.2590390662524084,
+      "mean_S": 0.4672779599713372,
+      "mean_expert": 6.3938356164383565
+    },
+    {
+      "bin": "0.50–0.80",
+      "n": 94,
+      "rho": 0.15414228187797335,
+      "mean_S": 0.5695391531289935,
+      "mean_expert": 6.5638297872340425
+    },
+    {
+      "bin": ">0.80",
+      "n": 1991,
+      "rho": 0.3378563491267409,
+      "mean_S": 0.5989965632158475,
+      "mean_expert": 6.531014565544952
+    }
+  ],
+  "classwise_rho": {
+    "Ancestral_Hall": 0.4417145342379246,
+    "Arch_Bridge": 0.44462460457626124,
+    "Beijing_Courtyard_House": 0.38803753208023495,
+    "Chinese_Pagoda": 0.39490067484607866,
+    "Chinese_Palace": 0.35892810949189263,
+    "Chinese_Pavilion": 0.22824336078876697,
+    "Fujian_Hakka_Tulou": 0.4045088415398095,
+    "Guangxi_Ganlan_Style_Stilt_Houses": 0.4120518205595859,
+    "Memorial_Archway": 0.3900898860141655,
+    "Shanxi_Cave_Dwellings": 0.5289462772430303,
+    "Traditional_Opera_Stage": 0.23749661200134076,
+    "Yunnan_one_seal_Courtyard_Houses": 0.09679184594605232
+  },
+  "component_expert_correlations": {
+    "full": {
+      "Type": {
+        "S overall": 0.3675104527448302,
+        "C class": 0.17376604029652257,
+        "F feature": 0.41846101720634493,
+        "N neighborhood": 0.20520739139270466
+      },
+      "Structure": {
+        "S overall": 0.3241775530840277,
+        "C class": 0.12954712391899875,
+        "F feature": 0.3505873095901971,
+        "N neighborhood": 0.21027279380449934
+      },
+      "Material": {
+        "S overall": 0.27776197602723907,
+        "C class": 0.09828019676185085,
+        "F feature": 0.31699859073567505,
+        "N neighborhood": 0.17267918076261618
+      },
+      "Aesthetics": {
+        "S overall": 0.22000487478101766,
+        "C class": 0.11153645524150237,
+        "F feature": 0.2512884250431935,
+        "N neighborhood": 0.157251043930047
+      },
+      "Overall": {
+        "S overall": 0.32832466793322557,
+        "C class": 0.14174732997943065,
+        "F feature": 0.36897215437887054,
+        "N neighborhood": 0.205683564614853
+      }
+    },
+    "360": {
+      "Type": {
+        "S overall": 0.4140962635429304,
+        "C class": 0.19766799087404663,
+        "F feature": 0.4487666141060896,
+        "N neighborhood": 0.2172414070539989
+      },
+      "Structure": {
+        "S overall": 0.3647189937665845,
+        "C class": 0.18329972731011562,
+        "F feature": 0.3724410348288226,
+        "N neighborhood": 0.2561791002766509
+      },
+      "Material": {
+        "S overall": 0.3341812706682588,
+        "C class": 0.1774872759967821,
+        "F feature": 0.35593599850608976,
+        "N neighborhood": 0.23268903495383614
+      },
+      "Aesthetics": {
+        "S overall": 0.24917137832958666,
+        "C class": 0.13877110702490147,
+        "F feature": 0.25091434146065367,
+        "N neighborhood": 0.20074260813894979
+      },
+      "Overall": {
+        "S overall": 0.375818542107185,
+        "C class": 0.19151473744575728,
+        "F feature": 0.39497579543470623,
+        "N neighborhood": 0.2466107312102188
+      }
+    }
+  },
+  "figure16_generation_setting_rho": {
+    "d=0.50": 0.15215082940781108,
+    "d=0.65": 0.20638382324992383,
+    "d=0.75": 0.23394107366205383,
+    "Baseline": 0.3293465476179788,
+    "Optimized": 0.29874965007740467
+  }
+}

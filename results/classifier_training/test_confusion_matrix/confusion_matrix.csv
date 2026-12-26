@@ -1,0 +1,13 @@
+﻿true_predicted,Ancestral_Hall,Arch_Bridge,Beijing_Courtyard_House,Chinese_Pagoda,Chinese_Palace,Chinese_Pavilion,Fujian_Hakka_Tulou,Guangxi_Ganlan_Style_Stilt_Houses,Memorial_Archway,Shanxi_Cave_Dwellings,Traditional_Opera_Stage,Yunnan_one_seal_Courtyard_Houses
+Ancestral_Hall,85,0,3,0,0,0,0,0,1,0,6,0
+Arch_Bridge,0,102,0,0,0,0,0,0,0,0,0,0
+Beijing_Courtyard_House,3,1,92,0,1,2,0,2,0,0,1,0
+Chinese_Pagoda,0,0,0,139,1,0,0,0,0,0,0,0
+Chinese_Palace,3,1,1,0,65,2,1,0,0,2,5,1
+Chinese_Pavilion,0,0,1,0,1,102,0,1,0,0,4,1
+Fujian_Hakka_Tulou,1,0,0,0,0,0,131,0,0,0,0,0
+Guangxi_Ganlan_Style_Stilt_Houses,0,1,1,0,0,0,1,91,0,0,1,1
+Memorial_Archway,2,1,1,0,0,1,0,0,149,0,0,0
+Shanxi_Cave_Dwellings,0,1,0,0,0,0,0,0,0,102,0,0
+Traditional_Opera_Stage,6,0,3,0,3,2,1,3,0,0,93,4
+Yunnan_one_seal_Courtyard_Houses,1,1,4,0,1,0,2,0,0,1,1,33
