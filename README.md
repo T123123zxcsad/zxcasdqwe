@@ -23,9 +23,29 @@ The expert ratings are manual. The external validation combines these ratings wi
 
 Source photographs and reconstruction images are not bundled. Authorized copies are needed for image-based scoring and case montages. The full image-creation pipeline is maintained separately.
 
+## Download and run
+
+The repository is public and its Git LFS model assets total about 2.6 GB. Clone with Git LFS so that model files are downloaded as real files rather than LFS pointer files. The clone and LFS transfer use the account's Git LFS bandwidth quota:
+
+```powershell
+git clone https://github.com/T123123zxcsad/zxcasdqwe.git
+cd zxcasdqwe
+git lfs install
+git lfs pull
+```
+
+The one-command script regenerates the frozen-table analyses, external-validation estimates, Supplementary Fig. S1, internal Figures 14–17 and 20, and Figure 23. It uses the included coded tables and does not require the image datasets or a GPU. It creates analysis outputs and figure files. It does not assemble or edit the Word manuscript:
+
+```powershell
+python -m pip install -r reproduce_external/requirements.txt
+python reproduce_paper.py --out reproduced/paper
+```
+
+Image-based C, F, N, and S scoring is documented in `src/explainability/README.md` and `data/explainability/README.md`. The full classifier and explainability environment is pinned for Python 3.12. Image-based scoring requires the Git LFS weights plus authorized source and reconstruction images.
+
 ## License and reuse
 
-No project-level license is currently provided. Public access to this repository does not by itself grant permission to redistribute the code, model weights, prompts, or third-party components. Follow `THIRD_PARTY_NOTICES.md` and obtain the author's permission before reuse or redistribution.
+No project-level license is currently provided. Public access to this repository does not by itself grant permission to redistribute the code, model weights, prompts, or third-party components. Follow `THIRD_PARTY_NOTICES.md` and obtain the author's permission before reuse or redistribution. Only the repository owner and collaborators granted write access can update the original GitHub repository. Anyone can modify their own downloaded or forked copy; GitHub cannot prevent that for a public repository.
 
 ## Reproduce the frozen-table analyses
 
@@ -39,7 +59,7 @@ python reproduce_external/plot_within_setting.py reproduced/s1/screening_by_sett
 python src/analysis/analyze_external_expert_ratings.py --root . --similarity data/explainability/external_validation/external_similarity_input.csv --out reproduced/external_expert
 ```
 
-The first three commands verify the internal F screening estimates, the paired regional-score contrasts for Figure 23, and Supplementary Fig. S1. The last command reproduces the stored expert-rating estimates from coded external input tables.
+The individual commands verify the internal F screening estimates, the paired regional-score contrasts for Figure 23, Supplementary Fig. S1, and the stored two-expert external-rating estimates. `reproduce_paper.py` runs those checks and rebuilds the internal paper figures in one command.
 
 ## Re-run image-based evaluations
 
