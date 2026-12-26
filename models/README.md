@@ -1,7 +1,7 @@
 # Model assets
 
 - classifier/ contains the ConvNeXtV2-Tiny Full classifier used for the latest
-  paper explainability run and the WD14 architecture-aware tagger.
+  paper explainability run.
 - segformer/ contains the local semantic-segmentation model used to propose
   building regions.
 - sam/ contains the SAM ViT-B checkpoint used to refine accepted regions.

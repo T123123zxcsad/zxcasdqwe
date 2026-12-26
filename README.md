@@ -25,23 +25,29 @@ Source photographs and reconstruction images are not bundled. Authorized copies 
 
 ## Download and run
 
-The repository is public and its Git LFS model assets total about 2.6 GB. Clone with Git LFS so that model files are downloaded as real files rather than LFS pointer files. The clone and LFS transfer use the account's Git LFS bandwidth quota:
+The frozen-table reproduction uses the included score tables and does not need the model weights. To avoid downloading about 2.6 GB of Git LFS assets for this route, clone with LFS smudging disabled:
 
 ```powershell
+$env:GIT_LFS_SKIP_SMUDGE = "1"
 git clone https://github.com/T123123zxcsad/zxcasdqwe.git
+Remove-Item Env:GIT_LFS_SKIP_SMUDGE
 cd zxcasdqwe
-git lfs install
-git lfs pull
-```
-
-The one-command script regenerates the frozen-table analyses, external-validation estimates, Supplementary Fig. S1, internal Figures 14–17 and 20, and Figure 23. It uses the included coded tables and does not require the image datasets or a GPU. It creates analysis outputs and figure files. It does not assemble or edit the Word manuscript:
-
-```powershell
 python -m pip install -r reproduce_external/requirements.txt
 python reproduce_paper.py --out reproduced/paper
 ```
 
-Image-based C, F, N, and S scoring is documented in `src/explainability/README.md` and `data/explainability/README.md`. The full classifier and explainability environment is pinned for Python 3.12. Image-based scoring requires the Git LFS weights plus authorized source and reconstruction images.
+This one-command run regenerates the frozen-table analyses, external-validation estimates, Supplementary Fig. S1, internal Figures 14–17 and 20, and Figure 23. It creates analysis tables and figures, not a Word manuscript. It was verified in a clean Python 3.13.13 virtual environment on Windows. The run does not require source or reconstruction images, model weights, or a GPU.
+
+For image-based scoring and classifier training, download the model files after cloning. Git LFS downloads about 2.6 GB and uses the account's Git LFS bandwidth quota:
+
+```powershell
+git lfs install
+git lfs pull
+git lfs fsck
+python -m pip install -r requirements.txt
+```
+
+Image-based C, F, N, and S scoring is documented in `src/explainability/README.md` and `data/explainability/README.md`. The image-based evaluation dependencies are listed in `requirements.txt` and target Python 3.12. Classifier training and image scoring also require the authorized image folders described in `data/README.md`.
 
 ## Research-use terms
 

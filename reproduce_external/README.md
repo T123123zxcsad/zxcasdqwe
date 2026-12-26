@@ -1,6 +1,6 @@
 # Reproduce the paper's screening statistics and external regional-score comparisons
 
-Run from this folder with Python 3.12.
+The frozen-table workflow was verified in a clean Python 3.13.13 virtual environment on Windows. The full image-scoring environment is described separately in the repository root and targets Python 3.12.
 
 ```powershell
 python -m pip install -r requirements.txt
