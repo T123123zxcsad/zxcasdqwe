@@ -2,21 +2,27 @@ __pycache__/
 *.py[cod]
 .venv/
 .env
-# Keep local image datasets out of Git.
-data/classifier_dataset/train/**
-data/classifier_dataset/test/**
-data/explainability/source_images/**
-data/explainability/full2160/aligned/**
-data/explainability/quality_360/cases/**
-data/explainability/diagnostic_100/cases/**
 
-# Runtime caches and logs
+# Keep local image datasets out of Git while preserving the expected folder layout.
+data/classifier_dataset/train/**
+!data/classifier_dataset/train/.gitkeep
+data/classifier_dataset/test/**
+!data/classifier_dataset/test/.gitkeep
+data/explainability/source_images/**
+!data/explainability/source_images/.gitkeep
+data/explainability/full2160/aligned/**
+!data/explainability/full2160/aligned/.gitkeep
+data/explainability/quality_360/cases/**
+!data/explainability/quality_360/cases/.gitkeep
+data/explainability/diagnostic_100/cases/**
+!data/explainability/diagnostic_100/cases/.gitkeep
+
+# Runtime caches and logs.
 *.pkl
 *.log
-# Representative source and reconstruction images are not cleared for public release.
-results/latest_explainability/diagnostic_cases/**
 /reproduced/
 /reproduce_external/reproduced*/
 /data/examples/*
 !/data/examples/.gitkeep
 /results/single_evaluation/
+/results/latest_explainability/diagnostic_cases/**

@@ -1,4 +1,5 @@
 # Prompt Optimization and Interpretable Review for Architectural Heritage Images
+`UPLOAD_MANIFEST.md` lists the included evaluation assets and the excluded image-generation materials.
 
 This folder contains the research code, coded inputs, frozen results, and supplementary analysis used by the current manuscript. The manuscript reports four experiments.
 
