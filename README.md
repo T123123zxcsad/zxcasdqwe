@@ -23,11 +23,16 @@ The expert ratings are manual. The external validation combines these ratings wi
 
 Source photographs and reconstruction images are not bundled. Authorized copies are needed for image-based scoring and case montages. The full image-creation pipeline is maintained separately.
 
+## License and reuse
+
+No project-level license is currently provided. Public access to this repository does not by itself grant permission to redistribute the code, model weights, prompts, or third-party components. Follow `THIRD_PARTY_NOTICES.md` and obtain the author's permission before reuse or redistribution.
+
 ## Reproduce the frozen-table analyses
 
 From this folder, install the lightweight analysis dependencies and run:
 
 ```powershell
+python -m pip install -r reproduce_external/requirements.txt
 python reproduce_external/reproduce.py --out reproduced
 python reproduce_external/within_setting_control.py reproduce_external/data/internal_primary_scores.csv --out reproduced/s1
 python reproduce_external/plot_within_setting.py reproduced/s1/screening_by_setting.csv --out reproduced/s1/Figure_S1

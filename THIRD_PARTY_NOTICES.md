@@ -21,3 +21,7 @@ SegFormer weights, SAM weights, and pretrained timm checkpoints. These assets
 come from separate projects. Their terms may differ from the code licenses.
 Review the original model-card and checkpoint terms before public
 redistribution. No project license has been added.
+
+## Repository reuse
+
+No project-level license is supplied for the manuscript code or the assembled data package. Public visibility of the repository does not grant permission to redistribute these materials. Reuse should follow the author's permission and the separate terms of each third-party code and model asset.

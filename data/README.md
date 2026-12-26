@@ -14,6 +14,6 @@ The latest typical-error set contains 100 reconstructions from 62 source photogr
 
 `explainability/external_validation/` contains coded non-image inputs for the independent external expert-rating analysis. It has 120 new source photographs represented by 720 reconstructions. Both architectural experts manually rated all 720 reconstructions. No local image paths or provider URLs are included.
 
-The classifier experiment expects `classifier_dataset/train` and `classifier_dataset/test`, each with one folder per class. Explainability scoring requires the source and reconstruction images and the aligned case inputs described in the subdirectory READMEs.
+The classifier experiment expects `classifier_dataset/train` and `classifier_dataset/test`, each with one folder per class. Explainability scoring requires the source and reconstruction images described in `explainability/README.md`.
 
 Frozen results are under `results`. `reproduce_external` checks the internal screening statistics, the external regional-score comparisons in Figure 23, and Supplementary Fig. S1 from non-image tables.
