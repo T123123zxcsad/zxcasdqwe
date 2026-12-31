@@ -1,6 +1,6 @@
 # Reproduce the paper's screening statistics and external regional-score comparisons
 
-The frozen-table workflow was verified in a clean Python 3.13.13 virtual environment on Windows. The full image-scoring environment is described separately in the repository root and targets Python 3.12.
+For the complete paper workflow, run `python reproduce_paper.py --out reproduced/paper` from the repository root. The commands below are standalone checks run from this directory. They cover the internal F estimates, the regional contrasts in Fig. 23a–b and Supplementary Fig. S1. The complete four-panel figure, the comparison with matched random sampling, and the three manual practitioner rounds are described in [the screening results](../results/screening/README.md).
 
 ```powershell
 python -m pip install -r requirements.txt

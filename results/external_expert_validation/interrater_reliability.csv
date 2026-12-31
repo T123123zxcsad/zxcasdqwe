@@ -1,0 +1,11 @@
+﻿dimension,measure,estimate,ci95_low,ci95_high,n_sources,n_reconstructions,n_experts,bootstrap_replicates
+Type and form,"ICC(A,1)",0.112648660,0.071311534,0.154168766,120,720,4,5000
+Type and form,"ICC(A,4)",0.336780891,0.234976525,0.421656347,120,720,4,5000
+Component relationships,"ICC(A,1)",0.112859983,0.068365926,0.155602515,120,720,4,5000
+Component relationships,"ICC(A,4)",0.337252871,0.226922420,0.424329736,120,720,4,5000
+Material appearance,"ICC(A,1)",0.104928803,0.068703135,0.141397545,120,720,4,5000
+Material appearance,"ICC(A,4)",0.319226917,0.227850420,0.397130392,120,720,4,5000
+Aesthetics and integration,"ICC(A,1)",0.098439645,0.060109292,0.134384947,120,720,4,5000
+Aesthetics and integration,"ICC(A,4)",0.303985813,0.203703705,0.383093705,120,720,4,5000
+Four-dimension composite,"ICC(A,1)",0.130390355,0.084501388,0.173652924,120,720,4,5000
+Four-dimension composite,"ICC(A,4)",0.374908186,0.269648526,0.456693310,120,720,4,5000

@@ -80,7 +80,7 @@ def main():
     paired = automatic_contrasts(t)
     check_table(paired, pd.read_csv(ROOT.parent / "results/external_automated/figure23.csv"), ["metric", "denoise"])
     paired.to_csv(dest / "figure23.csv", index=False)
-    plot23(paired.to_dict(orient="records"), dest / "Figure23")
+    plot23(paired.to_dict(orient="records"), dest / "regional_contrasts")
 
     print("Verified internal F estimates and the Figure 23 automated contrasts.")
 

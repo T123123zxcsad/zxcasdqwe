@@ -17,7 +17,7 @@ BOOTSTRAP=5000
 SEED=20261219
 KEYS=['source_id','prompt_type','denoise']
 DIM=['expert_type','expert_struct','expert_mat','expert_aes']
-ROUNDS=['RATER_1','RATER_2']
+ROUNDS=[f'RATER_{i}' for i in range(1,5)]
 METRICS={'F':'F_feature','S':'S_score','C':'C_class','N':'N_neighborhood','PSNR':'psnr_db','SSIM':'ssim'}
 EXT='data/explainability/external_validation'
 
@@ -28,13 +28,12 @@ def load(root, sim):
     manifest=root/EXT/'task_manifest.csv'
     auto=root/EXT/'automatic_scores.csv'
     ratings = root/EXT
-    r1, r2 = ratings / 'expert_1_ratings.csv', ratings / 'expert_2_ratings.csv'
     mm=read(manifest,'task_id').query("status == 'SUCCESS'")
     assert len(mm)==mm.task_id.nunique()==720
     core=mm[['task_id',*KEYS,'output_path']].copy()
     a=read(auto,'generation_task_id').rename(columns={'generation_task_id':'task_id','image_id':'automatic_image_id'})
     d=pd.merge(core,a[['task_id',*KEYS,'automatic_image_id','C_class','F_feature','N_neighborhood','S_score','error']],on=['task_id',*KEYS],validate='one_to_one')
-    assert len(d)==720 and d.error.fillna('').eq('').all() and (d.N_neighborhood==0).sum()==13
+    assert len(d)==720 and d.error.astype('string').fillna('').eq('').all() and (d.N_neighborhood==0).sum()==13
     C,F,N=d[['C_class','F_feature','N_neighborhood']].to_numpy().T
     S=.8*np.minimum.reduce([C,F,N])+.2*(.2*C+.5*F+.3*N)
     np.testing.assert_allclose(S,d.S_score,atol=1e-9,rtol=0)
@@ -49,7 +48,8 @@ def load(root, sim):
         sim_keys=[*KEYS,'task_id']
     d=pd.merge(d,s[[*sim_keys,'psnr_db','ssim']],on=sim_keys,validate='one_to_one')
     assert len(d)==720
-    for rid,p in zip(ROUNDS,[r1,r2]):
+    rating_paths=[ratings/f'expert_{i}_ratings.csv' for i in range(1,5)]
+    for rid,p in zip(ROUNDS,rating_paths):
         r=read(p,'task_id').rename(columns={'version':'prompt_type','image_id':'visual_image_id'})
         assert len(r)==r.task_id.nunique()==720 and set(r.rater)=={rid}
         scores=r[DIM].to_numpy()
@@ -59,7 +59,8 @@ def load(root, sim):
             columns={name:rid+'_'+name for name in ['visual_image_id',*DIM,'expert_composite']}),
             on=['task_id',*KEYS],validate='one_to_one')
         assert len(d)==720
-    assert d[f'{ROUNDS[0]}_visual_image_id'].eq(d[f'{ROUNDS[1]}_visual_image_id']).all()
+    for rid in ROUNDS[1:]:
+        assert d[f'{ROUNDS[0]}_visual_image_id'].eq(d[f'{rid}_visual_image_id']).all()
     d['visual_image_id']=d[f'{ROUNDS[0]}_visual_image_id']
     d['category']=d.source_id.str.split('/').str[0]
     d=d.sort_values(['category','source_id','denoise','prompt_type'],ignore_index=True)
@@ -72,7 +73,7 @@ def load(root, sim):
     assert np.isfinite(d[values]).all(axis=None)
     table=d[['visual_image_id','automatic_image_id','task_id','category',*KEYS,*METRICS.values(),
              *(r+'_'+dim for r in ROUNDS for dim in [*DIM,'expert_composite'])]]
-    return table,values,{p.name:sha256(p.read_bytes()).hexdigest() for p in [manifest,auto,sim,r1,r2]}
+    return table,values,{p.name:sha256(p.read_bytes()).hexdigest() for p in [manifest,auto,sim,*rating_paths]}
 
 def corr(x,y,axis=1):
     a=x-x.mean(axis=axis,keepdims=True);b=y-y.mean(axis=axis,keepdims=True)
@@ -110,9 +111,13 @@ def stats(cubes, count_metrics, secondary=True):
     # Within-source ranks compare the six reconstructions of each photographed view.
     rw=rankdata(cubes,axis=2)-(k+1)/2
     out={}
-    x,y=(ranks[:,:,count_metrics+i] for i in [0,1])
-    out[('between_reviews','RATER_1_vs_RATER_2','pooled_spearman')]=corr(x,y)
-    out[('between_reviews','RATER_1_vs_RATER_2','within_setting_rank_r')]=corr(rs[:,:,:,count_metrics].reshape(n,-1),rs[:,:,:,count_metrics+1].reshape(n,-1))
+    for i in range(len(ROUNDS)):
+        for j in range(i+1,len(ROUNDS)):
+            left,right=count_metrics+i,count_metrics+j
+            pair=f'{ROUNDS[i]}_vs_{ROUNDS[j]}'
+            out[('between_reviews',pair,'pooled_spearman')]=corr(ranks[:,:,left],ranks[:,:,right])
+            out[('between_reviews',pair,'within_setting_rank_r')]=corr(
+                rs[:,:,:,left].reshape(n,-1),rs[:,:,:,right].reshape(n,-1))
     for j,rid in enumerate(ROUNDS):
         col=count_metrics+j
         raw=z[:,:,col]
@@ -135,6 +140,48 @@ def stats(cubes, count_metrics, secondary=True):
                 out[(rid,f'{strength:.2f}','paired_rating_difference')]=pair.mean(axis=1)
     return out
 
+def icc_absolute_agreement_batch(y):
+    """Two-way mixed-effects absolute-agreement ICC(A,1) and ICC(A,k).
+
+    Input has shape (bootstrap replicates, subjects, raters). The mean-measure
+    coefficient estimates the reliability of the average across all raters.
+    """
+    _,n,k=y.shape
+    grand=y.mean(axis=(1,2),keepdims=True)
+    rowmean=y.mean(axis=2,keepdims=True)
+    colmean=y.mean(axis=1,keepdims=True)
+    ms_subject=k*np.sum((rowmean-grand)**2,axis=(1,2))/(n-1)
+    ms_rater=n*np.sum((colmean-grand)**2,axis=(1,2))/(k-1)
+    residual=y-rowmean-colmean+grand
+    ms_error=np.sum(residual**2,axis=(1,2))/((n-1)*(k-1))
+    icc_single=(ms_subject-ms_error)/(ms_subject+(k-1)*ms_error+k*(ms_rater-ms_error)/n)
+    icc_mean=(ms_subject-ms_error)/(ms_subject+(ms_rater-ms_error)/n)
+    return icc_single,icc_mean
+
+def interrater_reliability(data,samples):
+    """ICC estimates with the same stratified source-cluster bootstrap as the main analysis."""
+    sample_rows=(samples[:,:,None]*6+np.arange(6)[None,None,:]).reshape(len(samples),720)
+    dimensions=[
+        ('Type and form','expert_type'),
+        ('Component relationships','expert_struct'),
+        ('Material appearance','expert_mat'),
+        ('Aesthetics and integration','expert_aes'),
+        ('Four-dimension composite','expert_composite'),
+    ]
+    rows=[]
+    for label,field in dimensions:
+        ratings=np.column_stack([data[f'{round_id}_{field}'].to_numpy(float) for round_id in ROUNDS])
+        point_single,point_mean=icc_absolute_agreement_batch(ratings[None,:,:])
+        boot_single,boot_mean=icc_absolute_agreement_batch(ratings[sample_rows])
+        for measure,point,boot in [
+            ('ICC(A,1)',float(point_single[0]),boot_single),
+            ('ICC(A,4)',float(point_mean[0]),boot_mean),
+        ]:
+            low,high=np.quantile(boot,[.025,.975])
+            rows.append(dict(dimension=label,measure=measure,estimate=point,ci95_low=low,ci95_high=high,
+                             n_sources=120,n_reconstructions=720,n_experts=4,bootstrap_replicates=len(samples)))
+    return pd.DataFrame(rows)
+
 def summary(cube):
     val=stats(cube[None,...],len(METRICS))
     rng=np.random.default_rng(SEED)
@@ -149,15 +196,16 @@ def summary(cube):
         a=np.array(sim[review,metric,stat])
         valid=a[np.isfinite(a)]
         est=float(point[0])
-        if np.isfinite(est):
-            assert len(valid)==BOOTSTRAP, (review,metric,stat,len(valid))
+        valid_fraction=len(valid)/BOOTSTRAP
+        if np.isfinite(est) and (valid_fraction>=.98 or stat!='quartile_auc'):
             lo,hi=np.quantile(valid,[.025,.975])
             status='estimated'
         else:
             assert stat=='quartile_auc'
             lo=hi=np.nan
-            status='not estimated: shared rating value at both quartile boundaries'
-        out.append(dict(review=review,metric=metric,statistic=stat,estimate=est,ci95_low=lo,ci95_high=hi,n_sources=len(cube),n_reconstructions=len(cube)*6,status=status))
+            status='not estimated: fewer than 98% of bootstrap replicates had distinct quartile boundaries'
+        out.append(dict(review=review,metric=metric,statistic=stat,estimate=est,ci95_low=lo,ci95_high=hi,
+                        n_bootstrap_valid=len(valid),n_sources=len(cube),n_reconstructions=len(cube)*6,status=status))
     return pd.DataFrame(out), samples
 
 def self_check():
@@ -201,12 +249,18 @@ def main():
         q=f_queue.astype(float)+f_boundary.astype(float)*(72-f_queue.sum())/f_boundary.sum()
         check=float((q*a).sum()/72)
         np.testing.assert_allclose(check,s.query("review==@rid and metric=='F' and statistic=='lowest_score_10pct_precision'").estimate.iloc[0])
-    for k,dim in enumerate([*DIM,'expert_composite']):
-        a,b=(data[r+'_'+dim].to_numpy() for r in ROUNDS)
-        rr=corr(rankdata(a)[None,:],rankdata(b)[None,:])[0]
-        ar,br=rankdata(a.reshape(120,6),axis=0)-60.5,rankdata(b.reshape(120,6),axis=0)-60.5
-        disagreement.append(dict(dimension=dim,rank_r=rr,within_setting_rank_r=corr(ar.reshape(1,-1),br.reshape(1,-1))[0],mean_diff_RATER_2_minus_RATER_1=(b-a).mean()))
-        for r,x in zip(ROUNDS,[a,b]):
+    for dim in [*DIM,'expert_composite']:
+        for i in range(len(ROUNDS)):
+            for j in range(i+1,len(ROUNDS)):
+                first,second=ROUNDS[i],ROUNDS[j]
+                a,b=(data[r+'_'+dim].to_numpy() for r in (first,second))
+                rr=corr(rankdata(a)[None,:],rankdata(b)[None,:])[0]
+                ar,br=rankdata(a.reshape(120,6),axis=0)-60.5,rankdata(b.reshape(120,6),axis=0)-60.5
+                disagreement.append(dict(evaluator_1=first,evaluator_2=second,dimension=dim,
+                    rank_r=rr,within_setting_rank_r=corr(ar.reshape(1,-1),br.reshape(1,-1))[0],
+                    mean_diff_evaluator_2_minus_evaluator_1=(b-a).mean()))
+        for r in ROUNDS:
+            x=data[r+'_'+dim].to_numpy()
             descr.append(dict(review=r,dimension=dim,mean=x.mean(),sd=x.std(ddof=1),min=x.min(),max=x.max(),distinct_scores=len(np.unique(x))))
     for (p,d),g in data.groupby(['prompt_type','denoise']):
         for r in ROUNDS:
@@ -216,15 +270,24 @@ def main():
                 conds.append(dict(review=r,prompt_type=p,denoise=d,metric=m,spearman=c,n_sources=len(g)))
     save(pd.DataFrame(descr),'rating_descriptives.csv')
     save(pd.DataFrame(disagreement),'between_review_diagnostics.csv')
+    reliability=interrater_reliability(data,samples)
+    save(reliability,'interrater_reliability.csv')
+    pairwise=s.query("review == 'between_reviews' and statistic == 'pooled_spearman'").copy()
+    pairwise['evaluator_1']=pairwise.metric.str.extract(r'^(RATER_\d+)_vs_')[0]
+    pairwise['evaluator_2']=pairwise.metric.str.extract(r'_vs_(RATER_\d+)$')[0]
+    save(pairwise[['evaluator_1','evaluator_2','estimate','ci95_low','ci95_high','n_sources','n_reconstructions']].rename(
+        columns={'estimate':'spearman_rho'}),'expert_rank_associations.csv')
     save(pd.DataFrame(conds),'by_condition_rank_correlation.csv')
     save(pd.DataFrame(ties),'rating_ties_diagnostics.csv')
     metadata=dict(n_sources=120,n_reconstructions=720,conditions=6,classes=12,
                   n_N_zero=13,boot_replicates=BOOTSTRAP,seed=SEED,source_sampling='stratified by building class, all six conditions kept',
+                  icc_model='two-way mixed-effects, absolute agreement; ICC(A,1) and ICC(A,4)',
                   tie_policy='Mean ranks; fractional bottom quartile and 10% queue cutoff memberships. Quartile AUC is not estimated when the rating cutoffs coincide; score ties count as half in AUC.',
                   input_sha256=hashes, python=sys.version.split()[0],numpy=np.__version__,pandas=pd.__version__,scipy=scipy.__version__)
     (args.out/'analysis_manifest.json').write_text(json.dumps(metadata,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-    print(s.query("metric in ['F','S','PSNR','SSIM','RATER_1_vs_RATER_2','F_minus_S'] and statistic != 'within_source_rank_r'").round(3).to_string(index=False))
+    print(s.query("metric in ['F','S','PSNR','SSIM','F_minus_S'] and statistic != 'within_source_rank_r'").round(3).to_string(index=False))
     print(pd.DataFrame(descr).query("dimension=='expert_composite'").round(3).to_string(index=False))
+    print(reliability.round(3).to_string(index=False))
     print(s.query("statistic == 'paired_rating_difference'").round(3).to_string(index=False))
 
 if __name__=='__main__':

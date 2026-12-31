@@ -5,13 +5,13 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
-import pickle
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
-matplotlib.rcParams["font.family"] = "Arial"
+matplotlib.rcParams["font.family"] = ["sans-serif"]
+matplotlib.rcParams["font.sans-serif"] = ["Arial", "DejaVu Sans"]
 matplotlib.rcParams["axes.unicode_minus"] = False
 import matplotlib.pyplot as plt
 import numpy as np
@@ -115,27 +115,27 @@ def plot_figure14(d360, dfull, stats):
         (axes[0], d360, "360 quality-stratified", "#B77E73"),
         (axes[1], dfull, f"{len(dfull)} full set", "#6F94B6"),
     ]:
-        x = data.S_score.to_numpy()
+        x = data.F_feature.to_numpy()
         y = data.expert_composite.to_numpy()
         ax.scatter(x, y, s=8, alpha=0.30, color=color, edgecolors="none")
         bins = pd.qcut(x, 12, duplicates="drop")
-        trend = data.assign(_bin=bins).groupby("_bin", observed=True).agg(x=("S_score", "median"), y=("expert_composite", "median"))
+        trend = data.assign(_bin=bins).groupby("_bin", observed=True).agg(x=("F_feature", "median"), y=("expert_composite", "median"))
         ax.plot(trend.x, trend.y, "o-", color="#222222", lw=1.2, ms=3.4)
         label = "360" if len(data) < 500 else "full"
         rho = stats["rho"][label]
         auc = stats["auc"][label]
         auc_label = "A–D AUC" if label == "360" else "quartile AUC"
         ax.set_title(f"{title}\nρ = {rho:.3f}, {auc_label} = {auc:.3f}", fontsize=10, fontweight="bold")
-        ax.set_xlabel("Proposed bottleneck score", fontsize=8)
+        ax.set_xlabel("Deep-feature retention score", fontsize=8)
         ax.set_ylabel("Expert composite score", fontsize=8)
         ax.grid(alpha=0.2)
         ax.tick_params(labelsize=7)
     ax = axes[2]
     x = np.arange(3)
     width = 0.25
-    labels = ["Ours", "PSNR", "SSIM"]
-    vals360 = [stats["rho"][f"360_{x}"] for x in ["S", "PSNR", "SSIM"]]
-    valsfull = [stats["rho"][f"full_{x}"] for x in ["S", "PSNR", "SSIM"]]
+    labels = ["F", "PSNR", "SSIM"]
+    vals360 = [stats["rho"][f"360_{x}"] for x in ["F", "PSNR", "SSIM"]]
+    valsfull = [stats["rho"][f"full_{x}"] for x in ["F", "PSNR", "SSIM"]]
     bars1 = ax.bar(x - 0.16, vals360, width=0.32, color="#B77E73", label="360")
     bars2 = ax.bar(x + 0.16, valsfull, width=0.32, color="#6F94B6", label=str(len(dfull)))
     for bars in (bars1, bars2):
@@ -148,7 +148,7 @@ def plot_figure14(d360, dfull, stats):
     ax.grid(axis="y", alpha=0.2)
     ax.legend(frameon=False, fontsize=7)
     fig.tight_layout(pad=0.8, rect=[0, 0.05, 1, 1])
-    fig.text(0.01, 0.008, "Figure 14. Score agreement with review ratings.", fontsize=10, fontweight="bold", color="#34404a")
+    fig.text(0.01, 0.008, "Figure 14. F-score agreement with review ratings.", fontsize=10, fontweight="bold", color="#34404a")
     fig.savefig(RUN / "paper_figure14.png", dpi=100, facecolor="white")
     plt.close(fig)
 
@@ -162,7 +162,7 @@ def correlation_matrix(d):
     )
 
 
-def plot_figure15(d360, dfull):
+def plot_figure16(d360, dfull):
     mats = [correlation_matrix(d360), correlation_matrix(dfull)]
     fig, axes = plt.subplots(1, 2, figsize=(15.43, 5.17), gridspec_kw={"width_ratios": [1, 1]})
     vmax = max(abs(x.to_numpy()).max() for x in mats)
@@ -179,12 +179,12 @@ def plot_figure15(d360, dfull):
     fig.subplots_adjust(left=0.09, right=0.88, bottom=0.20, top=0.9, wspace=0.32)
     cax=fig.add_axes([0.915,0.20,0.014,0.68])
     fig.colorbar(im,cax=cax).ax.tick_params(labelsize=7)
-    fig.text(0.003, 0.008, "Figure 15. Correlations across review dimensions.", fontsize=10, fontweight="bold", color="#34404a")
-    fig.savefig(RUN / "paper_figure15.png", dpi=100, facecolor="white")
+    fig.text(0.003, 0.008, "Figure 16. Correlations across review dimensions.", fontsize=10, fontweight="bold", color="#34404a")
+    fig.savefig(RUN / "paper_figure16.png", dpi=100, facecolor="white")
     plt.close(fig)
 
 
-def plot_figure16(d360, dfull, out_stats):
+def plot_figure17(d360, dfull, out_stats):
     fig, axes = plt.subplots(1, 3, figsize=(15.71, 4.99), gridspec_kw={"width_ratios": [0.85, 1.3, 0.85]})
     tiers = [str(x) for x in ["A", "B", "C", "D"]]
     data = [d360.loc[d360.tier.astype(str) == t, "S_score"].dropna().to_numpy() for t in tiers]
@@ -233,8 +233,8 @@ def plot_figure16(d360, dfull, out_stats):
     ax.set_title(f"(c) {len(dfull)}: generation settings", fontsize=9, fontweight="bold", loc="left")
     ax.grid(axis="y", alpha=0.2)
     fig.tight_layout(pad=0.8, rect=[0, 0.06, 1, 1])
-    fig.text(0.003, 0.008, "Figure 16. Review-score patterns.", fontsize=10, fontweight="bold", color="#34404a")
-    fig.savefig(RUN / "paper_figure16.png", dpi=100, facecolor="white")
+    fig.text(0.003, 0.008, "Figure 17. Review-score patterns.", fontsize=10, fontweight="bold", color="#34404a")
+    fig.savefig(RUN / "paper_figure17.png", dpi=100, facecolor="white")
     plt.close(fig)
 
 
@@ -264,7 +264,7 @@ def budget_points(d, low, budgets=(0.10, 0.20, 0.30)):
     return out
 
 
-def figure20_statistics(d):
+def figure19_statistics(d):
     dimensions = {"Type/form": "expert_type", "Components": "expert_struct", "Material appearance": "expert_mat"}
     value_columns = ["F_feature", *dimensions.values()]
     wide = d.pivot_table(index=["_source", "denoise"], columns="version", values=value_columns, aggfunc="first")
@@ -319,7 +319,7 @@ def figure20_statistics(d):
     return pd.DataFrame(panel_a),pd.DataFrame(panel_b)
 
 
-def plot_figure20(panel_a,panel_b):
+def plot_figure19(panel_a,panel_b):
     fig,axes=plt.subplots(1,2,figsize=(16.0,5.1),gridspec_kw={"width_ratios":[1,1]})
     labels=panel_a.dimension.tolist();y=np.arange(len(labels));ax=axes[0]
     values=panel_a.fraction_deterioration_with_F_drop.to_numpy()
@@ -338,11 +338,11 @@ def plot_figure20(panel_a,panel_b):
     ax.set_xticks(x,panel_b.dimension.tolist(),fontsize=7);ax.set_ylim(0,1);ax.set_ylabel("Fraction of images",fontsize=8)
     ax.set_title("(b) Low-rated cases in the review queue",fontsize=10,fontweight="bold",loc="left");ax.legend(frameon=False,fontsize=7);ax.grid(axis="y",alpha=.2)
     fig.tight_layout(pad=.8,rect=[0,0.06,1,1])
-    fig.text(0.003,0.008,"Figure 20. Score changes and review-queue prioritisation.",fontsize=10,fontweight="bold",color="#34404a")
-    fig.savefig(RUN/"paper_figure20.png",dpi=100,facecolor="white");plt.close(fig)
+    fig.text(0.003,0.008,"Figure 19. Score changes and review-queue prioritisation.",fontsize=10,fontweight="bold",color="#34404a")
+    fig.savefig(RUN/"paper_figure19.png",dpi=100,facecolor="white");plt.close(fig)
 
 
-def plot_figure17(d, label, diff_ci, ablation_values, topk_values, confidence, summary):
+def plot_figure18(d, label, diff_ci, ablation_values, topk_values, confidence, summary):
     fig, axes = plt.subplots(2, 2, figsize=(15.86, 10.11))
     ax=axes[0,0]
     items=[("Δρ vs PSNR","rho_S_minus_PSNR"), ("Δρ vs SSIM","rho_S_minus_SSIM"),
@@ -382,8 +382,8 @@ def plot_figure17(d, label, diff_ci, ablation_values, topk_values, confidence, s
     ax.set_xticks(np.arange(len(labels)),labels,fontsize=8);ax.set_ylabel("Spearman ρ",fontsize=8);ax.set_ylim(0,max(vals)+0.12)
     ax.set_title("(d) Classifier-confidence strata",fontsize=10,fontweight="bold",loc="left");ax.grid(axis="y",alpha=.2)
     fig.tight_layout(pad=1.2,h_pad=2.2,w_pad=1.6,rect=[0,0.04,1,1])
-    fig.text(0.003,0.005,"Figure 17. Bootstrap comparisons and review-budget prioritization.",fontsize=10,fontweight="bold",color="#34404a")
-    fig.savefig(RUN/"paper_figure17.png",dpi=100,facecolor="white")
+    fig.text(0.003,0.005,"Figure 18. Bootstrap comparisons and review-budget prioritization.",fontsize=10,fontweight="bold",color="#34404a")
+    fig.savefig(RUN/"paper_figure18.png",dpi=100,facecolor="white")
     plt.close(fig)
 
 
@@ -414,56 +414,43 @@ def main():
     stats={"classifier_checkpoint":"models/classifier/ConvNeXtV2_Tiny_Full_92.94pct_state_dict.pth",
            "classifier_accuracy":0.9293563579277865,"bootstrap_replicates":NBOOT,"bootstrap_seed":20261216,
            "n_full_valid":len(full),"n_full_sources":int(full._source.nunique()),"n_360_valid":len(d360),"n_360_sources":int(d360._source.nunique())}
-    cache_path=RUN/"bootstrap_statistics_cache.pkl"
-    cached=None
-    if cache_path.exists():
-        try:
-            with cache_path.open("rb") as f:cached=pickle.load(f)
-            if cached.get("n_full")!=len(full) or cached.get("n_360")!=len(d360):cached=None
-        except Exception:cached=None
-    if cached is None:
-        rho_full,cifull,_=cluster_bootstrap_correlations(full,["S_score","psnr_raw","ssim_raw"])
-        rho_360,ci360,_=cluster_bootstrap_correlations(d360,["S_score","psnr_raw","ssim_raw"])
-    else:
-        rho_full,cifull=cached["rho_full"],cached["ci_full"]
-        rho_360,ci360=cached["rho_360"],cached["ci_360"]
+    columns = ["F_feature", "S_score", "psnr_raw", "ssim_raw"]
+    rho_full,cifull,_=cluster_bootstrap_correlations(full,columns)
+    rho_360,ci360,_=cluster_bootstrap_correlations(d360,columns)
     stats["rho"]={"full":rho_full,"360":rho_360,"ci_full":cifull,"ci_360":ci360}
     full["high_expert"] = full.expert_composite >= full.expert_composite.quantile(.75)
     full["low_expert"] = full.expert_composite <= full.expert_composite.quantile(.25)
     both=full.high_expert|full.low_expert
-    auc_full={col:auc_rank(full.loc[both,col],full.loc[both,"high_expert"]) for col in ["S_score","psnr_raw","ssim_raw"]}
+    auc_full={col:auc_rank(full.loc[both,col],full.loc[both,"high_expert"]) for col in columns}
     d360["high_expert"] = d360.expert_composite >= d360.expert_composite.quantile(.75)
     d360["low_expert"] = d360.expert_composite <= d360.expert_composite.quantile(.25)
     both360=d360.high_expert|d360.low_expert
-    auc360={col:auc_rank(d360.loc[both360,col],d360.loc[both360,"high_expert"]) for col in ["S_score","psnr_raw","ssim_raw"]}
+    auc360={col:auc_rank(d360.loc[both360,col],d360.loc[both360,"high_expert"]) for col in columns}
     q_ad=d360.tier.astype(str).isin(["A","D"])
     auc360_ad={col:auc_rank(d360.loc[q_ad,col],d360.loc[q_ad,"tier"].astype(str).eq("A"))
-               for col in ["S_score","psnr_raw","ssim_raw"]}
+               for col in columns}
     stats["auc_quartile"]={"full":auc_full,"360":auc360,"360_tier_A_vs_D":auc360_ad}
     diff_ci,diff_boot=bootstrap_differences(full,"high_expert",["S_score","psnr_raw","ssim_raw"])
-    cache={"n_full":len(full),"n_360":len(d360),"rho_full":rho_full,"ci_full":cifull,
-           "rho_360":rho_360,"ci_360":ci360,"diff_ci":diff_ci,
-           "bootstrap_difference_labels":"top-versus-bottom expert quartiles"}
-    with cache_path.open("wb") as f:pickle.dump(cache,f)
     stats["paired_differences_ci"]=diff_ci
     ablation_values=ablations(full);stats["ablation_spearman"]=ablation_values
     low=full.low_expert
     topk_values=budget_points(full,low)
     stats["review_budget"]=topk_values
-    panel_a_path=RUN/"figure20_panel_a.csv"
-    panel_b_path=RUN/"figure20_panel_b.csv"
+    # Input CSVs retain the historical figure number; their panels now appear in Fig. 19.
+    panel_a_path=ROOT/"results/latest_explainability"/"figure20_panel_a.csv"
+    panel_b_path=ROOT/"results/latest_explainability"/"figure20_panel_b.csv"
     if panel_a_path.exists() and panel_b_path.exists():
         panel_a=pd.read_csv(panel_a_path,encoding="utf-8-sig")
         panel_b=pd.read_csv(panel_b_path,encoding="utf-8-sig")
         if len(panel_a)!=3 or len(panel_b)!=3:
-            panel_a,panel_b=figure20_statistics(full)
+            panel_a,panel_b=figure19_statistics(full)
     else:
-        panel_a,panel_b=figure20_statistics(full)
-    stats["figure20"]={"paired_deterioration_F_drop":panel_a.to_dict(orient="records"),
+        panel_a,panel_b=figure19_statistics(full)
+    stats["figure19"]={"paired_deterioration_F_drop":panel_a.to_dict(orient="records"),
                         "low_F_queue":panel_b.to_dict(orient="records")}
-    panel_a.to_csv(RUN/"figure20_panel_a.csv",index=False,encoding="utf-8-sig")
-    panel_b.to_csv(RUN/"figure20_panel_b.csv",index=False,encoding="utf-8-sig")
-    plot_figure20(panel_a,panel_b)
+    panel_a.to_csv(RUN/"figure19_panel_a.csv",index=False,encoding="utf-8-sig")
+    panel_b.to_csv(RUN/"figure19_panel_b.csv",index=False,encoding="utf-8-sig")
+    plot_figure19(panel_a,panel_b)
     conf=full.copy();conf["bin"]=pd.cut(conf.classifier_confidence,[0,.5,.8,1.0],labels=["<0.50","0.50–0.80",">0.80"])
     confidence=[]
     for label,group in conf.groupby("bin",observed=True):
@@ -476,13 +463,13 @@ def main():
     }
 
     plot_figure14(d360,full,{
-        "rho":{"360":rho_360["S_score"],"full":rho_full["S_score"],
-               "360_S":rho_360["S_score"],"360_PSNR":rho_360["psnr_raw"],"360_SSIM":rho_360["ssim_raw"],
-               "full_S":rho_full["S_score"],"full_PSNR":rho_full["psnr_raw"],"full_SSIM":rho_full["ssim_raw"]},
-        "auc":{"360":auc360_ad["S_score"],"full":auc_full["S_score"]}})
-    plot_figure15(d360,full)
-    plot_figure16(d360,full,stats)
-    plot_figure17(full,"high_expert",diff_ci,ablation_values,topk_values,confidence,
+        "rho":{"360":rho_360["F_feature"],"full":rho_full["F_feature"],
+               "360_F":rho_360["F_feature"],"360_PSNR":rho_360["psnr_raw"],"360_SSIM":rho_360["ssim_raw"],
+               "full_F":rho_full["F_feature"],"full_PSNR":rho_full["psnr_raw"],"full_SSIM":rho_full["ssim_raw"]},
+        "auc":{"360":auc360_ad["F_feature"],"full":auc_full["F_feature"]}})
+    plot_figure16(d360,full)
+    plot_figure17(d360,full,stats)
+    plot_figure18(full,"high_expert",diff_ci,ablation_values,topk_values,confidence,
                   {"rho":rho_full,"auc":auc_full})
     corr_rows=[]
     for dataset, point, cis in [("full",rho_full,cifull),("360",rho_360,ci360)]:
@@ -517,8 +504,7 @@ if __name__ == "__main__":
     if output == RUN.resolve() or RUN.resolve() in output.parents:
         parser.error("Choose an output directory outside the frozen results.")
     output.mkdir(parents=True, exist_ok=True)
-    for filename in ("best_2160.csv", "best_360.csv", "best_100.csv",
-                     "figure20_panel_a.csv", "figure20_panel_b.csv"):
+    for filename in ("best_2160.csv", "best_360.csv", "best_100.csv"):
         shutil.copyfile(RUN / filename, output / filename)
     RUN = output
     main()

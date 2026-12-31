@@ -26,9 +26,13 @@ def main() -> None:
     )
     args = parser.parse_args()
     out = args.out if args.out.is_absolute() else ROOT / args.out
+    out = out.resolve()
+    for name in ("results", "data", "models", "src", "reproduce_external"):
+        if out == ROOT or out.is_relative_to(ROOT / name):
+            parser.error("Choose a separate output directory, e.g. reproduced/paper.")
     out.mkdir(parents=True, exist_ok=True)
 
-    run([sys.executable, "reproduce_external/reproduce.py", "--out", str(out / "figure23")], ROOT)
+    run([sys.executable, "reproduce_external/reproduce.py", "--out", str(out / "automated")], ROOT)
     run(
         [
             sys.executable,
@@ -72,8 +76,10 @@ def main() -> None:
         ROOT,
     )
 
-    files = sorted(str(path.relative_to(out)) for path in out.rglob("*") if path.is_file())
-    manifest = {"output_root": str(out), "files": files}
+    run([sys.executable, "src/analysis/rebuild_screening.py", "--run", str(out)], ROOT)
+
+    files = sorted(str(path.relative_to(out)) for path in out.rglob("*") if path.is_file() and path.name != "reproduction_manifest.json")
+    manifest = {"output_root": ".", "files": files}
     (out / "reproduction_manifest.json").write_text(
         json.dumps(manifest, indent=2), encoding="utf-8"
     )

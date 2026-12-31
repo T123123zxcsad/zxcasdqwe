@@ -6,17 +6,20 @@
   "n_N_zero": 13,
   "boot_replicates": 5000,
   "seed": 20261219,
-  "source_sampling": "Stratified by architectural class, retaining all six conditions for each sampled source photograph.",
-  "tie_policy": "Mean ranks. Bottom-quartile and 10% queue cutoffs use fractional membership for ties. Quartile AUC is not estimated when both rating cutoffs coincide. Score ties count as half in AUC.",
-  "python": "3.12.13",
-  "numpy": "2.4.4",
-  "pandas": "3.0.5",
-  "scipy": "1.18.1",
+  "source_sampling": "stratified by building class, all six conditions kept",
+  "icc_model": "two-way mixed-effects, absolute agreement; ICC(A,1) and ICC(A,4)",
+  "tie_policy": "Mean ranks; fractional bottom quartile and 10% queue cutoff memberships. Quartile AUC is not estimated when the rating cutoffs coincide; score ties count as half in AUC.",
   "input_sha256": {
     "task_manifest.csv": "0d7fcb946dbf11219433129d966423bc336dc73fcc70c33d0dc786b6ca4fc4a0",
     "automatic_scores.csv": "408066800bbabcb216c9de6eb2391413e1d2d5d1111c9d1bafece45d51d45307",
     "external_similarity_input.csv": "424578cb7490930515ec07288b5d5df80bfbca876b2c79fc171ecf496adf7bb4",
     "expert_1_ratings.csv": "c5888490f05dc87b9465fc78aaee4643964184947eb69a3e6157d00810fad73a",
-    "expert_2_ratings.csv": "bcb9fdc38515e991da25b82c3f1c5837cf045375e630d32aabf5ccce3b293809"
-  }
+    "expert_2_ratings.csv": "bcb9fdc38515e991da25b82c3f1c5837cf045375e630d32aabf5ccce3b293809",
+    "expert_3_ratings.csv": "33a83c786933f30fbdbff5e7a22652798ec12d97ca1ca77fca4a502594d704b0",
+    "expert_4_ratings.csv": "3e228001a4bc8b48304b141918eb0418df4c6e6b290f5e4c00d6c0269ff000a5"
+  },
+  "python": "3.13.13",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "scipy": "1.18.1"
 }
