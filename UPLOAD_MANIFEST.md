@@ -1,6 +1,6 @@
 # GitHub upload manifest
 
-This repository contains the code, coded inputs, frozen results, and model assets required for the manuscript's evaluation analyses.
+This repository contains code, coded inputs, frozen results, and model assets for the manuscript's evaluation analyses. It is not a complete end-to-end reproduction package: the image-generation workflow and images are excluded. See `MANUSCRIPT_COVERAGE.md` for the scope and missing inputs.
 
 ## Included
 

@@ -1,5 +1,7 @@
-# Weekend Garden Notes
+# Classifier-Guided Architectural Heritage Image Reconstruction and Review
 `UPLOAD_MANIFEST.md` lists the included evaluation assets and the excluded image-generation materials.
+
+See [manuscript reproducibility coverage](MANUSCRIPT_COVERAGE.md) for the connection between manuscript stages, repository files, and missing inputs. This repository does not contain the complete image-generation workflow or the source and reconstructed images; it supports frozen-table analyses and image-based evaluation when authorized images are supplied.
 
 This folder contains the research code, coded inputs, frozen results, and supplementary analysis used by the current manuscript. The manuscript reports four experiments.
 
