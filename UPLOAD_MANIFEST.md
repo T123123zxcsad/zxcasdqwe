@@ -8,10 +8,11 @@ This repository contains code, coded inputs, frozen results, and model assets fo
 - `src/explainability/` contains the C, F, N, and S explainability scoring pipeline, including region localization, feature preservation, neighborhood continuity, and external-score evaluation.
 - `src/analysis/` contains the frozen-result analysis and figure reconstruction scripts.
 - `src/metrics/` contains whole-image similarity metric code used by the manuscript.
-- `data/explainability/` contains the coded inputs and manual ratings for the 2,160-image benchmark, the 360-image quality-stratified set, the 100-case typical-error set, and the 120-source independent external validation.
+- `data/explainability/` contains coded inputs and ratings for the 2,160-image benchmark, 360-image quality-stratified set, 100-case typical-error set and 120-source external set.
 - `data/prompts/` contains the recorded baseline and optimized prompts for the 12 building categories.
-- `results/` contains the latest classifier, image-similarity, explainability, automated external, and four-expert external-validation results, including inter-rater reliability estimates.
-- `data/explainability/external_validation/practitioner_holdout.csv` contains coded manual ratings for rounds A–C on the same 576 reconstructions, plus the round B sensitivity flag.
+- `results/` contains classifier, image-similarity, regional and external analyses, including agreement statistics for the four full-length series.
+- [Figure tables](results/figure_tables/README.md) contains the summaries for Figures 8, 10 and 11, regenerated from the supplied records.
+- [calibrated_holdout.csv](data/explainability/external_validation/calibrated_holdout.csv) contains rounds A–C on the same 576 reconstructions and the round B sensitivity flag. These rounds include AI scoring; see [rating provenance](data/explainability/external_validation/README.md).
 - `results/screening/` contains the two statistical plots (Figures 15 and 23), source tables, matched random gains and round B sensitivity estimates.
 - `reproduce_external/` contains CPU-based scripts that reproduce the frozen-table statistics without image generation.
 - `models/` contains the local classifier, segmentation, SAM, WD14 tagger, and timm checkpoints used by the evaluation code. Large model files are tracked with Git LFS.

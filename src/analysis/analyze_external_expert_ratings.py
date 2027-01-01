@@ -233,7 +233,6 @@ def main():
     def save(df,name):
         df.to_csv(args.out/name,encoding='utf-8-sig',index=False,float_format='%.9f')
     save(data,'joined_rating_scores.csv')
-    save(data[['task_id','source_id','prompt_type','denoise','psnr_db','ssim']],'external_similarity_input.csv')
     save(s,'external_visual_estimates.csv')
     descr=[]; conds=[]; disagreement=[]; ties=[]
     for rid in ROUNDS:

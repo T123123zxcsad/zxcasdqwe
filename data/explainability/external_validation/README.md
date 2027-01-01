@@ -1,15 +1,25 @@
-# Independent external expert-validation data
+# External validation: data dictionary and rating provenance
 
-This non-image package contains manual ratings and frozen regional and whole-image scores for the independent external validation. It covers 120 newly collected source photographs, with 10 photographs in each of 12 architectural classes, and 720 reconstructions across six prompt and denoising conditions. Four architectural experts each rated all 720 reconstructions on type and form, component relationships, material appearance, and aesthetics. The composite is the arithmetic mean of the four dimensions.
+The external set contains 120 new source photographs (10 per architectural class) and 720 reconstructions. Each source has two prompt strategies at three denoising strengths. The evaluation tables use coded identifiers; the photographs, reconstructed images, original task mapping and evaluation decks are not included.
 
-`task_manifest.csv`, `automatic_scores.csv`, and `external_similarity_input.csv` are coded tables. Task identifiers and output names are local pseudonyms. No image paths, blind-code crosswalks, or provider URLs are stored in this package. `expert_1_ratings.csv` through `expert_4_ratings.csv` contain the four experts’ coded manual ratings used in the paper. Each table has 720 rows, one per reconstruction, and records four 0–10 dimensions plus their arithmetic-mean composite.
+## How to read Figure 23
 
-`results/external_expert_validation/` stores the completed estimates and diagnostics, including six pairwise Spearman rank associations and two-way mixed-effects absolute-agreement ICC(A,1) and ICC(A,4) estimates. The 95% percentile intervals use 5,000 bootstrap replicates stratified by architectural class, resampling source photographs and retaining all six reconstructions per sampled source. The portable statistical script is `src/analysis/analyze_external_expert_ratings.py`. It reads these frozen tables and does not generate or score images.
+The names below let readers match the manuscript figure to the frozen files. A figure label is not evidence of a reviewer's identity. The external image set is separate from the internal benchmark, but all the rating series below use overlapping images.
 
-## Practitioner review rounds A–C
+| Plot labels | Records per series | Origin and interpretation |
+| --- | ---: | --- |
+| Expert 1, Expert 2 | 720 | The two original human reference series, stored as `expert_1_ratings.csv` and `expert_2_ratings.csv`. |
+| Expert 3, Expert 4 | 720 | The two blinded model assessments. The files retain the manuscript identifiers `expert_3_ratings.csv` and `expert_4_ratings.csv` for compatibility. They are not additional human experts. |
+| Rounds A, B, C | 576 | Calibrated AI review records on the same 96-source holdout. B and C include replacement scoring after interruptions. Model versions and independence across rounds are not verified. |
 
-Heritage conservation practitioners used Expert 1's ratings of 144 reconstructions from 24 sources as examples and then scored the other 576 reconstructions from 96 sources in each of three rounds. A–C are round labels on the same holdout, not independent source cohorts or the internal A/B rater codes.
+The four full-length series each have four 0–10 scores (type and form, component relationships, material appearance, aesthetics). The composite is their arithmetic mean. The [agreement statistics](../../../results/external_expert_validation/) describe these four series, including the two model assessments. The six pairwise correlations and ICC(A,1) and ICC(A,4) therefore do not estimate agreement among four human experts.
 
-[practitioner_holdout.csv](practitioner_holdout.csv) has one row per holdout reconstruction. Join `task_id` to the coded manifest or expert results one-to-one. Sources absent from this file are the 24 example sources. Each round prefix (`A_`, `B_`, `C_`) has four 0–10 scores (`type_form`, `component_relationships`, `material_appearance`, `aesthetics`) and their arithmetic mean (`composite`). The 12 records marked `B_recovered=1` were recovered from malformed CSV rows. Only the B sensitivity analysis omits these 12 scores.
+## Files and matching
 
-[Screening methods and results](../../../results/screening/README.md) describe the source-cluster bootstrap, fractional tie handling and matched random comparison. The analysis is run by `src/analysis/rebuild_screening.py` after the four-expert tables are joined.
+- [task_manifest.csv](task_manifest.csv) gives coded source and task identifiers, prompt strategy and denoising strength. Use `task_id` for one-to-one joins with the rating tables and [external_similarity_input.csv](external_similarity_input.csv). In [automatic_scores.csv](automatic_scores.csv) the corresponding field is `generation_task_id`.
+- [calibrated_holdout.csv](calibrated_holdout.csv) contains 576 tasks. The 24 sources outside this file supplied 144 examples with Expert 1 ratings for calibration; they are excluded from all three holdout estimates. A–C are not the internal benchmark's A/B reviewer codes.
+- Each round prefix (`A_`, `B_`, `C_`) has `type_form`, `component_relationships`, `material_appearance`, `aesthetics` and `composite` columns. In B, 264 records were completed in replacement passes; in C, 288 were. In addition, 12 existing B entries recovered from concatenated rows have `B_recovered=1`. Only the B sensitivity analysis excludes those entries (564 retained).
+
+## Reproduction
+
+Run `python reproduce_paper.py --out reproduced/paper` from the repository root. The [rating analysis](../../../src/analysis/analyze_external_expert_ratings.py) joins the four full-length series. The [screening analysis](../../../src/analysis/rebuild_screening.py) then adds the holdout rows. The 95% intervals for screening resample source photographs within classes 5,000 times and retain all six conditions for each sampled source. They describe variation across sources, not variation across reviewer identities or model versions. See [screening methods and results](../../../results/screening/README.md) for tie handling, the matched random comparator and the sensitivity analysis.

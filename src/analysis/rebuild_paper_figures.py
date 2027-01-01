@@ -225,7 +225,7 @@ def plot_figure17(d360, dfull, out_stats):
                         ("Baseline", dfull[dfull.version.astype(str).str.lower() == "baseline"]),
                         ("Optimized", dfull[dfull.version.astype(str).str.lower() == "optimized"])]:
         gen.append((name, float(spearmanr(group.S_score, group.expert_composite).statistic)))
-    out_stats["figure16_generation_setting_rho"] = dict(gen)
+    out_stats["figure17_generation_setting_rho"] = dict(gen)
     ax.bar(np.arange(len(gen)), [x[1] for x in gen], color=["#B77E73"]*3+["#6F94B6"]*2)
     for i, (_, v) in enumerate(gen): ax.text(i, v+0.008, f"{v:.2f}", ha="center", fontsize=7)
     ax.set_xticks(np.arange(len(gen)), [x[0] for x in gen], rotation=32, ha="right", fontsize=7)
@@ -436,9 +436,8 @@ def main():
     low=full.low_expert
     topk_values=budget_points(full,low)
     stats["review_budget"]=topk_values
-    # Input CSVs retain the historical figure number; their panels now appear in Fig. 19.
-    panel_a_path=ROOT/"results/latest_explainability"/"figure20_panel_a.csv"
-    panel_b_path=ROOT/"results/latest_explainability"/"figure20_panel_b.csv"
+    panel_a_path=ROOT/"results/latest_explainability"/"figure19_panel_a.csv"
+    panel_b_path=ROOT/"results/latest_explainability"/"figure19_panel_b.csv"
     if panel_a_path.exists() and panel_b_path.exists():
         panel_a=pd.read_csv(panel_a_path,encoding="utf-8-sig")
         panel_b=pd.read_csv(panel_b_path,encoding="utf-8-sig")

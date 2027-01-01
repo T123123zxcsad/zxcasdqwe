@@ -131,9 +131,9 @@ def main():
     contrasts.to_csv(out / "fig23ab.csv", index=False)
 
     expert = pd.read_csv(run / "external_expert/joined_rating_scores.csv")
-    manual = pd.read_csv(DATA / "practitioner_holdout.csv")
-    holdout = expert.merge(manual, on="task_id", validate="one_to_one")
-    assert len(holdout) == len(manual) == 576 and len(expert) == 720
+    reviews = pd.read_csv(DATA / "calibrated_holdout.csv")
+    holdout = expert.merge(reviews, on="task_id", validate="one_to_one")
+    assert len(holdout) == len(reviews) == 576 and len(expert) == 720
     assert holdout.B_recovered.isin([0, 1]).all() and holdout.B_recovered.sum() == 12
     for letter in "ABC":
         columns = [letter + "_" + key for key in

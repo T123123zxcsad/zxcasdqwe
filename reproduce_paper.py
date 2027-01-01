@@ -32,6 +32,7 @@ def main() -> None:
             parser.error("Choose a separate output directory, e.g. reproduced/paper.")
     out.mkdir(parents=True, exist_ok=True)
 
+    run([sys.executable, "src/analysis/export_figure_tables.py", "--out", str(out / "figure_tables")], ROOT)
     run([sys.executable, "reproduce_external/reproduce.py", "--out", str(out / "automated")], ROOT)
     run(
         [

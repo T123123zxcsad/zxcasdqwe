@@ -78,7 +78,7 @@ def main():
     assert len(t) == 720 and t.source.nunique() == 120
     assert all(n == 6 for n in t.groupby("source").size())
     paired = automatic_contrasts(t)
-    check_table(paired, pd.read_csv(ROOT.parent / "results/external_automated/figure23.csv"), ["metric", "denoise"])
+    check_table(paired, pd.read_csv(ROOT.parent / "results/screening/fig23ab.csv"), ["metric", "denoise"])
     paired.to_csv(dest / "figure23.csv", index=False)
     plot23(paired.to_dict(orient="records"), dest / "regional_contrasts")
 

@@ -61,7 +61,7 @@ def plot(rows, out):
     fig.legend(handles=handles, title='Denoising strength', loc='upper center',
                ncols=3, frameon=False)
     fig.supxlabel('Mean score difference (optimized − baseline)', y=.11)
-    fig.text(.02, .035, 'Figure 23. Paired regional score differences on separately collected photographs.',
+    fig.text(.02, .035, 'Figure 23a–b. Paired regional score differences on separately collected photographs.',
              fontweight='bold')
     for suffix in ['.png', '.pdf']:
         fig.savefig(out.with_suffix(suffix), dpi=400)
@@ -69,7 +69,7 @@ def plot(rows, out):
 
 
 def main():
-    ap=argparse.ArgumentParser(description='Render Figure 23 from the independent evaluation summary or the shipped figure data.')
+    ap=argparse.ArgumentParser(description='Render the regional contrasts (Figure 23a–b) from the independent evaluation summary or the shipped figure data.')
     ap.add_argument('input',type=Path)
     ap.add_argument('--out',type=Path,required=True)
     args=ap.parse_args()

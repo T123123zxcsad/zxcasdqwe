@@ -1,4 +1,5 @@
-# Classifier-Guided Architectural Heritage Image Reconstruction and Review
+# Classifier-Guided Prompt Optimization and Interpretable Review of Architectural Heritage Image Reconstructions
+
 `UPLOAD_MANIFEST.md` lists the included evaluation assets and the excluded image-generation materials.
 
 See [manuscript reproducibility coverage](MANUSCRIPT_COVERAGE.md) for the connection between manuscript stages, repository files, and missing inputs. This repository does not contain the complete image-generation workflow or the source and reconstructed images; it supports frozen-table analyses and image-based evaluation when authorized images are supplied.
@@ -8,9 +9,9 @@ This folder contains the research code, coded inputs, frozen results, and supple
 1. The internal benchmark contains 2,160 reconstructions from 360 source photographs. Complete C, F, N, and S scores are available for 2,158 reconstructions.
 2. The quality-stratified set contains 360 reconstructions from 249 source photographs, with 90 reconstructions in each of four expert-rating tiers. It supports the development of F and N.
 3. The 100-case typical-error set contains 100 reconstructions from 62 source photographs. All cases have an expert composite of 5.5 or below, and the latest diagnostic scoring gives every case an S score of 0.72 or below. The full-benchmark medians are 15.151 dB for PSNR and 0.3676 for SSIM. Ninety-eight cases meet or exceed at least one median; two fall below both.
-4. The independent external validation contains 120 newly collected source photographs and 720 reconstructions. Four architectural experts each manually rated all 720 reconstructions.
+4. The external dataset contains 720 reconstructions of 120 new source photographs. The four full-length rating series each cover all 720 cases. Series 1–2 are the human references; series 3–4 correspond to model assessments. The figure retains the manuscript labels for cross-reference.
 
-Heritage conservation practitioners also reviewed the same 576 holdout reconstructions in three rounds (A–C), after 144 examples from 24 sources were set aside for scale familiarization. The four expert records and three practitioner rounds are manual assessments. The scores support prioritization for human inspection.
+The calibrated rounds A–C cover the same 576 reconstructions. They used 144 examples from the other 24 sources for calibration. These rounds include AI scoring and should not be counted as independent human expert assessments. See the [rating provenance and data dictionary](data/explainability/external_validation/README.md) before interpreting Figure 23.
 
 [Screening results and figures](results/screening/README.md) · [External data dictionary](data/explainability/external_validation/README.md) · [Upload manifest](UPLOAD_MANIFEST.md)
 
@@ -40,14 +41,15 @@ python -m pip install -r reproduce_external/requirements.txt
 python reproduce_paper.py --out reproduced/paper
 ```
 
-This command rebuilds the table-based analyses, Figures 14–19, Figure 23 and Supplementary Fig. S1. It does not need photographs, model weights or a GPU. The following paths are relative to the output directory.
+This command exports [source tables for Figures 8, 10 and 11](results/figure_tables/README.md), rebuilds Figures 14–19, Figure 23 and Supplementary Fig. S1, and checks the underlying data. It does not need photographs, model weights or a GPU. Output paths are relative to the chosen directory.
 
 | Output | Analysis |
 | --- | --- |
-| `internal_figures/` | Figure 14 (F agreement) and Figures 16–19 (dimensions, rating patterns, review budgets and screening). The frozen inputs named `figure20_panel_*.csv` correspond to the current Fig. 19. |
+| `figure_tables/` | Classifier comparisons (Fig. 8), whole-image metrics (Fig. 10) and mean ratings (Fig. 11). |
+| `internal_figures/` | Figure 14 (F agreement) and Figures 16–19 (dimensions, rating patterns, review budgets and screening). Figure 19 uses the archived panel estimates and intervals. |
 | `screening/` | Figures 15 and 23, matched and simple random expectations, external gains, rank correlations and round B sensitivity. |
 | `automated/` | Internal F checks and the paired regional contrasts for Fig. 23a–b. |
-| `external_expert/` | Four-expert estimates, pairwise associations and absolute-agreement ICCs. |
+| `external_expert/` | Estimates for the four full-length rating series, pairwise associations and absolute-agreement ICCs. |
 | `s1/` | Supplementary Fig. S1: 36 reconstructions per setting. |
 
 Figure 13 is a workflow diagram containing image examples. The photo examples and case montages are not included. The verified manuscript plots for Figures 15 and 23 are in [results/screening](results/screening/).
@@ -81,7 +83,7 @@ python reproduce_external/plot_within_setting.py reproduced/s1/screening_by_sett
 python src/analysis/analyze_external_expert_ratings.py --root . --similarity data/explainability/external_validation/external_similarity_input.csv --out reproduced/external_expert
 ```
 
-The commands above cover the automated contrasts, S1 and four-expert analysis only. Use the one-command run for the complete figures, the practitioner rounds and the matched random comparisons.
+The commands above cover the automated contrasts, S1 and the four full-length rating series. Use the one-command run for the complete screening figures, calibrated rounds and matched random comparisons.
 
 ## Re-run image-based evaluations
 

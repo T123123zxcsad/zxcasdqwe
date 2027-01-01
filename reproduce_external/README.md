@@ -1,6 +1,6 @@
 # Reproduce the paper's screening statistics and external regional-score comparisons
 
-For the complete paper workflow, run `python reproduce_paper.py --out reproduced/paper` from the repository root. The commands below are standalone checks run from this directory. They cover the internal F estimates, the regional contrasts in Fig. 23a–b and Supplementary Fig. S1. The complete four-panel figure, the comparison with matched random sampling, and the three manual practitioner rounds are described in [the screening results](../results/screening/README.md).
+For the complete paper workflow, run `python reproduce_paper.py --out reproduced/paper` from the repository root. The commands below are standalone checks run from this directory. They cover the internal F estimates, the regional contrasts in Fig. 23a–b and Supplementary Fig. S1. The complete four-panel figure, the comparison with matched random sampling, and the three calibrated review rounds are described in [the screening results](../results/screening/README.md).
 
 ```powershell
 python -m pip install -r requirements.txt
