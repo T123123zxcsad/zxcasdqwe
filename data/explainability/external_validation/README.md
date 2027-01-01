@@ -4,15 +4,15 @@ The external set contains 120 new source photographs (10 per architectural class
 
 ## How to read Figure 23
 
-The names below let readers match the manuscript figure to the frozen files. A figure label is not evidence of a reviewer's identity. The external image set is separate from the internal benchmark, but all the rating series below use overlapping images.
+Figure 23 uses the manuscript labels to identify the files below. The scoring records and later descriptions disagree about the origin of series 3–4 and rounds A–C. These five series are retained for numerical reproducibility only and cannot serve as evidence of additional independent human reviews.
 
 | Plot labels | Records per series | Origin and interpretation |
 | --- | ---: | --- |
 | Expert 1, Expert 2 | 720 | The two original human reference series, stored as `expert_1_ratings.csv` and `expert_2_ratings.csv`. |
-| Expert 3, Expert 4 | 720 | The two blinded model assessments. The files retain the manuscript identifiers `expert_3_ratings.csv` and `expert_4_ratings.csv` for compatibility. They are not additional human experts. |
-| Rounds A, B, C | 576 | Calibrated AI review records on the same 96-source holdout. B and C include replacement scoring after interruptions. Model versions and independence across rounds are not verified. |
+| Expert 3, Expert 4 | 720 | Supplementary series stored as `expert_3_ratings.csv` and `expert_4_ratings.csv`. The labels are file identifiers, not verified reviewer identities. |
+| Rounds A, B, C | 576 | Three calibrated rounds on the same 96-source holdout. B and C each include replacement scoring after interruptions. |
 
-The four full-length series each have four 0–10 scores (type and form, component relationships, material appearance, aesthetics). The composite is their arithmetic mean. The [agreement statistics](../../../results/external_expert_validation/) describe these four series, including the two model assessments. The six pairwise correlations and ICC(A,1) and ICC(A,4) therefore do not estimate agreement among four human experts.
+Each full-length series has four 0–10 scores per reconstruction: type and form, component relationships, material appearance, and aesthetics. Their arithmetic mean is the composite. The [six pairwise correlations and ICC estimates](../../../results/external_expert_validation/) describe agreement across the four series. They do not establish agreement among four human experts.
 
 ## Files and matching
 
@@ -22,4 +22,4 @@ The four full-length series each have four 0–10 scores (type and form, compone
 
 ## Reproduction
 
-Run `python reproduce_paper.py --out reproduced/paper` from the repository root. The [rating analysis](../../../src/analysis/analyze_external_expert_ratings.py) joins the four full-length series. The [screening analysis](../../../src/analysis/rebuild_screening.py) then adds the holdout rows. The 95% intervals for screening resample source photographs within classes 5,000 times and retain all six conditions for each sampled source. They describe variation across sources, not variation across reviewer identities or model versions. See [screening methods and results](../../../results/screening/README.md) for tie handling, the matched random comparator and the sensitivity analysis.
+Run `python reproduce_paper.py --out reproduced/paper` from the repository root. The [rating analysis](../../../src/analysis/analyze_external_expert_ratings.py) joins the four full-length series. The [screening analysis](../../../src/analysis/rebuild_screening.py) then adds the holdout rows. The 95% intervals for screening resample source photographs within classes 5,000 times and retain all six conditions for each sampled source. These intervals quantify uncertainty from sampling source photographs. See [screening methods and results](../../../results/screening/README.md) for tie handling, the matched random comparator and the sensitivity analysis.

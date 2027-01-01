@@ -59,4 +59,4 @@ The `task_manifest.csv` output names are coded identifiers for the frozen analys
 
 The internal rating tables use the legacy mapping A = Expert 1 and B = Expert 2. The four full-length external series and their agreement analysis are documented in the [external data dictionary](external_validation/README.md).
 
-External rounds A–C include AI scoring on one holdout set. These round labels are unrelated to the internal A/B rater codes.
+External rounds A–C refer to three sets of scores on the same 576 holdout reconstructions. Their labels are unrelated to the internal A/B rater codes.

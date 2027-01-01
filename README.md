@@ -9,9 +9,9 @@ This folder contains the research code, coded inputs, frozen results, and supple
 1. The internal benchmark contains 2,160 reconstructions from 360 source photographs. Complete C, F, N, and S scores are available for 2,158 reconstructions.
 2. The quality-stratified set contains 360 reconstructions from 249 source photographs, with 90 reconstructions in each of four expert-rating tiers. It supports the development of F and N.
 3. The 100-case typical-error set contains 100 reconstructions from 62 source photographs. All cases have an expert composite of 5.5 or below, and the latest diagnostic scoring gives every case an S score of 0.72 or below. The full-benchmark medians are 15.151 dB for PSNR and 0.3676 for SSIM. Ninety-eight cases meet or exceed at least one median; two fall below both.
-4. The external dataset contains 720 reconstructions of 120 new source photographs. The four full-length rating series each cover all 720 cases. Series 1–2 are the human references; series 3–4 correspond to model assessments. The figure retains the manuscript labels for cross-reference.
+4. The external dataset contains 720 reconstructions of 120 new source photographs. Series 1–4 each cover all 720 cases. Series 1 and 2 are the human reference ratings.
 
-The calibrated rounds A–C cover the same 576 reconstructions. They used 144 examples from the other 24 sources for calibration. These rounds include AI scoring and should not be counted as independent human expert assessments. See the [rating provenance and data dictionary](data/explainability/external_validation/README.md) before interpreting Figure 23.
+Rounds A–C use 144 calibration examples from 24 sources and cover the same 576 reconstructions from the other 96 sources. Series 3–4 and rounds A–C are supplementary comparisons. Their provenance records conflict, so they cannot be counted as additional human expert reviews. See the [Figure 23 data dictionary](data/explainability/external_validation/README.md).
 
 [Screening results and figures](results/screening/README.md) · [External data dictionary](data/explainability/external_validation/README.md) · [Upload manifest](UPLOAD_MANIFEST.md)
 

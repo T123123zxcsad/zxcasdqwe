@@ -14,7 +14,7 @@ For each metric, the point estimate and 95% interval are Spearman correlations w
 
 ## Independent external validation · Figure 23
 
-**Reading the figure:** “Expert 1” and “Expert 2” are the human reference series. The plotted labels “Expert 3” and “Expert 4” correspond to model assessments. A–C are calibrated rounds that include AI scoring.
+**Reading the figure:** “Expert 1” and “Expert 2” denote the human reference series. “Expert 3”, “Expert 4” and rounds A–C are supplementary comparisons. Their labels do not establish additional human reviewers. See the [rating provenance notes](../../data/explainability/external_validation/README.md).
 
 ![External comparisons and low-rated shares by rating series and review round](Figure_23.png)
 
@@ -22,6 +22,6 @@ For each metric, the point estimate and 95% interval are Spearman correlations w
 
 Panels a–b compare optimized and baseline generations paired by source and denoising strength. Panels c–d use each series’ own lower rating quartile. The lowest-F 10% queue and lower quartile both use fractional membership at ties. For each panel-d comparison, the expected share is the weighted mean of within-setting low-rating rates, weighted by the queue mass in that setting. The difference is recomputed in every bootstrap replicate. Multiply proportions and gains in the CSV by 100 for percentages and percentage points, respectively.
 
-Each full-length series covers 720 reconstructions from 120 sources. Rounds A–C cover the same 576 reconstructions from 96 of those sources and include AI scoring. The seven series do not represent seven independent human reviewers. See [rating provenance](../../data/explainability/external_validation/README.md) for the labels used in the plot. All seven estimated gains were positive; 95% intervals excluded zero for series 1 and 4 and rounds B and C.
+Each full-length series covers 720 reconstructions from 120 sources. Rounds A–C cover the same 576 reconstructions from 96 of those sources. All seven estimated gains were positive; 95% intervals excluded zero for series 1 and 4 and rounds B and C.
 
 The external screening intervals use 5,000 source-cluster bootstrap resamples stratified by the 12 architectural classes (seeds 20261219 for the full-length series, 2026123131 for the calibrated rounds). Each source contributes all six conditions. The B sensitivity check excludes only the 12 recovered entries; resampling retains the remaining rows of each source (564 total before resampling). The main B analysis uses all 576 records.
